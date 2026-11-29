@@ -51,7 +51,7 @@ async function initApp() {
   }
 
   const saved = loadLocal();
-  items = saved || defaultItems.map(x => ({ ...x, personal_notes: x.personal_notes || "" }));
+  items = saved || defaultItems.map(x => ({ ...x, personal_notes: x.personal_notes || "", photo_url: x.photo_url || "" }));
   populateBrands();
   bindEvents();
   renderAll();
@@ -85,7 +85,7 @@ function getFiltered() {
       const text = [
         item.name, item.species, item.tag, item.category, item.brand,
         item.prod_lot, item.expiry, item.spacing, item.care_photo,
-        item.harvest_sug, item.comp_sug, item.bed_photo, item.personal_notes || ""
+        item.harvest_sug, item.comp_sug, item.bed_photo, item.personal_notes || "", item.photo_url || ""
       ].join(" ").toLowerCase();
       if (!text.includes(q)) return false;
     }
@@ -135,9 +135,12 @@ function renderCards(list) {
     <article class="item-card">
       <div>
         <div class="item-top">
-          <div>
-            <h3 class="item-title">#${item.id} · ${esc(item.name)}</h3>
-            <div class="item-sub">${esc(item.species)} · ${esc(item.tag)}</div>
+          <div class="item-head-left">
+            ${item.photo_url ? `<img src="${esc(item.photo_url)}" alt="${esc(item.name)}" class="item-thumb" />` : ""}
+            <div>
+              <h3 class="item-title">#${item.id} · ${esc(item.name)}</h3>
+              <div class="item-sub">${esc(item.species)} · ${esc(item.tag)}</div>
+            </div>
           </div>
           <span class="${getPillClass(item)}">${esc(item.status)}</span>
         </div>
@@ -188,7 +191,7 @@ function renderTable(list) {
         ${list.map(item => `
           <tr>
             <td>${item.id}</td>
-            <td><strong>${esc(item.name)}</strong><br /><em>${esc(item.species)}</em></td>
+            <td><div style="display:flex;align-items:flex-start;">${item.photo_url ? `<img src="${esc(item.photo_url)}" alt="${esc(item.name)}" class="table-thumb" />` : ""}<div><strong>${esc(item.name)}</strong><br /><em>${esc(item.species)}</em></div></div></td>
             <td><span class="${getPillClass(item)}">${esc(item.category)}</span><br /><small>${esc(item.status)}<br />Bancal: ${esc(item.bed_photo)}</small></td>
             <td><small><strong>Marca:</strong> ${esc(item.brand)}<br /><strong>Lote:</strong> ${esc(item.prod_lot)}<br /><strong>Cad.:</strong> ${esc(item.expiry)}<br /><strong>Precio:</strong> ${formatPrice(item.price)}</small></td>
             <td><small><strong>Marco:</strong> ${esc(item.spacing)}<br /><strong>Cuidados:</strong> ${esc(item.care_photo)}<br /><strong>Cosecha (foto):</strong> ${esc(item.harvest_photo)}</small></td>
@@ -231,6 +234,10 @@ function openModal(id) {
   document.getElementById("editStatus").value = item.status;
   document.getElementById("editBed").value = item.bed_photo === "ND" ? "" : item.bed_photo;
   document.getElementById("editNotes").value = item.personal_notes || "";
+  const photoVal = item.photo_url || "";
+  document.getElementById("editPhotoUrl").value = photoVal;
+  document.getElementById("editPhotoFile").value = "";
+  updatePhotoPreview(photoVal);
   document.getElementById("modalOverlay").classList.remove("hidden");
 }
 
@@ -248,6 +255,42 @@ function downloadFile(content, filename, mime) {
   a.click();
   a.remove();
   URL.revokeObjectURL(url);
+}
+
+function updatePhotoPreview(url) {
+  const wrap = document.getElementById("photoPreviewWrap");
+  const img = document.getElementById("photoPreviewImg");
+  if (url && url.trim()) {
+    img.src = url.trim();
+    wrap.classList.remove("hidden");
+  } else {
+    img.src = "";
+    wrap.classList.add("hidden");
+  }
+}
+
+function readImageAsCompactDataUrl(file, maxSize = 240, quality = 0.78) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxSize / Math.max(img.width || 1, img.height || 1));
+        const w = Math.max(1, Math.round((img.width || 1) * scale));
+        const h = Math.max(1, Math.round((img.height || 1) * scale));
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.onerror = reject;
+      img.src = reader.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
 }
 
 function bindEvents() {
@@ -285,6 +328,26 @@ function bindEvents() {
     });
   });
 
+  document.getElementById("editPhotoUrl").addEventListener("input", e => {
+    updatePhotoPreview(e.target.value);
+  });
+
+  document.getElementById("editPhotoFile").addEventListener("change", async e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    try {
+      const compactUrl = await readImageAsCompactDataUrl(file);
+      document.getElementById("editPhotoUrl").value = compactUrl;
+      updatePhotoPreview(compactUrl);
+    } catch (_) {}
+  });
+
+  document.getElementById("btnRemovePhoto").addEventListener("click", () => {
+    document.getElementById("editPhotoUrl").value = "";
+    document.getElementById("editPhotoFile").value = "";
+    updatePhotoPreview("");
+  });
+
   document.getElementById("btnCancelModal").addEventListener("click", closeModal);
   document.getElementById("modalOverlay").addEventListener("click", e => {
     if (e.target.id === "modalOverlay") closeModal();
@@ -301,6 +364,7 @@ function bindEvents() {
     const bed = document.getElementById("editBed").value.trim();
     item.bed_photo = bed || "ND";
     item.personal_notes = document.getElementById("editNotes").value.trim();
+    item.photo_url = document.getElementById("editPhotoUrl").value.trim();
     saveLocal();
     closeModal();
     renderAll();
@@ -309,7 +373,7 @@ function bindEvents() {
   document.getElementById("btnReset").addEventListener("click", () => {
     if (confirm("¿Restablecer los datos originales y borrar tus cambios locales?")) {
       localStorage.removeItem(STORAGE_KEY);
-      items = defaultItems.map(x => ({ ...x, personal_notes: "" }));
+      items = defaultItems.map(x => ({ ...x, personal_notes: "", photo_url: "" }));
       renderAll();
     }
   });
@@ -319,7 +383,7 @@ function bindEvents() {
   });
 
   document.getElementById("btnExportCsv").addEventListener("click", () => {
-    const cols = ["id","name","species","tag","category","brand","prod_lot","expiry","price","spacing","harvest_photo","bed_photo","care_photo","harvest_sug","comp_sug","status","source","personal_notes"];
+    const cols = ["id","name","species","tag","category","brand","prod_lot","expiry","price","spacing","harvest_photo","bed_photo","care_photo","harvest_sug","comp_sug","status","source","personal_notes","photo_url"];
     const rows = [cols.join(",")];
     for (const r of items) {
       rows.push(cols.map(c => `"${String(r[c] ?? "").replace(/"/g, '""')}"`).join(","));

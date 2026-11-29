@@ -16,7 +16,8 @@
     "harvest_sug": "Rizoma a partir del 2.º año en otoño (o flores/hojas en verano).",
     "comp_sug": "Aromáticas y hortalizas de hoja; evitar saturación de humedad en raíz.",
     "source": "IMG_5405 / IMG_5406",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 2,
@@ -35,7 +36,8 @@
     "harvest_sug": "Blanqueo de pencas 2-3 semanas antes de cosechar en otoño/invierno.",
     "comp_sug": "Evitar asociar con otras compuestas muy exigentes o encharcamientos.",
     "source": "IMG_5407 / IMG_5408",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 3,
@@ -54,7 +56,8 @@
     "harvest_sug": "Para esponja vegetal madura, esperar a que el fruto se seque y amarillee/amarronice en la planta.",
     "comp_sug": "En pérgola o tutor alto, puede convivir con plantas bajas de sombra ligera.",
     "source": "IMG_5409 / IMG_5410",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 4,
@@ -73,7 +76,8 @@
     "harvest_sug": "Pinzado/corte de hojas tiernas desde unos 50-70 días tras siembra, antes de espigar.",
     "comp_sug": "Compañera clásica de tomate y pimiento; evitar muy pegada a ruda o salvia.",
     "source": "IMG_5411 / IMG_5412",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 5,
@@ -92,7 +96,8 @@
     "harvest_sug": "Variedades grandes suelen madurar entre 75 y 95 días tras trasplante.",
     "comp_sug": "Asociar con albahaca, caléndula, zanahoria y tagetes; evitar junto a patata o col.",
     "source": "IMG_5413 / IMG_5414",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 6,
@@ -111,7 +116,8 @@
     "harvest_sug": "Al ser precoz, suele iniciar cosecha en unos 65-80 días tras trasplante.",
     "comp_sug": "Asociar con albahaca, cebollino y caléndula; evitar cercanía con patata o hinojo.",
     "source": "IMG_5415 / IMG_5416 / Pedido",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 7,
@@ -130,7 +136,8 @@
     "harvest_sug": "Suele cosecharse a los 55-70 días desde siembra, cortando con frecuencia.",
     "comp_sug": "Asociar con judía, lechuga, maíz o rábano.",
     "source": "IMG_5417 / IMG_5418 / Pedido",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 8,
@@ -149,7 +156,8 @@
     "harvest_sug": "A partir de 4/5 meses; conservar racimos colgados en lugar seco y ventilado.",
     "comp_sug": "Asociar con albahaca, borraja y caléndula; evitar cercanía con patata o col.",
     "source": "IMG_5419 / IMG_5420",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 9,
@@ -168,7 +176,8 @@
     "harvest_sug": "Cortes escalonados cuando las hojas superan ~12-15 cm, dejando siempre 1/3.",
     "comp_sug": "Buen compañero de zanahoria, tomate y fresón.",
     "source": "IMG_5421 / IMG_5422",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 10,
@@ -187,7 +196,8 @@
     "harvest_sug": "Recolección de capítulos florales cuando los pétalos blancos abren (~60-80 días).",
     "comp_sug": "Asociar con repollo, cebolla y aromáticas para atraer polinizadores.",
     "source": "IMG_5423 / IMG_5424",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 11,
@@ -206,7 +216,8 @@
     "harvest_sug": "Maduración habitual en 85-110 días según variedad y calor.",
     "comp_sug": "Asociar con maíz o girasol; evitar junto a patata.",
     "source": "IMG_5425 / IMG_5426",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 12,
@@ -225,7 +236,8 @@
     "harvest_sug": "Cortar flores abiertas con frecuencia prolonga la floración.",
     "comp_sug": "En bordes de bancales de tomate, col o calabacín para fauna auxiliar.",
     "source": "IMG_5427 / IMG_5428",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 13,
@@ -244,7 +256,8 @@
     "harvest_sug": "A partir de 4 meses; hojas tiernas y flores antes de que se vuelvan fibrosas.",
     "comp_sug": "Asociada a fresas, tomates y calabacines por atracción de polinizadores.",
     "source": "IMG_5429 / IMG_5430",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 14,
@@ -263,7 +276,8 @@
     "harvest_sug": "Suele cosecharse entre 100 y 140 días tras siembra; aporcar para blanquear.",
     "comp_sug": "Compañero clásico de zanahoria, apio y fresón; evitar junto a judías o guisantes.",
     "source": "IMG_5431 / IMG_5432 / Pedido",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 15,
@@ -282,7 +296,8 @@
     "harvest_sug": "Suele estar lista para cortar en unos 55-75 días desde siembra.",
     "comp_sug": "Buena compañera de rábano, zanahoria, fresa y cultivos altos de sombra ligera.",
     "source": "IMG_5433 / IMG_5434 / IMG_5434_2 / Pedido",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 16,
@@ -301,7 +316,8 @@
     "harvest_sug": "Cosecha al 2.º año en otoño durante 4 años (moderar corte inicial).",
     "comp_sug": "Ubicar en lateral fijo del huerto junto a tomate o perejil.",
     "source": "IMG_5435 / IMG_5436",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 17,
@@ -320,7 +336,8 @@
     "harvest_sug": "Precocidad de 210 días; cortar cuando la pella esté compacta y blanca.",
     "comp_sug": "Asociar con apio, remolacha, espinaca o aromáticas.",
     "source": "IMG_5437 / IMG_5438",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 18,
@@ -339,7 +356,8 @@
     "harvest_sug": "Producción principal en junio-julio del año siguiente.",
     "comp_sug": "Asociar con borraja, cebollino y ajo/cebolla; evitar junto a coles.",
     "source": "IMG_5439 / IMG_5440 / IMG_5440_2",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 19,
@@ -358,7 +376,8 @@
     "harvest_sug": "Suele empezar a cosecharse a los 45-60 días desde siembra.",
     "comp_sug": "Asociar con habas, guisantes, fresas y rábanos.",
     "source": "IMG_5442 / IMG_5443",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 20,
@@ -377,7 +396,8 @@
     "harvest_sug": "Suele empezar a recolectarse a los 55-70 días desde siembra.",
     "comp_sug": "Asociar con cebolla, judía, rábano o lechuga.",
     "source": "IMG_5444 / IMG_5445",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 21,
@@ -396,7 +416,8 @@
     "harvest_sug": "A partir de 3/4 meses; también pencas tiernas antes si tienen buen desarrollo.",
     "comp_sug": "Asociar con cebolla, ajo o plantas aromáticas.",
     "source": "IMG_5456 / IMG_5457",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 22,
@@ -415,7 +436,8 @@
     "harvest_sug": "Cortar vara floral cuando abran 1-2 primeros capullos inferiores.",
     "comp_sug": "Macizos o borduras soleadas junto a vivaces de porte medio.",
     "source": "IMG_5446 / IMG_5447",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 23,
@@ -434,7 +456,8 @@
     "harvest_sug": "Floración perfumada de verano a otoño; cortar al abrir primeros botones.",
     "comp_sug": "Plantar en grupo en zonas soleadas y resguardadas del viento.",
     "source": "IMG_5448 / IMG_5449",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 24,
@@ -453,7 +476,8 @@
     "harvest_sug": "Floración entre junio y agosto; cortar al abrir primeros capullos.",
     "comp_sug": "Mantener base algo sombreada con plantas bajas mientras recibe sol arriba.",
     "source": "IMG_5450 / IMG_5451",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 25,
@@ -472,7 +496,8 @@
     "harvest_sug": "Quitar flores marchitas de forma regular mantiene la floración hasta otoño.",
     "comp_sug": "Zonas soleadas de jardín o bordura; proteger tubérculo en heladas fuertes.",
     "source": "IMG_5452 / IMG_5453",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 26,
@@ -491,7 +516,8 @@
     "harvest_sug": "A partir de 5/6 meses; cortar cabeza central antes de abrir botones.",
     "comp_sug": "Asociar con apio, cebolla, remolacha o aromáticas.",
     "source": "IMG_5454 / IMG_5455",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 27,
@@ -510,7 +536,8 @@
     "harvest_sug": "Cortar espigas florales a partir de verano al abrir primeras flores.",
     "comp_sug": "Suelos bien drenados y soleados, junto a romero, tomillo o salvia.",
     "source": "IMG_5458 / IMG_5459",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 28,
@@ -529,7 +556,8 @@
     "harvest_sug": "Suele empezar a cosecharse a los 60-90 días antes de la floración.",
     "comp_sug": "Contener en maceta o borde por estolones; asociar con col y tomate.",
     "source": "IMG_5460 / IMG_5461 / IMG_5462 / IMG_5463",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 29,
@@ -548,7 +576,8 @@
     "harvest_sug": "A partir de 3 meses; cortes regulares estimulan brotes tiernos.",
     "comp_sug": "Controlar expansión con maceta o borde; asociar con col o guisante.",
     "source": "IMG_5466 / IMG_5467",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 30,
@@ -567,7 +596,8 @@
     "harvest_sug": "A partir de 5 meses; también hojas tiernas antes si tiene buen porte.",
     "comp_sug": "Compañera habitual de tomate y pimiento en zonas cálidas.",
     "source": "IMG_5468 / IMG_5469",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 31,
@@ -586,7 +616,8 @@
     "harvest_sug": "Semillas maduran en unas 10-14 semanas cuando umbelas oscurecen.",
     "comp_sug": "Asociar con cilantro; evitar cerca de hinojo por cruzamiento.",
     "source": "IMG_5470",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 32,
@@ -605,7 +636,8 @@
     "harvest_sug": "Hojas frescas desde ~40-60 días; umbelas/semillas en verano.",
     "comp_sug": "Asociar con pepino, col o cebolla; evitar cerca de zanahoria o hinojo.",
     "source": "IMG_5472 / IMG_5473",
-    "status": "Revisar validez (2026.12)"
+    "status": "Revisar validez (2026.12)",
+    "photo_url": ""
   },
   {
     "id": 33,
@@ -624,7 +656,8 @@
     "harvest_sug": "Recolección en septiembre/octubre cuando el dorso del capítulo vira a amarillo/marrón.",
     "comp_sug": "Asociar con maíz o calabaza; sombra parcial para cultivos bajos.",
     "source": "IMG_5474 / IMG_5475",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 34,
@@ -643,7 +676,8 @@
     "harvest_sug": "Si es cilantro, hoja fresca en ~45-60 días y semilla seca al dorarse.",
     "comp_sug": "Si es cilantro, asociar con espinaca, eneldo o anís.",
     "source": "IMG_5476",
-    "status": "Por identificar"
+    "status": "Por identificar",
+    "photo_url": ""
   },
   {
     "id": 35,
@@ -662,7 +696,8 @@
     "harvest_sug": "Pendiente de confirmar especie.",
     "comp_sug": "Pendiente de confirmar especie.",
     "source": "IMG_5477",
-    "status": "Por identificar"
+    "status": "Por identificar",
+    "photo_url": ""
   },
   {
     "id": 36,
@@ -681,7 +716,8 @@
     "harvest_sug": "Pendiente de confirmar especie.",
     "comp_sug": "Pendiente de confirmar especie.",
     "source": "IMG_5478",
-    "status": "Por identificar"
+    "status": "Por identificar",
+    "photo_url": ""
   },
   {
     "id": 37,
@@ -700,7 +736,8 @@
     "harvest_sug": "Pendiente de confirmar especie/contenido.",
     "comp_sug": "Pendiente de confirmar especie/contenido.",
     "source": "IMG_5479",
-    "status": "Por identificar"
+    "status": "Por identificar",
+    "photo_url": ""
   },
   {
     "id": 38,
@@ -719,7 +756,8 @@
     "harvest_sug": "Remolachas de mesa suelen cosecharse entre 55 y 75 días.",
     "comp_sug": "Asociar con cebolla, lechuga o col.",
     "source": "Captura pedido",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 39,
@@ -738,7 +776,8 @@
     "harvest_sug": "Planta ornamental de follaje; pellizcar ápices favorece frondosidad.",
     "comp_sug": "Macetas o zonas de semisombra/luz tamizada sin heladas.",
     "source": "Entrega GLS 23/11/26",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 40,
@@ -757,7 +796,8 @@
     "harvest_sug": "No aplica cosecha directa; usar según dosis del envase.",
     "comp_sug": "No aplica asociaciones.",
     "source": "Entrega GLS 23/11/26",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   },
   {
     "id": 41,
@@ -776,6 +816,7 @@
     "harvest_sug": "No aplica cosecha directa; protege cultivos de frío o plagas.",
     "comp_sug": "No aplica asociaciones; dejar holgura y ventilación.",
     "source": "Entrega GLS 23/11/26",
-    "status": "En inventario"
+    "status": "En inventario",
+    "photo_url": ""
   }
 ]

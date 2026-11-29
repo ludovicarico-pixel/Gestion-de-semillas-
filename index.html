@@ -98,6 +98,17 @@
           </div>
         </div>
 
+        <label class="form-label" for="editPhotoUrl">Foto pequeña (enlace o imagen local)</label>
+        <div class="photo-input-row">
+          <input class="form-input" type="text" id="editPhotoUrl" placeholder="Ej. fotos/valeriana.jpg o https://..." />
+          <label class="btn btn-light photo-file-btn" for="editPhotoFile">Elegir archivo</label>
+          <input type="file" id="editPhotoFile" accept="image/*" class="hidden" />
+        </div>
+        <div id="photoPreviewWrap" class="photo-preview-wrap hidden">
+          <img id="photoPreviewImg" src="" alt="Vista previa" class="photo-preview-img" />
+          <button type="button" id="btnRemovePhoto" class="btn btn-light">Quitar foto</button>
+        </div>
+
         <label class="form-label" for="editNotes">Notas personales de cultivo</label>
         <textarea class="form-input form-textarea" id="editNotes" placeholder="Fecha de siembra, germinación, observaciones..."></textarea>
 
