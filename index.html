@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuaderno de Huerto · GitHub Pages</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-flex">
+      <div>
+        <h1>Cuaderno de Huerto</h1>
+        <p>Inventario interactivo de semillas, bulbos, granel e insumos · Listo para GitHub Pages</p>
+      </div>
+      <div class="header-buttons">
+        <button id="btnExportJson" class="btn btn-ghost" type="button">Exportar JSON</button>
+        <button id="btnExportCsv" class="btn btn-ghost" type="button">Exportar CSV</button>
+        <button id="btnReset" class="btn btn-accent" type="button">Restablecer</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section id="statsGrid" class="stats-grid" aria-label="Resumen del inventario"></section>
+
+    <section class="alert-box">
+      <div>
+        <strong>Revisión rápida:</strong> 1 artículo con validez en <strong>2026.12</strong> (<em>Eneldo Mammoth</em>) y <strong>4 envases/tarros a granel</strong> sin etiqueta visible.
+      </div>
+      <div class="alert-actions">
+        <button class="btn btn-light" type="button" data-quick-status="Revisar validez (2026.12)">Ver validez 2026.12</button>
+        <button class="btn btn-light" type="button" data-quick-status="Por identificar">Ver por identificar</button>
+      </div>
+    </section>
+
+    <section class="filter-bar" aria-label="Filtros y búsqueda">
+      <input id="searchInput" type="text" placeholder="Buscar nombre, especie, lote, marca o cuidados..." />
+      <select id="categoryFilter">
+        <option value="ALL">Todas las categorías</option>
+        <option value="Semilla">Semilla</option>
+        <option value="Bulbo">Bulbo</option>
+        <option value="Granel / Tarro">Granel / Tarro</option>
+        <option value="Insumo">Insumo</option>
+      </select>
+      <select id="statusFilter">
+        <option value="ALL">Todos los estados</option>
+        <option value="En inventario">En inventario</option>
+        <option value="En semillero">En semillero</option>
+        <option value="Plantado">Plantado</option>
+        <option value="Por identificar">Por identificar</option>
+        <option value="Revisar validez (2026.12)">Revisar validez (2026.12)</option>
+      </select>
+      <select id="brandFilter">
+        <option value="ALL">Todas las marcas</option>
+      </select>
+      <div class="view-toggle">
+        <button id="btnCards" class="btn btn-light active" type="button">Tarjetas</button>
+        <button id="btnTable" class="btn btn-light" type="button">Tabla</button>
+      </div>
+    </section>
+
+    <div class="count-row">
+      <span id="countText">Cargando...</span>
+      <button id="btnClear" class="btn btn-light" type="button">Limpiar filtros</button>
+    </div>
+
+    <section id="cardsContainer" class="cards-grid"></section>
+    <section id="tableContainer" class="table-card hidden"></section>
+  </main>
+
+  <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+    <div class="modal-panel">
+      <h2 id="modalHeading">Editar registro</h2>
+      <p id="modalMeta" class="modal-meta"></p>
+      <form id="editForm">
+        <input type="hidden" id="editId" />
+        <label class="form-label" for="editName">Nombre / Identificación</label>
+        <input class="form-input" type="text" id="editName" required />
+
+        <label class="form-label" for="editSpecies">Especie / Tipo</label>
+        <input class="form-input" type="text" id="editSpecies" />
+
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="editStatus">Estado</label>
+            <select class="form-input" id="editStatus">
+              <option value="En inventario">En inventario</option>
+              <option value="En semillero">En semillero</option>
+              <option value="Plantado">Plantado</option>
+              <option value="Por identificar">Por identificar</option>
+              <option value="Revisar validez (2026.12)">Revisar validez (2026.12)</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="editBed">Bancal / Ubicación</label>
+            <input class="form-input" type="text" id="editBed" placeholder="Ej. Bancal 1, maceta..." />
+          </div>
+        </div>
+
+        <label class="form-label" for="editNotes">Notas personales de cultivo</label>
+        <textarea class="form-input form-textarea" id="editNotes" placeholder="Fecha de siembra, germinación, observaciones..."></textarea>
+
+        <div class="modal-actions">
+          <button id="btnCancelModal" class="btn btn-light" type="button">Cancelar</button>
+          <button class="btn btn-accent" type="submit">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
