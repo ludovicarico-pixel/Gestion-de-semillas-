@@ -1,0 +1,11 @@
+INSTRUCCIONES PARA ACTUALIZAR TU WEB (ludovicarico-pixel.github.io)
+
+1. Descomprime este archivo ZIP en tu ordenador o móvil.
+2. En tu repositorio de GitHub (donde están app.js, styles.css, items.json y animals.json), sube los 3 archivos descomprimidos a la RAÍZ del repositorio:
+   - index.html  (reemplazará al index.html anterior)
+   - garden-tab.js
+   - jardin-datos.json
+3. Espera 1 o 2 minutos a que GitHub Pages actualice la web.
+4. Abre https://ludovicarico-pixel.github.io y recarga la página (o abre una pestaña privada si el móvil guarda caché).
+5. Verás la nueva pestaña "Plantas del Jardín" junto a "Plantas por Especie y Ubicaciones" y "Animalitos".
+6. Nota sobre fotos: cuando quieras que aparezcan tus fotos reales en cada tarjeta del jardín, súbelas en formato .jpg (por ejemplo IMG_5337.jpg, IMG_5323.jpg, etc.) a la raíz del repositorio.

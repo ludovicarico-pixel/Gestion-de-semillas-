@@ -11,7 +11,7 @@
     <div class="container topbar-inner">
       <div>
         <h1>Cuaderno de Huerto, Plantas y Animalitos</h1>
-        <p class="subtitle">Inventario interactivo de semillas, bulbos, granel e insumos · Fichas por especie y ubicaciones · Animalitos</p>
+        <p class="subtitle">Inventario interactivo de semillas, bulbos, granel e insumos · Fichas por especie y ubicaciones · Jardín · Animalitos</p>
       </div>
       <div class="actions-bar">
         <button class="btn btn-light" id="btnExportJson" type="button">Exportar JSON</button>
@@ -24,6 +24,7 @@
   <nav class="section-tabs container">
     <button class="tab-btn active" id="tabSeeds" type="button">Semillas e Insumos</button>
     <button class="tab-btn" id="tabPlants" type="button">Plantas por Especie y Ubicaciones</button>
+    <button class="tab-btn" id="tabGarden" type="button">Plantas del Jardín</button>
     <button class="tab-btn" id="tabAnimals" type="button">Animalitos</button>
   </nav>
 
@@ -120,6 +121,56 @@
 
     <section id="plantCardsContainer" class="plant-cards-grid"></section>
     <section id="plantTableContainer" class="table-wrap hidden"></section>
+  </main>
+
+  <main id="gardenSection" class="container hidden">
+    <section class="stats-grid" id="gardenStatsGrid"></section>
+
+    <section class="zones-panel">
+      <div class="zones-panel-head">
+        <div>
+          <h2>Zonas del Jardín y diagnóstico por especie</h2>
+          <p class="subtitle-dark">Bancal de cultivo, escaleras y pasillo, muro blanco y jardineras, y parterre / suelo de jardín.</p>
+        </div>
+        <button class="btn btn-light active" id="btnGardenZoneAll" type="button">Todas las zonas</button>
+      </div>
+      <div id="gardenZonesSummaryGrid" class="zones-summary-grid"></div>
+    </section>
+
+    <section class="controls">
+      <div class="controls-row">
+        <input type="text" id="gardenSearchInput" class="search-input" placeholder="Buscar planta, arbusto, frutal, cuidados, ubicación..." />
+        <select id="gardenZoneFilter" class="select-input">
+          <option value="ALL">Todas las zonas</option>
+          <option value="Bancal de cultivo">Bancal de cultivo</option>
+          <option value="Escaleras y pasillo de escaleras">Escaleras y pasillo de escaleras</option>
+          <option value="Muro blanco y jardineras">Muro blanco y jardineras</option>
+          <option value="Parterre / Suelo de jardín">Parterre / Suelo de jardín</option>
+        </select>
+        <select id="gardenStatusFilter" class="select-input">
+          <option value="ALL">Todos los estados</option>
+          <option value="Bueno">Bueno</option>
+          <option value="Regular">Regular</option>
+        </select>
+        <select id="gardenCategoryFilter" class="select-input">
+          <option value="ALL">Todos los grupos</option>
+          <option value="Suculentas y crasas">Suculentas y crasas</option>
+          <option value="Follaje de semisombra y sombra">Follaje de semisombra y sombra</option>
+          <option value="Arbustos, trepadoras, frutales y suelo">Arbustos, trepadoras, frutales y suelo</option>
+        </select>
+        <div class="view-toggle">
+          <button class="btn btn-light active" id="btnGardenCards" type="button">Tarjetas</button>
+          <button class="btn btn-light" id="btnGardenTable" type="button">Tabla</button>
+        </div>
+      </div>
+      <div class="meta-bar">
+        <span id="gardenCountText">Cargando plantas del jardín...</span>
+        <button class="btn btn-light" id="btnGardenClear" type="button">Limpiar filtros</button>
+      </div>
+    </section>
+
+    <section id="gardenCardsContainer" class="plant-cards-grid"></section>
+    <section id="gardenTableContainer" class="table-wrap hidden"></section>
   </main>
 
   <main id="animalsSection" class="container hidden">
@@ -373,5 +424,6 @@
   </div>
 
   <script src="app.js"></script>
+  <script src="garden-tab.js"></script>
 </body>
 </html>
