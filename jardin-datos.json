@@ -30,19 +30,22 @@
       "scientificName": "Crassula ovata",
       "category": "Suculentas y crasas",
       "status": "Bueno",
+      "photo": "IMG_5323.jpg",
       "photos": [
-        "IMG_5323.heic",
-        "IMG_5328.heic",
-        "IMG_5324.heic",
-        "IMG_5321.heic"
+        "IMG_5323.jpg",
+        "IMG_5328.jpg",
+        "IMG_5324.jpg",
+        "IMG_5321.jpg"
       ],
       "locations": [
         {
           "zoneId": "escaleras-jardin",
+          "zone": "Escaleras y pasillo de escaleras",
           "reason": "Maceta grande en escaleras y pasillo con buena iluminación."
         },
         {
           "zoneId": "parterre-suelo",
+          "zone": "Parterre / Suelo de jardín",
           "reason": "Ejemplar en suelo/borde junto a otras plantas de parterre."
         }
       ],
@@ -51,33 +54,38 @@
     },
     {
       "id": "jardin-sansevieria",
-      "commonName": "Lengua de tigre / Sansevieria",
+      "commonName": "Lengua de tigre / Sansevieria (Jardín)",
       "scientificName": "Dracaena trifasciata",
       "category": "Suculentas y crasas",
       "status": "Regular",
+      "photo": "IMG_5332.jpg",
       "photos": [
-        "IMG_5337.heic",
-        "IMG_5323.heic",
-        "IMG_5328.heic",
-        "IMG_5332.heic",
-        "IMG_5321.heic",
-        "IMG_5315.heic"
+        "IMG_5337.jpg",
+        "IMG_5323.jpg",
+        "IMG_5328.jpg",
+        "IMG_5332.jpg",
+        "IMG_5321.jpg",
+        "IMG_5315.jpg"
       ],
       "locations": [
         {
           "zoneId": "bancal-cultivo",
+          "zone": "Bancal de cultivo",
           "reason": "Hilera en borde exterior junto al bancal."
         },
         {
           "zoneId": "escaleras-jardin",
+          "zone": "Escaleras y pasillo de escaleras",
           "reason": "Macetas en zona de escaleras."
         },
         {
           "zoneId": "muro-jardineras",
+          "zone": "Muro blanco y jardineras",
           "reason": "Jardinera y macetas negras junto al muro blanco (compartiendo espacio con cactus columnar en una de ellas)."
         },
         {
           "zoneId": "parterre-suelo",
+          "zone": "Parterre / Suelo de jardín",
           "reason": "Planta en borde de tierra/parterre."
         }
       ],
@@ -90,13 +98,15 @@
       "scientificName": "Aeonium arboreum",
       "category": "Suculentas y crasas",
       "status": "Bueno",
+      "photo": "IMG_5316.jpg",
       "photos": [
-        "IMG_5316.heic",
-        "IMG_5315.heic"
+        "IMG_5316.jpg",
+        "IMG_5315.jpg"
       ],
       "locations": [
         {
           "zoneId": "muro-jardineras",
+          "zone": "Muro blanco y jardineras",
           "reason": "Maceta pequeña en el borde de plantas junto al muro."
         }
       ],
@@ -109,12 +119,14 @@
       "scientificName": "Cactaceae",
       "category": "Suculentas y crasas",
       "status": "Bueno",
+      "photo": "IMG_5336.jpg",
       "photos": [
-        "IMG_5336.heic"
+        "IMG_5336.jpg"
       ],
       "locations": [
         {
           "zoneId": "muro-jardineras",
+          "zone": "Muro blanco y jardineras",
           "reason": "Alineados en macetas junto al muro blanco."
         }
       ],
@@ -127,14 +139,16 @@
       "scientificName": "Euphorbia / Cactaceae",
       "category": "Suculentas y crasas",
       "status": "Regular",
+      "photo": "IMG_5332.jpg",
       "photos": [
-        "IMG_5332.heic",
-        "IMG_5317.heic",
-        "IMG_5316.heic"
+        "IMG_5332.jpg",
+        "IMG_5317.jpg",
+        "IMG_5316.jpg"
       ],
       "locations": [
         {
           "zoneId": "muro-jardineras",
+          "zone": "Muro blanco y jardineras",
           "reason": "Jardinera rectangular clara junto a sansevierias y brote/esqueje en maceta."
         }
       ],
@@ -143,24 +157,27 @@
     },
     {
       "id": "jardin-monstera",
-      "commonName": "Monstera",
+      "commonName": "Monstera (Jardín)",
       "scientificName": "Monstera deliciosa",
       "category": "Follaje de semisombra y sombra",
       "status": "Regular",
+      "photo": "IMG_5325.jpg",
       "photos": [
-        "IMG_5323.heic",
-        "IMG_5325.heic",
-        "IMG_5322.heic",
-        "IMG_5317.heic",
-        "IMG_5318.heic"
+        "IMG_5323.jpg",
+        "IMG_5325.jpg",
+        "IMG_5322.jpg",
+        "IMG_5317.jpg",
+        "IMG_5318.jpg"
       ],
       "locations": [
         {
           "zoneId": "escaleras-jardin",
+          "zone": "Escaleras y pasillo de escaleras",
           "reason": "Maceta en la parte superior de la escalera."
         },
         {
           "zoneId": "muro-jardineras",
+          "zone": "Muro blanco y jardineras",
           "reason": "Ejemplares junto a jardinera de piedra y pasillo junto al muro."
         }
       ],
@@ -173,12 +190,14 @@
       "scientificName": "Alocasia sp.",
       "category": "Follaje de semisombra y sombra",
       "status": "Regular",
+      "photo": "IMG_5326.jpg",
       "photos": [
-        "IMG_5326.heic"
+        "IMG_5326.jpg"
       ],
       "locations": [
         {
           "zoneId": "muro-jardineras",
+          "zone": "Muro blanco y jardineras",
           "reason": "Plantada en jardinera de piedra junto a la puerta y el muro."
         }
       ],
@@ -191,22 +210,25 @@
       "scientificName": "Schefflera arboricola",
       "category": "Follaje de semisombra y sombra",
       "status": "Bueno",
+      "photo": "IMG_5314.jpg",
       "photos": [
-        "IMG_5324.heic",
-        "IMG_5322.heic",
-        "IMG_5317.heic",
-        "IMG_5318.heic",
-        "IMG_5316.heic",
-        "IMG_5314.heic",
-        "IMG_5315.heic"
+        "IMG_5324.jpg",
+        "IMG_5322.jpg",
+        "IMG_5317.jpg",
+        "IMG_5318.jpg",
+        "IMG_5316.jpg",
+        "IMG_5314.jpg",
+        "IMG_5315.jpg"
       ],
       "locations": [
         {
           "zoneId": "escaleras-jardin",
+          "zone": "Escaleras y pasillo de escaleras",
           "reason": "Maceta en zona de escaleras."
         },
         {
           "zoneId": "muro-jardineras",
+          "zone": "Muro blanco y jardineras",
           "reason": "Jardinera grande de piedra (IMG_5314) y varias macetas verdes y variegadas junto al muro."
         }
       ],
@@ -219,14 +241,16 @@
       "scientificName": "Syngonium podophyllum",
       "category": "Follaje de semisombra y sombra",
       "status": "Bueno",
+      "photo": "IMG_5316.jpg",
       "photos": [
-        "IMG_5322.heic",
-        "IMG_5316.heic",
-        "IMG_5315.heic"
+        "IMG_5322.jpg",
+        "IMG_5316.jpg",
+        "IMG_5315.jpg"
       ],
       "locations": [
         {
           "zoneId": "muro-jardineras",
+          "zone": "Muro blanco y jardineras",
           "reason": "Macetas en la hilera de plantas junto al muro."
         }
       ],
@@ -239,16 +263,18 @@
       "scientificName": "Chlorophytum comosum",
       "category": "Follaje de semisombra y sombra",
       "status": "Regular",
+      "photo": "IMG_5309.jpg",
       "photos": [
-        "IMG_5322.heic",
-        "IMG_5317.heic",
-        "IMG_5316.heic",
-        "IMG_5310.heic",
-        "IMG_5309.heic"
+        "IMG_5322.jpg",
+        "IMG_5317.jpg",
+        "IMG_5316.jpg",
+        "IMG_5310.jpg",
+        "IMG_5309.jpg"
       ],
       "locations": [
         {
           "zoneId": "muro-jardineras",
+          "zone": "Muro blanco y jardineras",
           "reason": "Macetas colgantes en el muro y macetas en el suelo/borde."
         }
       ],
@@ -261,18 +287,20 @@
       "scientificName": "Begonia sp.",
       "category": "Follaje de semisombra y sombra",
       "status": "Regular",
+      "photo": "IMG_5310.jpg",
       "photos": [
-        "IMG_5322.heic",
-        "IMG_5317.heic",
-        "IMG_5316.heic",
-        "IMG_5315.heic",
-        "IMG_5313.heic",
-        "IMG_5310.heic",
-        "IMG_5309.heic"
+        "IMG_5322.jpg",
+        "IMG_5317.jpg",
+        "IMG_5316.jpg",
+        "IMG_5315.jpg",
+        "IMG_5313.jpg",
+        "IMG_5310.jpg",
+        "IMG_5309.jpg"
       ],
       "locations": [
         {
           "zoneId": "muro-jardineras",
+          "zone": "Muro blanco y jardineras",
           "reason": "Maceta colgante en el muro, jardinera de piedra y macetas en hilera."
         }
       ],
@@ -285,14 +313,16 @@
       "scientificName": "Ficus elastica",
       "category": "Follaje de semisombra y sombra",
       "status": "Bueno",
+      "photo": "IMG_5308.jpg",
       "photos": [
-        "IMG_5308.heic",
-        "IMG_5309.heic",
-        "IMG_5310.heic"
+        "IMG_5308.jpg",
+        "IMG_5309.jpg",
+        "IMG_5310.jpg"
       ],
       "locations": [
         {
           "zoneId": "muro-jardineras",
+          "zone": "Muro blanco y jardineras",
           "reason": "Maceta grande junto al muro blanco."
         }
       ],
@@ -305,21 +335,24 @@
       "scientificName": "Polypodiopsida / Asparagus setaceus",
       "category": "Follaje de semisombra y sombra",
       "status": "Regular",
+      "photo": "IMG_5318.jpg",
       "photos": [
-        "IMG_5328.heic",
-        "IMG_5326.heic",
-        "IMG_5322.heic",
-        "IMG_5317.heic",
-        "IMG_5318.heic",
-        "IMG_5308.heic"
+        "IMG_5328.jpg",
+        "IMG_5326.jpg",
+        "IMG_5322.jpg",
+        "IMG_5317.jpg",
+        "IMG_5318.jpg",
+        "IMG_5308.jpg"
       ],
       "locations": [
         {
           "zoneId": "escaleras-jardin",
+          "zone": "Escaleras y pasillo de escaleras",
           "reason": "Maceta en zona de escaleras."
         },
         {
           "zoneId": "muro-jardineras",
+          "zone": "Muro blanco y jardineras",
           "reason": "Macetas y jardineras junto al muro blanco."
         }
       ],
@@ -332,13 +365,15 @@
       "scientificName": "Tillandsia sp.",
       "category": "Follaje de semisombra y sombra",
       "status": "Regular",
+      "photo": "IMG_5319.jpg",
       "photos": [
-        "IMG_5319.heic",
-        "IMG_5324.heic"
+        "IMG_5319.jpg",
+        "IMG_5324.jpg"
       ],
       "locations": [
         {
           "zoneId": "muro-jardineras",
+          "zone": "Muro blanco y jardineras",
           "reason": "Colgadas en la estructura metálica junto al muro y en zona cercana."
         }
       ],
@@ -351,14 +386,16 @@
       "scientificName": "Codiaeum variegatum",
       "category": "Follaje de semisombra y sombra",
       "status": "Bueno",
+      "photo": "IMG_5328.jpg",
       "photos": [
-        "IMG_5323.heic",
-        "IMG_5328.heic",
-        "IMG_5324.heic"
+        "IMG_5323.jpg",
+        "IMG_5328.jpg",
+        "IMG_5324.jpg"
       ],
       "locations": [
         {
           "zoneId": "escaleras-jardin",
+          "zone": "Escaleras y pasillo de escaleras",
           "reason": "Macetas alineadas en las escaleras."
         }
       ],
@@ -371,14 +408,16 @@
       "scientificName": "Strelitzia sp.",
       "category": "Arbustos, trepadoras, frutales y suelo",
       "status": "Regular",
+      "photo": "IMG_5320.jpg",
       "photos": [
-        "IMG_5320.heic",
-        "IMG_5296.heic",
-        "IMG_5297.heic"
+        "IMG_5320.jpg",
+        "IMG_5296.jpg",
+        "IMG_5297.jpg"
       ],
       "locations": [
         {
           "zoneId": "parterre-suelo",
+          "zone": "Parterre / Suelo de jardín",
           "reason": "Mata grande en suelo/parterre junto al muro."
         }
       ],
@@ -391,13 +430,15 @@
       "scientificName": "Arbusto perenne",
       "category": "Arbustos, trepadoras, frutales y suelo",
       "status": "Bueno",
+      "photo": "IMG_5329.jpg",
       "photos": [
-        "IMG_5329.heic",
-        "IMG_5328.heic"
+        "IMG_5329.jpg",
+        "IMG_5328.jpg"
       ],
       "locations": [
         {
           "zoneId": "parterre-suelo",
+          "zone": "Parterre / Suelo de jardín",
           "reason": "Borde del parterre de tierra."
         }
       ],
@@ -410,13 +451,15 @@
       "scientificName": "Citrus limon",
       "category": "Arbustos, trepadoras, frutales y suelo",
       "status": "Regular",
+      "photo": "IMG_5298.jpg",
       "photos": [
-        "IMG_5299.heic",
-        "IMG_5298.heic"
+        "IMG_5299.jpg",
+        "IMG_5298.jpg"
       ],
       "locations": [
         {
           "zoneId": "parterre-suelo",
+          "zone": "Parterre / Suelo de jardín",
           "reason": "Plantado en tierra en el parterre junto al muro."
         }
       ],
@@ -429,12 +472,14 @@
       "scientificName": "Eriobotrya japonica",
       "category": "Arbustos, trepadoras, frutales y suelo",
       "status": "Bueno",
+      "photo": "IMG_5299.jpg",
       "photos": [
-        "IMG_5299.heic"
+        "IMG_5299.jpg"
       ],
       "locations": [
         {
           "zoneId": "parterre-suelo",
+          "zone": "Parterre / Suelo de jardín",
           "reason": "Plantado en tierra en el parterre junto al limonero."
         }
       ],
@@ -447,22 +492,25 @@
       "scientificName": "Hedera helix / Arbustos",
       "category": "Arbustos, trepadoras, frutales y suelo",
       "status": "Regular",
+      "photo": "IMG_5307.jpg",
       "photos": [
-        "IMG_5329.heic",
-        "IMG_5319.heic",
-        "IMG_5307.heic",
-        "IMG_5299.heic",
-        "IMG_5298.heic",
-        "IMG_5296.heic",
-        "IMG_5295.heic"
+        "IMG_5329.jpg",
+        "IMG_5319.jpg",
+        "IMG_5307.jpg",
+        "IMG_5299.jpg",
+        "IMG_5298.jpg",
+        "IMG_5296.jpg",
+        "IMG_5295.jpg"
       ],
       "locations": [
         {
           "zoneId": "parterre-suelo",
+          "zone": "Parterre / Suelo de jardín",
           "reason": "Cubriendo parte del muro y parterre."
         },
         {
           "zoneId": "muro-jardineras",
+          "zone": "Muro blanco y jardineras",
           "reason": "Jardinera y zona junto al muro con tallos trepadores/arbustivos."
         }
       ],
@@ -475,79 +523,28 @@
       "scientificName": "Plántulas / Herbáceas",
       "category": "Arbustos, trepadoras, frutales y suelo",
       "status": "Bueno",
+      "photo": "IMG_5337.jpg",
       "photos": [
-        "IMG_5337.heic",
-        "IMG_5297.heic",
-        "IMG_5299.heic",
-        "IMG_5298.heic",
-        "IMG_5295.heic"
+        "IMG_5337.jpg",
+        "IMG_5297.jpg",
+        "IMG_5299.jpg",
+        "IMG_5298.jpg",
+        "IMG_5295.jpg"
       ],
       "locations": [
         {
           "zoneId": "bancal-cultivo",
+          "zone": "Bancal de cultivo",
           "reason": "Plántulas jóvenes emergiendo en el sustrato del bancal con bordura de madera."
         },
         {
           "zoneId": "parterre-suelo",
+          "zone": "Parterre / Suelo de jardín",
           "reason": "Manchas verdes de hierbas/brotes en la tierra del parterre."
         }
       ],
       "diagnosis": "En fase inicial de desarrollo; sustrato húmedo y trabajado.",
       "care": "Regar suave con pulverizador o regadera fina para no desenterrar las plántulas; proteger del pisoteo."
-    }
-  ],
-  "seedsAndSupplies": [
-    {
-      "name": "Tomate marmande Raf (semillas ecológicas)",
-      "type": "Huerto"
-    },
-    {
-      "name": "Remolacha Detroit 2 (semillas ecológicas)",
-      "type": "Huerto"
-    },
-    {
-      "name": "Puerro grueso de Carentan (semillas ecológicas)",
-      "type": "Huerto"
-    },
-    {
-      "name": "Pepino marketmore (semillas ecológicas)",
-      "type": "Huerto"
-    },
-    {
-      "name": "Lechuga Mantecosa 4 estaciones (semillas ecológicas)",
-      "type": "Huerto"
-    },
-    {
-      "name": "Bróculi Verde Calabrese Natalino (semillas)",
-      "type": "Huerto"
-    },
-    {
-      "name": "Manzanilla Camomila (Matricaria chamomilla)",
-      "type": "Aromática / Medicinal"
-    },
-    {
-      "name": "Lavanda officinalis (Lavandula angustifolia)",
-      "type": "Aromática / Ornamental"
-    },
-    {
-      "name": "Dichondra repens (250 g)",
-      "type": "Tapizante / Césped"
-    },
-    {
-      "name": "Prado Japonés Batlle (500 g)",
-      "type": "Césped y flores"
-    },
-    {
-      "name": "Coleus Variados (semillas)",
-      "type": "Ornamental"
-    },
-    {
-      "name": "Fertilizante para diluir COMPO huerto y frutales 1L ecológico",
-      "type": "Suministro"
-    },
-    {
-      "name": "Velo de hibernación de polipropileno 2x5 m",
-      "type": "Suministro"
     }
   ]
 }
