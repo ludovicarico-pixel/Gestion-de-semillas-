@@ -885,18 +885,18 @@ function bindEvents() {
         const vals = [r.id, r.name, r.species, r.category, r.status, r.overall_verdict, locs, care.light, care.watering, care.substrate, care.maintenance, r.personal_notes];
         rows.push(vals.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
       }
-      downloadFile("﻿" + rows.join("
-"), "cuaderno_plantas_especies.csv", "text/csv;charset=utf-8");
+      downloadFile("﻿" + rows.join("\n"), "cuaderno_plantas_especies.csv", "text/csv;charset=utf-8");
     } else {
       const cols = ["id","name","species","tag","category","brand","prod_lot","expiry","price","spacing","harvest_photo","bed_photo","care_photo","harvest_sug","comp_sug","status","source","personal_notes","photo_url"];
       const rows = [cols.join(",")];
       for (const r of items) {
         rows.push(cols.map(c => `"${String(r[c] ?? "").replace(/"/g, '""')}"`).join(","));
       }
-      downloadFile("﻿" + rows.join("
-"), "cuaderno_huerto_datos.csv", "text/csv;charset=utf-8");
+      downloadFile("﻿" + rows.join("\n"), "cuaderno_huerto_datos.csv", "text/csv;charset=utf-8");
     }
   });
 }
 
-initApp();
+document.addEventListener("DOMContentLoaded", () => {
+  initApp();
+});
