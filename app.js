@@ -1,13 +1,17 @@
 const STORAGE_KEY = "cuaderno_huerto_github_pages_v1";
 const PLANTS_STORAGE_KEY = "cuaderno_huerto_plantas_especies_v2";
+const ANIMALS_STORAGE_KEY = "cuaderno_huerto_animalitos_v1";
 
 let defaultItems = [];
 let defaultPlants = [];
+let defaultAnimals = [];
 let items = [];
 let plants = [];
+let animals = [];
 let activeSection = "seeds";
 let activeView = "cards";
 let activePlantView = "cards";
+let activeAnimalView = "cards";
 
 function esc(str) {
   return String(str ?? "")
@@ -67,16 +71,37 @@ function loadPlantsLocal() {
   }
 }
 
+function saveAnimalsLocal() {
+  try {
+    localStorage.setItem(ANIMALS_STORAGE_KEY, JSON.stringify(animals));
+  } catch (_) {}
+}
+
+function loadAnimalsLocal() {
+  try {
+    const raw = localStorage.getItem(ANIMALS_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) && parsed.length > 0 ? parsed : null;
+  } catch (_) {
+    return null;
+  }
+}
+
 async function initApp() {
   try {
-    const [resItems, resPlants] = await Promise.all([
+    const [resItems, resPlants, resAnimals] = await Promise.all([
       fetch("items.json", { cache: "no-store" }),
-      fetch("plants.json", { cache: "no-store" })
+      fetch("plants.json", { cache: "no-store" }),
+      fetch("animals.json", { cache: "no-store" })
     ]);
     if (!resItems.ok) throw new Error("No se pudo cargar items.json");
     defaultItems = await resItems.json();
     if (resPlants.ok) {
       defaultPlants = await resPlants.json();
+    }
+    if (resAnimals.ok) {
+      defaultAnimals = await resAnimals.json();
     }
   } catch (err) {
     document.getElementById("countText").textContent =
@@ -90,30 +115,45 @@ async function initApp() {
   const savedPlants = loadPlantsLocal();
   plants = savedPlants || JSON.parse(JSON.stringify(defaultPlants));
 
+  const savedAnimals = loadAnimalsLocal();
+  animals = savedAnimals || JSON.parse(JSON.stringify(defaultAnimals));
+
   populateBrands();
   populatePlantCategories();
+  populateAnimalCategories();
   bindEvents();
   renderAll();
   renderPlants();
+  renderAnimals();
 }
 
 function switchSection(section) {
   activeSection = section;
   const seedsMain = document.getElementById("seedsSection");
   const plantsMain = document.getElementById("plantsSection");
+  const animalsMain = document.getElementById("animalsSection");
   const tabSeeds = document.getElementById("tabSeeds");
   const tabPlants = document.getElementById("tabPlants");
+  const tabAnimals = document.getElementById("tabAnimals");
+
+  seedsMain.classList.add("hidden");
+  plantsMain.classList.add("hidden");
+  if (animalsMain) animalsMain.classList.add("hidden");
+
+  tabSeeds.classList.remove("active");
+  tabPlants.classList.remove("active");
+  if (tabAnimals) tabAnimals.classList.remove("active");
 
   if (section === "plants") {
-    seedsMain.classList.add("hidden");
     plantsMain.classList.remove("hidden");
-    tabSeeds.classList.remove("active");
     tabPlants.classList.add("active");
     renderPlants();
+  } else if (section === "animals") {
+    if (animalsMain) animalsMain.classList.remove("hidden");
+    if (tabAnimals) tabAnimals.classList.add("active");
+    renderAnimals();
   } else {
-    plantsMain.classList.add("hidden");
     seedsMain.classList.remove("hidden");
-    tabPlants.classList.remove("active");
     tabSeeds.classList.add("active");
     renderAll();
   }
@@ -138,6 +178,21 @@ function populatePlantCategories() {
   const prev = select.value;
   const cats = [...new Set(plants.map(p => p.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
   select.innerHTML = '<option value="ALL">Todos los tipos</option>';
+  for (const c of cats) {
+    const opt = document.createElement("option");
+    opt.value = c;
+    opt.textContent = c;
+    if (c === prev) opt.selected = true;
+    select.appendChild(opt);
+  }
+}
+
+function populateAnimalCategories() {
+  const select = document.getElementById("animalCategoryFilter");
+  if (!select) return;
+  const prev = select.value;
+  const cats = [...new Set(animals.map(a => a.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
+  select.innerHTML = '<option value="ALL">Todos los grupos</option>';
   for (const c of cats) {
     const opt = document.createElement("option");
     opt.value = c;
@@ -187,6 +242,32 @@ function getFilteredPlants() {
       const text = [
         p.name, p.species, p.category, p.status, p.overall_verdict,
         locStr, careStr, p.personal_notes || ""
+      ].join(" ").toLowerCase();
+      if (!text.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function getFilteredAnimals() {
+  const qEl = document.getElementById("animalSearchInput");
+  const zoneEl = document.getElementById("animalZoneFilter");
+  const catEl = document.getElementById("animalCategoryFilter");
+  const q = qEl ? qEl.value.trim().toLowerCase() : "";
+  const zone = zoneEl ? zoneEl.value : "ALL";
+  const cat = catEl ? catEl.value : "ALL";
+
+  return animals.filter(a => {
+    const locs = a.locations || [];
+    if (zone !== "ALL" && !locs.some(l => l.zone === zone)) return false;
+    if (cat !== "ALL" && a.category !== cat) return false;
+    if (q) {
+      const locStr = locs.map(l => `${l.zone} ${l.spot} ${l.reason}`).join(" ");
+      const needs = a.needs_and_care || {};
+      const needsStr = `${needs.feeding || ""} ${needs.hydration || ""} ${needs.shelter_and_climate || ""} ${needs.health_and_management || ""}`;
+      const text = [
+        a.name, a.species, a.category, a.breed, a.age, a.sex_breakdown,
+        a.status, a.date_registered || "", a.info_notes || "", locStr, needsStr, a.personal_notes || ""
       ].join(" ").toLowerCase();
       if (!text.includes(q)) return false;
     }
@@ -252,6 +333,37 @@ function renderPlantStats() {
       <div class="stat-title">Con ajustes / revisar</div>
       <div class="stat-num">${reviewCount}</div>
       <div class="stat-desc">Matices de luz, riego o ubicación</div>
+    </div>
+  `;
+}
+
+function renderAnimalStats() {
+  const el = document.getElementById("animalStatsGrid");
+  if (!el) return;
+  const totalFichas = animals.length;
+  const totalAves = animals.reduce((sum, a) => sum + (Number(a.count) || 0), 0);
+  const lotes = animals.map(a => `${Number(a.count) || 0} ${a.id === 1 ? "polluelos" : "adultos"}`).join(" · ");
+
+  el.innerHTML = `
+    <div class="stat-box">
+      <div class="stat-title">Fichas de animales</div>
+      <div class="stat-num">${totalFichas}</div>
+      <div class="stat-desc">Registrados desde 2026-11-30</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-title">Total de aves</div>
+      <div class="stat-num">${totalAves}</div>
+      <div class="stat-desc">${esc(lotes || "Sin aves")}</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-title">Jóvenes</div>
+      <div class="stat-num">10</div>
+      <div class="stat-desc">~1,5 meses · Leghorn dorada + 2ª raza</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-title">Adultos Fayoumi</div>
+      <div class="stat-num">5</div>
+      <div class="stat-desc">~24 meses · 1 macho y 4 hembras</div>
     </div>
   `;
 }
@@ -376,7 +488,6 @@ function renderPlantCards(list) {
               <span class="pill">${esc(p.status)}</span>
             </div>
 
-            <!-- APARTADO DE UBICACIONES Y VALORACIÓN -->
             <div class="plant-locations-box">
               <div class="plant-section-label">Ubicaciones actuales y diagnóstico (${locs.length})</div>
               ${locs.map(l => `
@@ -390,7 +501,6 @@ function renderPlantCards(list) {
               `).join("")}
             </div>
 
-            <!-- CUIDADOS PARA QUE ESTÉ PERFECTA -->
             <div class="care-box">
               <div class="care-box-title">Cuidados para que esté perfecta</div>
               <p><strong>☀️ Luz:</strong> ${esc(care.light)}</p>
@@ -407,6 +517,78 @@ function renderPlantCards(list) {
           <div class="item-foot">
             <span>Toca la foto para ampliar</span>
             <button class="btn btn-light" type="button" onclick="openPlantModal(${p.id})">Editar ficha / ubicaciones</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function renderAnimalCards(list) {
+  const el = document.getElementById("animalCardsContainer");
+  if (!el) return;
+  if (!list.length) {
+    el.innerHTML = '<div class="stat-box">No hay fichas de animales con los filtros actuales.</div>';
+    return;
+  }
+  el.innerHTML = list.map(a => {
+    const locs = a.locations || [];
+    const needs = a.needs_and_care || {};
+    const zonesList = [...new Set(locs.map(l => l.zone))].join(" · ");
+    return `
+      <article class="plant-card">
+        <div>
+          <div class="plant-photo-banner" onclick="openLightbox('${esc(a.photo_url)}', '${esc(a.name)}')">
+            ${a.photo_url ? `<img src="${esc(a.photo_url)}" alt="${esc(a.name)}" loading="lazy" />` : ""}
+            <div class="plant-photo-badges">
+              <span class="pill pill-dark">${esc(zonesList || "Sin recinto")}</span>
+              <span class="pill">${esc(a.age || "")}</span>
+            </div>
+          </div>
+
+          <div class="plant-body">
+            <div class="item-top">
+              <div>
+                <h3 class="item-title">#${a.id} · ${esc(a.name)}</h3>
+                <div class="item-sub">${esc(a.breed || a.species)} · ${esc(a.sex_breakdown || "")}</div>
+              </div>
+              <span class="pill">${esc(a.status)}</span>
+            </div>
+
+            <div class="item-details">
+              <p><strong>Fecha de ficha:</strong> ${esc(a.date_registered || "2026-11-30")} · <strong>Cantidad:</strong> ${esc(a.count ?? "ND")}</p>
+              ${a.info_notes ? `<p><strong>Información:</strong> ${esc(a.info_notes)}</p>` : ""}
+            </div>
+
+            <div class="plant-locations-box">
+              <div class="plant-section-label">Ubicación y espacio (${locs.length})</div>
+              ${locs.map(l => `
+                <div class="loc-item">
+                  <div class="loc-item-head">
+                    <span class="loc-zone-name">📍 ${esc(l.zone)} — ${esc(l.spot)}</span>
+                    <span class="${getSuitabilityPillClass(l.suitability)}">${esc(l.suitability)}</span>
+                  </div>
+                  <p class="loc-reason">${esc(l.reason)}</p>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="care-box">
+              <div class="care-box-title">Necesidades y cuidados</div>
+              <p><strong>🌾 Alimentación:</strong> ${esc(needs.feeding)}</p>
+              <p><strong>💧 Agua:</strong> ${esc(needs.hydration)}</p>
+              <p><strong>🏠 Alojamiento y clima:</strong> ${esc(needs.shelter_and_climate)}</p>
+              <p><strong>🩺 Salud y manejo:</strong> ${esc(needs.health_and_management)}</p>
+            </div>
+
+            ${a.personal_notes ? `<div class="item-details"><p><strong>Mis notas:</strong> ${esc(a.personal_notes)}</p></div>` : ""}
+          </div>
+        </div>
+
+        <div class="plant-body" style="padding-top:0;">
+          <div class="item-foot">
+            <span>Toca la foto para ampliar</span>
+            <button class="btn btn-light" type="button" onclick="openAnimalModal(${a.id})">Editar ficha</button>
           </div>
         </div>
       </article>
@@ -510,6 +692,66 @@ function renderPlantTable(list) {
   `;
 }
 
+function renderAnimalTable(list) {
+  const el = document.getElementById("animalTableContainer");
+  if (!el) return;
+  if (!list.length) {
+    el.innerHTML = '<div style="padding:16px;">No hay fichas de animales con los filtros actuales.</div>';
+    return;
+  }
+  el.innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Grupo / Raza</th>
+          <th>Fecha / Edad / Cantidad</th>
+          <th>Necesidades y cuidados</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${list.map(a => {
+          const needs = a.needs_and_care || {};
+          return `
+            <tr>
+              <td>${a.id}</td>
+              <td>
+                <div style="display:flex;align-items:flex-start;">
+                  ${a.photo_url ? `<img src="${esc(a.photo_url)}" alt="${esc(a.name)}" class="table-thumb" onclick="openLightbox('${esc(a.photo_url)}', '${esc(a.name)}')" style="cursor:zoom-in;" />` : ""}
+                  <div>
+                    <strong>${esc(a.name)}</strong><br />
+                    <em>${esc(a.breed || a.species)}</em><br />
+                    <small>${esc(a.sex_breakdown || "")} · ${esc(a.status)}</small>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <small>
+                  <strong>Fecha:</strong> ${esc(a.date_registered || "2026-11-30")}<br />
+                  <strong>Edad:</strong> ${esc(a.age || "ND")}<br />
+                  <strong>Cantidad:</strong> ${esc(a.count ?? "ND")}<br />
+                  ${a.info_notes ? `<strong>Info:</strong> ${esc(a.info_notes)}` : ""}
+                </small>
+              </td>
+              <td>
+                <small>
+                  <strong>Alimentación:</strong> ${esc(needs.feeding)}<br />
+                  <strong>Agua:</strong> ${esc(needs.hydration)}<br />
+                  <strong>Alojamiento:</strong> ${esc(needs.shelter_and_climate)}<br />
+                  <strong>Manejo:</strong> ${esc(needs.health_and_management)}
+                  ${a.personal_notes ? `<br /><strong>Notas:</strong> ${esc(a.personal_notes)}` : ""}
+                </small>
+              </td>
+              <td><button class="btn btn-light" type="button" onclick="openAnimalModal(${a.id})">Editar</button></td>
+            </tr>
+          `;
+        }).join("")}
+      </tbody>
+    </table>
+  `;
+}
+
 function renderAll() {
   populateBrands();
   renderStats();
@@ -546,6 +788,30 @@ function renderPlants() {
     cardsEl.classList.add("hidden");
     tableEl.classList.remove("hidden");
     renderPlantTable(filtered);
+  }
+}
+
+function renderAnimals() {
+  if (!document.getElementById("animalsSection")) return;
+  populateAnimalCategories();
+  renderAnimalStats();
+  const filtered = getFilteredAnimals();
+  const countEl = document.getElementById("animalCountText");
+  if (countEl) {
+    countEl.textContent = `Mostrando ${filtered.length} de ${animals.length} fichas de animales`;
+  }
+  const cardsEl = document.getElementById("animalCardsContainer");
+  const tableEl = document.getElementById("animalTableContainer");
+  if (!cardsEl || !tableEl) return;
+
+  if (activeAnimalView === "cards") {
+    cardsEl.classList.remove("hidden");
+    tableEl.classList.add("hidden");
+    renderAnimalCards(filtered);
+  } else {
+    cardsEl.classList.add("hidden");
+    tableEl.classList.remove("hidden");
+    renderAnimalTable(filtered);
   }
 }
 
@@ -636,6 +902,36 @@ function closePlantModal() {
   document.getElementById("plantModalOverlay").classList.add("hidden");
 }
 
+function openAnimalModal(id) {
+  const a = animals.find(x => x.id === id);
+  if (!a) return;
+  document.getElementById("animalEditId").value = a.id;
+  document.getElementById("animalModalHeading").textContent = `Editar ficha #${a.id} · ${a.name}`;
+  document.getElementById("animalEditName").value = a.name || "";
+  document.getElementById("animalEditBreed").value = a.breed || "";
+  document.getElementById("animalEditAge").value = a.age || "";
+  document.getElementById("animalEditCount").value = a.count ?? "";
+  document.getElementById("animalEditSex").value = a.sex_breakdown || "";
+  document.getElementById("animalEditDate").value = a.date_registered || "2026-11-30";
+  document.getElementById("animalEditStatus").value = a.status || "";
+  document.getElementById("animalEditPhoto").value = a.photo_url || "";
+  document.getElementById("animalEditPhotoFile").value = "";
+  document.getElementById("animalEditInfo").value = a.info_notes || "";
+
+  const needs = a.needs_and_care || {};
+  document.getElementById("animalEditFeeding").value = needs.feeding || "";
+  document.getElementById("animalEditHydration").value = needs.hydration || "";
+  document.getElementById("animalEditShelter").value = needs.shelter_and_climate || "";
+  document.getElementById("animalEditHealth").value = needs.health_and_management || "";
+  document.getElementById("animalEditNotes").value = a.personal_notes || "";
+  document.getElementById("animalModalOverlay").classList.remove("hidden");
+}
+
+function closeAnimalModal() {
+  const overlay = document.getElementById("animalModalOverlay");
+  if (overlay) overlay.classList.add("hidden");
+}
+
 function downloadFile(content, filename, mime) {
   const blob = new Blob([content], { type: mime });
   const url = URL.createObjectURL(blob);
@@ -687,6 +983,7 @@ function readImageAsCompactDataUrl(file, maxSize = 480, quality = 0.82) {
 function bindEvents() {
   document.getElementById("tabSeeds").addEventListener("click", () => switchSection("seeds"));
   document.getElementById("tabPlants").addEventListener("click", () => switchSection("plants"));
+  document.getElementById("tabAnimals")?.addEventListener("click", () => switchSection("animals"));
 
   document.getElementById("searchInput").addEventListener("input", renderAll);
   document.getElementById("categoryFilter").addEventListener("change", renderAll);
@@ -697,6 +994,10 @@ function bindEvents() {
   document.getElementById("plantZoneFilter").addEventListener("change", renderPlants);
   document.getElementById("plantSuitabilityFilter").addEventListener("change", renderPlants);
   document.getElementById("plantCategoryFilter").addEventListener("change", renderPlants);
+
+  document.getElementById("animalSearchInput")?.addEventListener("input", renderAnimals);
+  document.getElementById("animalZoneFilter")?.addEventListener("change", renderAnimals);
+  document.getElementById("animalCategoryFilter")?.addEventListener("change", renderAnimals);
 
   document.getElementById("btnZoneAll").addEventListener("click", () => {
     document.getElementById("plantZoneFilter").value = "ALL";
@@ -731,6 +1032,20 @@ function bindEvents() {
     renderPlants();
   });
 
+  document.getElementById("btnAnimalCards")?.addEventListener("click", () => {
+    activeAnimalView = "cards";
+    document.getElementById("btnAnimalCards").classList.add("active");
+    document.getElementById("btnAnimalTable").classList.remove("active");
+    renderAnimals();
+  });
+
+  document.getElementById("btnAnimalTable")?.addEventListener("click", () => {
+    activeAnimalView = "table";
+    document.getElementById("btnAnimalTable").classList.add("active");
+    document.getElementById("btnAnimalCards").classList.remove("active");
+    renderAnimals();
+  });
+
   document.getElementById("btnClear").addEventListener("click", () => {
     document.getElementById("searchInput").value = "";
     document.getElementById("categoryFilter").value = "ALL";
@@ -745,6 +1060,13 @@ function bindEvents() {
     document.getElementById("plantSuitabilityFilter").value = "ALL";
     document.getElementById("plantCategoryFilter").value = "ALL";
     renderPlants();
+  });
+
+  document.getElementById("btnAnimalClear")?.addEventListener("click", () => {
+    if (document.getElementById("animalSearchInput")) document.getElementById("animalSearchInput").value = "";
+    if (document.getElementById("animalZoneFilter")) document.getElementById("animalZoneFilter").value = "ALL";
+    if (document.getElementById("animalCategoryFilter")) document.getElementById("animalCategoryFilter").value = "ALL";
+    renderAnimals();
   });
 
   document.querySelectorAll("[data-quick-status]").forEach(btn => {
@@ -774,6 +1096,15 @@ function bindEvents() {
     try {
       const compactUrl = await readImageAsCompactDataUrl(file, 540, 0.82);
       document.getElementById("plantEditPhoto").value = compactUrl;
+    } catch (_) {}
+  });
+
+  document.getElementById("animalEditPhotoFile")?.addEventListener("change", async e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    try {
+      const compactUrl = await readImageAsCompactDataUrl(file, 540, 0.82);
+      document.getElementById("animalEditPhoto").value = compactUrl;
     } catch (_) {}
   });
 
@@ -851,6 +1182,38 @@ function bindEvents() {
     renderPlants();
   });
 
+  document.getElementById("btnCancelAnimalModal")?.addEventListener("click", closeAnimalModal);
+  document.getElementById("animalModalOverlay")?.addEventListener("click", e => {
+    if (e.target.id === "animalModalOverlay") closeAnimalModal();
+  });
+
+  document.getElementById("animalEditForm")?.addEventListener("submit", e => {
+    e.preventDefault();
+    const id = Number(document.getElementById("animalEditId").value);
+    const a = animals.find(x => x.id === id);
+    if (!a) return;
+    a.name = document.getElementById("animalEditName").value.trim() || a.name;
+    a.breed = document.getElementById("animalEditBreed").value.trim() || a.breed;
+    a.age = document.getElementById("animalEditAge").value.trim() || a.age;
+    const cntVal = document.getElementById("animalEditCount").value.trim();
+    a.count = cntVal === "" ? a.count : Number(cntVal);
+    a.sex_breakdown = document.getElementById("animalEditSex").value.trim() || a.sex_breakdown;
+    a.date_registered = document.getElementById("animalEditDate").value.trim() || a.date_registered;
+    a.status = document.getElementById("animalEditStatus").value.trim() || a.status;
+    a.photo_url = document.getElementById("animalEditPhoto").value.trim();
+    a.info_notes = document.getElementById("animalEditInfo").value.trim();
+    a.needs_and_care = {
+      feeding: document.getElementById("animalEditFeeding").value.trim(),
+      hydration: document.getElementById("animalEditHydration").value.trim(),
+      shelter_and_climate: document.getElementById("animalEditShelter").value.trim(),
+      health_and_management: document.getElementById("animalEditHealth").value.trim()
+    };
+    a.personal_notes = document.getElementById("animalEditNotes").value.trim();
+    saveAnimalsLocal();
+    closeAnimalModal();
+    renderAnimals();
+  });
+
   document.getElementById("btnCloseLightbox").addEventListener("click", closeLightbox);
   document.getElementById("photoLightbox").addEventListener("click", e => {
     if (e.target.id === "photoLightbox") closeLightbox();
@@ -860,15 +1223,20 @@ function bindEvents() {
     if (confirm("¿Restablecer los datos originales y borrar tus cambios locales?")) {
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(PLANTS_STORAGE_KEY);
+      localStorage.removeItem(ANIMALS_STORAGE_KEY);
       items = defaultItems.map(x => ({ ...x, personal_notes: "", photo_url: "" }));
       plants = JSON.parse(JSON.stringify(defaultPlants));
+      animals = JSON.parse(JSON.stringify(defaultAnimals));
       renderAll();
       renderPlants();
+      renderAnimals();
     }
   });
 
   document.getElementById("btnExportJson").addEventListener("click", () => {
-    if (activeSection === "plants") {
+    if (activeSection === "animals") {
+      downloadFile(JSON.stringify(animals, null, 2), "cuaderno_animalitos.json", "application/json;charset=utf-8");
+    } else if (activeSection === "plants") {
       downloadFile(JSON.stringify(plants, null, 2), "cuaderno_plantas_especies.json", "application/json;charset=utf-8");
     } else {
       downloadFile(JSON.stringify(items, null, 2), "cuaderno_huerto_datos.json", "application/json;charset=utf-8");
@@ -876,7 +1244,16 @@ function bindEvents() {
   });
 
   document.getElementById("btnExportCsv").addEventListener("click", () => {
-    if (activeSection === "plants") {
+    if (activeSection === "animals") {
+      const cols = ["id","name","breed","category","count","age","sex_breakdown","date_registered","status","info_notes","alimentacion","agua","alojamiento","manejo","personal_notes"];
+      const rows = [cols.join(",")];
+      for (const r of animals) {
+        const needs = r.needs_and_care || {};
+        const vals = [r.id, r.name, r.breed, r.category, r.count, r.age, r.sex_breakdown, r.date_registered, r.status, r.info_notes, needs.feeding, needs.hydration, needs.shelter_and_climate, needs.health_and_management, r.personal_notes];
+        rows.push(vals.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
+      }
+      downloadFile("﻿" + rows.join("\n"), "cuaderno_animalitos.csv", "text/csv;charset=utf-8");
+    } else if (activeSection === "plants") {
       const cols = ["id","name","species","category","status","overall_verdict","ubicaciones","luz","riego","sustrato","mantenimiento","personal_notes"];
       const rows = [cols.join(",")];
       for (const r of plants) {
