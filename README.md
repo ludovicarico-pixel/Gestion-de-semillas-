@@ -1,16 +1,11 @@
-# Cuaderno de Huerto — GitHub Pages
+# Semillas · Nueva versión de la pestaña Semillas
 
-Aplicación web estática con los **41 registros** del inventario (31 semillas, 4 bulbos, 4 envases/tarros a granel e insumos).
+Este paquete contiene la nueva versión de la pestaña **Semillas** lista para subir a GitHub:
 
-## Estructura del proyecto
-- `index.html`: interfaz principal.
-- `styles.css`: estilos visuales.
-- `app.js`: filtros, búsqueda, vista de tarjetas/tabla, edición con `localStorage` y exportación JSON/CSV.
-- `items.json`: base de datos en JSON con todos los registros.
+- `index.html`: aplicación web completa de la pestaña **Semillas** (39 entradas catalogadas, vista frontal automática de cada sobre/envase sin necesidad de subir nada en la web, campos no presentes marcados como **ND**, calendario mensual de enero a diciembre con enlaces directos a Google Calendar y descarga `.ics`, seguimiento cronológico de siembra con ejemplo `30/11/2026` en `Bancal Nº 1` y planificación de **7 bancales** con siembra escalonada y rotación adaptada a Tánger).
 
-## Cómo publicarlo gratis en GitHub Pages
-1. Crea un repositorio nuevo en **GitHub** (por ejemplo `cuaderno-huerto`).
-2. Sube estos 4 archivos (`index.html`, `styles.css`, `app.js`, `items.json`) a la raíz del repositorio.
-3. Ve a **Settings → Pages** en tu repositorio de GitHub.
-4. En **Build and deployment → Branch**, selecciona `main` y carpeta `/ (root)` y guarda.
-5. En un par de minutos tendrás tu web publicada y accesible desde ordenador y móvil.
+## Cómo subir el contenido del ZIP a GitHub
+
+1. Extrae este archivo `.zip` en tu equipo.
+2. En tu repositorio de GitHub, abre la carpeta correspondiente a la pestaña **Semillas** (o la raíz/carpeta de la web donde vayas a alojar esta pestaña).
+3. Sube `index.html` (reemplazando la versión anterior de esa pestaña) y realiza el *commit*.
