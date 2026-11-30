@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cuaderno de Huerto y Plantas · GitHub Pages</title>
+  <title>Cuaderno de Huerto · GitHub Pages</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-flex">
       <div>
-        <h1>Cuaderno de Huerto y Plantas</h1>
-        <p>Inventario interactivo de semillas, bulbos, granel e insumos + Catálogo de plantas por ubicación</p>
+        <h1>Cuaderno de Huerto</h1>
+        <p>Inventario interactivo de semillas, bulbos, granel e insumos · Listo para GitHub Pages</p>
       </div>
       <div class="header-buttons">
         <button id="btnExportJson" class="btn btn-ghost" type="button">Exportar JSON</button>
@@ -21,13 +21,7 @@
     </div>
   </header>
 
-  <nav class="container section-tabs" aria-label="Secciones del cuaderno">
-    <button id="tabSeeds" class="tab-btn active" type="button">Semillas e Insumos</button>
-    <button id="tabPlants" class="tab-btn" type="button">Plantas (Terraza, Jardín de invierno y Escaleras)</button>
-  </nav>
-
-  <!-- SECCIÓN 1: SEMILLAS E INSUMOS -->
-  <main id="seedsSection" class="container main-content">
+  <main class="container main-content">
     <section id="statsGrid" class="stats-grid" aria-label="Resumen del inventario"></section>
 
     <section class="alert-box">
@@ -75,39 +69,6 @@
     <section id="tableContainer" class="table-card hidden"></section>
   </main>
 
-  <!-- SECCIÓN 2: PLANTAS POR UBICACIÓN -->
-  <main id="plantsSection" class="container main-content hidden">
-    <section id="plantStatsGrid" class="stats-grid" aria-label="Resumen de plantas"></section>
-
-    <section class="filter-bar" aria-label="Filtros de plantas">
-      <input id="plantSearchInput" type="text" placeholder="Buscar planta, especie, ubicación, luz o cuidados..." />
-      <select id="plantZoneFilter">
-        <option value="ALL">Todas las ubicaciones</option>
-        <option value="Terraza">Terraza</option>
-        <option value="Jardín de invierno">Jardín de invierno</option>
-        <option value="Escaleras">Escaleras</option>
-        <option value="Jardín de invierno / Terraza">Jardín de invierno / Terraza</option>
-        <option value="Sin asignar">Sin asignar</option>
-      </select>
-      <select id="plantCategoryFilter">
-        <option value="ALL">Todas las clasificaciones</option>
-      </select>
-      <div class="view-toggle">
-        <button id="btnPlantCards" class="btn btn-light active" type="button">Tarjetas</button>
-        <button id="btnPlantTable" class="btn btn-light" type="button">Tabla</button>
-      </div>
-    </section>
-
-    <div class="count-row">
-      <span id="plantCountText">Cargando plantas...</span>
-      <button id="btnPlantClear" class="btn btn-light" type="button">Limpiar filtros</button>
-    </div>
-
-    <section id="plantCardsContainer" class="cards-grid"></section>
-    <section id="plantTableContainer" class="table-card hidden"></section>
-  </main>
-
-  <!-- MODAL EDICIÓN SEMILLAS -->
   <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
     <div class="modal-panel">
       <h2 id="modalHeading">Editar registro</h2>
@@ -153,50 +114,6 @@
 
         <div class="modal-actions">
           <button id="btnCancelModal" class="btn btn-light" type="button">Cancelar</button>
-          <button class="btn btn-accent" type="submit">Guardar</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL EDICIÓN PLANTAS -->
-  <div id="plantModalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="plantModalHeading">
-    <div class="modal-panel">
-      <h2 id="plantModalHeading">Editar planta</h2>
-      <p id="plantModalMeta" class="modal-meta"></p>
-      <form id="plantEditForm">
-        <input type="hidden" id="plantEditId" />
-        <label class="form-label" for="plantEditName">Nombre común / Identificación</label>
-        <input class="form-input" type="text" id="plantEditName" required />
-
-        <label class="form-label" for="plantEditSpecies">Nombre científico / Especie</label>
-        <input class="form-input" type="text" id="plantEditSpecies" />
-
-        <div class="form-grid-2">
-          <div>
-            <label class="form-label" for="plantEditZone">Ubicación principal</label>
-            <select class="form-input" id="plantEditZone">
-              <option value="Terraza">Terraza</option>
-              <option value="Jardín de invierno">Jardín de invierno</option>
-              <option value="Escaleras">Escaleras</option>
-              <option value="Jardín de invierno / Terraza">Jardín de invierno / Terraza</option>
-              <option value="Sin asignar">Sin asignar</option>
-            </select>
-          </div>
-          <div>
-            <label class="form-label" for="plantEditDetail">Detalle de ubicación</label>
-            <input class="form-input" type="text" id="plantEditDetail" />
-          </div>
-        </div>
-
-        <label class="form-label" for="plantEditCare">Cuidados y observaciones</label>
-        <textarea class="form-input form-textarea" id="plantEditCare"></textarea>
-
-        <label class="form-label" for="plantEditNotes">Notas personales</label>
-        <textarea class="form-input form-textarea" id="plantEditNotes"></textarea>
-
-        <div class="modal-actions">
-          <button id="btnCancelPlantModal" class="btn btn-light" type="button">Cancelar</button>
           <button class="btn btn-accent" type="submit">Guardar</button>
         </div>
       </form>
