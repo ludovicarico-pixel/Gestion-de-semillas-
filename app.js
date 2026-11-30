@@ -82,10 +82,75 @@ function loadAnimalsLocal() {
     const raw = localStorage.getItem(ANIMALS_STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) && parsed.length > 0 ? parsed : null;
+    return Array.isArray(parsed) && parsed.length > 0 && parsed[0].needs_and_care ? parsed : null;
   } catch (_) {
     return null;
   }
+}
+
+function getFallbackAnimals() {
+  return [
+    {
+      id: 1,
+      name: "Polluelos en crecimiento (~1,5 meses · Lote de 10)",
+      species: "Gallus gallus domesticus",
+      category: "Aves jóvenes · Lote de 10",
+      breed: "Leghorn dorada y segunda raza por confirmar",
+      count: 10,
+      age: "~1,5 meses (6 semanas)",
+      sex_breakdown: "10 polluelos (sexado y segunda raza por confirmar al crecer)",
+      photo_url: "polluelos.jpg",
+      status: "En crecimiento",
+      overall_verdict: "Óptima",
+      date_registered: "2026-11-30",
+      locations: [
+        {
+          zone: "Gallinero / Recinto joven",
+          spot: "Recinto cerrado con muro de piedra y malla metálica (comedero negro, tolva y bebedero rojo)",
+          suitability: "Óptima",
+          reason: "Recinto separado del grupo adulto para evitar dominancia o picaje, con comederos y bebedero accesibles."
+        }
+      ],
+      needs_and_care: {
+        feeding: "Pienso de crecimiento/arranque para aves jóvenes (alrededor de 18–20 % de proteína según fabricante) a libre disposición o en raciones limpias. A las ~6 semanas los polluelos ligeros/activos como Leghorn y razas rústicas crecen rápido y empluman; evitar que escarben y desperdicien el pienso dentro del comedero.",
+        hydration: "Agua fresca, limpia y renovada todos los días. A esta edad beben con frecuencia pero pueden volcar o ensuciar recipientes abiertos; mantener el bebedero estable y fuera de zonas donde se acumule suciedad o humedad excesiva.",
+        shelter_and_climate: "A las ~6 semanas (aprox. 1,5 meses) la mayoría ya tienen gran parte del plumaje juvenil, pero siguen siendo sensibles a corrientes frías, humedad nocturna y cambios bruscos de temperatura. Asegurar refugio seco, buena ventilación sin corrientes directas y primeras perchas bajas cuando empiecen a subirse.",
+        health_and_management: "Vigilar a diario vivacidad, plumaje limpio, crestas, ojos despejados y deyecciones normales. Como las aves ligeras (tipo Leghorn) y razas rústicas son muy activas, prevenir el aburrimiento y el picoteo; registrar el sexado y la identificación de la segunda raza cuando se diferencien mejor."
+      },
+      info_notes: "Lote de 10 polluelos de ~1,5 meses (6 semanas) registrados el 2026-11-30. Se aprecian ejemplares con rasgos de Leghorn dorada y al menos una segunda raza por confirmar conforme avancen en desarrollo.",
+      personal_notes: ""
+    },
+    {
+      id: 2,
+      name: "Fayoumi adultos (~24 meses · 1 macho y 4 hembras)",
+      species: "Gallus gallus domesticus",
+      category: "Aves adultas · Grupo de 5",
+      breed: "Fayoumi",
+      count: 5,
+      age: "~24 meses (2 años)",
+      sex_breakdown: "1 macho y 4 hembras",
+      photo_url: "fayoumi.jpg",
+      status: "Adultos en mantenimiento",
+      overall_verdict: "Óptima",
+      date_registered: "2026-11-30",
+      locations: [
+        {
+          zone: "Gallinero / Recinto adultos",
+          spot: "Compartimento con muro de piedra, malla, cama con paja/tierra y comedero con grano",
+          suitability: "Óptima",
+          reason: "Recinto de piedra y malla con sustrato de paja/tierra para escarbar y comederos adecuados para el grupo de 1 macho y 4 hembras."
+        }
+      ],
+      needs_and_care: {
+        feeding: "A los ~24 meses son aves adultas maduras. La Fayoumi es una raza ligera, muy activa y forrajera con metabolismo ágil: mantener una base equilibrada para adultas/ponedoras (pienso o mezcla con grano sin excederse en granos muy energéticos que engrasen) y disponer de grit/fuente de calcio a libre elección cuando estén en puesta.",
+        hydration: "Agua fresca y limpia todos los días, aumentando la vigilancia en épocas cálidas o de mayor actividad. Revisar que el agua no se llene de paja o tierra del recinto.",
+        shelter_and_climate: "La raza Fayoumi destaca por su rusticidad, agilidad y buena adaptación al calor, pero a los 24 meses necesita refugio seco, resguardado del viento frío y la humedad, con perchas cómodas y nidales limpios. Al ser aves muy ágiles y voladoras, mantener la malla superior o perimetral bien cerrada.",
+        health_and_management: "A los 2 años conviene revisar periódicamente el estado corporal (sin delgadez extrema ni sobrepeso), crestas, fosas nasales, patas y plumaje, prestando atención a épocas de muda y posibles parásitos externos (ácaros/piojos) en cama y perchas. Mantener una proporción equilibrada de 1 macho con 4 hembras y observar que no haya acoso excesivo."
+      },
+      info_notes: "Grupo adulto de ~24 meses (2 años) formado por 1 macho y 4 hembras de raza Fayoumi, registrada el 2026-11-30. Raza rústica, activa y de porte ligero/elegante.",
+      personal_notes: ""
+    }
+  ];
 }
 
 async function initApp() {
@@ -101,12 +166,19 @@ async function initApp() {
       defaultPlants = await resPlants.json();
     }
     if (resAnimals.ok) {
-      defaultAnimals = await resAnimals.json();
+      const parsedAnimals = await resAnimals.json();
+      if (Array.isArray(parsedAnimals) && parsedAnimals.length > 0) {
+        defaultAnimals = parsedAnimals;
+      }
     }
   } catch (err) {
     document.getElementById("countText").textContent =
       "Nota: Abre este proyecto desde un servidor o GitHub Pages para cargar items.json (" + err.message + ").";
     return;
+  }
+
+  if (!Array.isArray(defaultAnimals) || defaultAnimals.length === 0) {
+    defaultAnimals = getFallbackAnimals();
   }
 
   const saved = loadLocal();
@@ -342,7 +414,11 @@ function renderAnimalStats() {
   if (!el) return;
   const totalFichas = animals.length;
   const totalAves = animals.reduce((sum, a) => sum + (Number(a.count) || 0), 0);
-  const lotes = animals.map(a => `${Number(a.count) || 0} ${a.id === 1 ? "polluelos" : "adultos"}`).join(" · ");
+  const youngGroup = animals.find(a => a.id === 1 || String(a.age || "").includes("1,5"));
+  const adultGroup = animals.find(a => a.id === 2 || String(a.breed || "").toLowerCase().includes("fayoumi"));
+  const youngCount = youngGroup ? (Number(youngGroup.count) || 0) : 0;
+  const adultCount = adultGroup ? (Number(adultGroup.count) || 0) : 0;
+  const lotes = animals.map(a => `${Number(a.count) || 0} ${a.id === 1 ? "polluelos" : "aves"}`).join(" · ");
 
   el.innerHTML = `
     <div class="stat-box">
@@ -356,14 +432,14 @@ function renderAnimalStats() {
       <div class="stat-desc">${esc(lotes || "Sin aves")}</div>
     </div>
     <div class="stat-box">
-      <div class="stat-title">Jóvenes</div>
-      <div class="stat-num">10</div>
-      <div class="stat-desc">~1,5 meses · Leghorn dorada + 2ª raza</div>
+      <div class="stat-title">Jóvenes (~1,5 meses)</div>
+      <div class="stat-num">${youngCount}</div>
+      <div class="stat-desc">Leghorn dorada + 2ª raza por confirmar</div>
     </div>
     <div class="stat-box">
-      <div class="stat-title">Adultos Fayoumi</div>
-      <div class="stat-num">5</div>
-      <div class="stat-desc">~24 meses · 1 macho y 4 hembras</div>
+      <div class="stat-title">Fayoumi adultos (~24m)</div>
+      <div class="stat-num">${adultCount}</div>
+      <div class="stat-desc">${esc(adultGroup?.sex_breakdown || "1 macho y 4 hembras")}</div>
     </div>
   `;
 }
@@ -574,7 +650,7 @@ function renderAnimalCards(list) {
             </div>
 
             <div class="care-box">
-              <div class="care-box-title">Necesidades y cuidados</div>
+              <div class="care-box-title">Necesidades y cuidados según edad y raza</div>
               <p><strong>🌾 Alimentación:</strong> ${esc(needs.feeding)}</p>
               <p><strong>💧 Agua:</strong> ${esc(needs.hydration)}</p>
               <p><strong>🏠 Alojamiento y clima:</strong> ${esc(needs.shelter_and_climate)}</p>
@@ -1252,7 +1328,7 @@ function bindEvents() {
         const vals = [r.id, r.name, r.breed, r.category, r.count, r.age, r.sex_breakdown, r.date_registered, r.status, r.info_notes, needs.feeding, needs.hydration, needs.shelter_and_climate, needs.health_and_management, r.personal_notes];
         rows.push(vals.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
       }
-      downloadFile("﻿" + rows.join("\n"), "cuaderno_animalitos.csv", "text/csv;charset=utf-8");
+      downloadFile("\uFEFF" + rows.join("\n"), "cuaderno_animalitos.csv", "text/csv;charset=utf-8");
     } else if (activeSection === "plants") {
       const cols = ["id","name","species","category","status","overall_verdict","ubicaciones","luz","riego","sustrato","mantenimiento","personal_notes"];
       const rows = [cols.join(",")];
@@ -1262,14 +1338,14 @@ function bindEvents() {
         const vals = [r.id, r.name, r.species, r.category, r.status, r.overall_verdict, locs, care.light, care.watering, care.substrate, care.maintenance, r.personal_notes];
         rows.push(vals.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
       }
-      downloadFile("﻿" + rows.join("\n"), "cuaderno_plantas_especies.csv", "text/csv;charset=utf-8");
+      downloadFile("\uFEFF" + rows.join("\n"), "cuaderno_plantas_especies.csv", "text/csv;charset=utf-8");
     } else {
       const cols = ["id","name","species","tag","category","brand","prod_lot","expiry","price","spacing","harvest_photo","bed_photo","care_photo","harvest_sug","comp_sug","status","source","personal_notes","photo_url"];
       const rows = [cols.join(",")];
       for (const r of items) {
         rows.push(cols.map(c => `"${String(r[c] ?? "").replace(/"/g, '""')}"`).join(","));
       }
-      downloadFile("﻿" + rows.join("\n"), "cuaderno_huerto_datos.csv", "text/csv;charset=utf-8");
+      downloadFile("\uFEFF" + rows.join("\n"), "cuaderno_huerto_datos.csv", "text/csv;charset=utf-8");
     }
   });
 }
