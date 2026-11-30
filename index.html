@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cuaderno de Huerto · GitHub Pages</title>
+  <title>Cuaderno de Huerto y Plantas · GitHub Pages</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-flex">
       <div>
-        <h1>Cuaderno de Huerto</h1>
-        <p>Inventario interactivo de semillas, bulbos, granel e insumos · Listo para GitHub Pages</p>
+        <h1>Cuaderno de Huerto y Plantas</h1>
+        <p>Inventario interactivo de semillas, bulbos, granel e insumos + Fichas por especie y ubicaciones</p>
       </div>
       <div class="header-buttons">
         <button id="btnExportJson" class="btn btn-ghost" type="button">Exportar JSON</button>
@@ -21,7 +21,13 @@
     </div>
   </header>
 
-  <main class="container main-content">
+  <nav class="container section-tabs" aria-label="Secciones del cuaderno">
+    <button id="tabSeeds" class="tab-btn active" type="button">Semillas e Insumos</button>
+    <button id="tabPlants" class="tab-btn" type="button">Plantas por Especie y Ubicaciones</button>
+  </nav>
+
+  <!-- SECCIÓN 1: SEMILLAS E INSUMOS -->
+  <main id="seedsSection" class="container main-content">
     <section id="statsGrid" class="stats-grid" aria-label="Resumen del inventario"></section>
 
     <section class="alert-box">
@@ -69,6 +75,56 @@
     <section id="tableContainer" class="table-card hidden"></section>
   </main>
 
+  <!-- SECCIÓN 2: PLANTAS POR ESPECIE Y UBICACIONES -->
+  <main id="plantsSection" class="container main-content hidden">
+    <section id="plantStatsGrid" class="stats-grid" aria-label="Resumen de plantas"></section>
+
+    <!-- BLOQUE RESUMEN POR UBICACIONES -->
+    <section class="zones-overview" aria-label="Resumen por ubicaciones">
+      <div class="zones-overview-head">
+        <div>
+          <h2>Mapa por ubicaciones</h2>
+          <p>Haz clic en una zona para filtrar las especies presentes y revisar si cada sitio es óptimo o mejorable.</p>
+        </div>
+        <button id="btnZoneAll" class="btn btn-light active" type="button">Ver todas las zonas</button>
+      </div>
+      <div id="zonesSummaryGrid" class="zones-grid"></div>
+    </section>
+
+    <section class="filter-bar" aria-label="Filtros de plantas">
+      <input id="plantSearchInput" type="text" placeholder="Buscar especie, ubicación, luz, riego o cuidados..." />
+      <select id="plantZoneFilter">
+        <option value="ALL">Todas las ubicaciones</option>
+        <option value="Terraza">Terraza</option>
+        <option value="Jardín de invierno">Jardín de invierno</option>
+        <option value="Escaleras">Escaleras</option>
+      </select>
+      <select id="plantSuitabilityFilter">
+        <option value="ALL">Todas las valoraciones</option>
+        <option value="Óptima">Ubicación óptima</option>
+        <option value="Buena con matices">Buena con matices</option>
+        <option value="Conviene reubicar">Conviene reubicar</option>
+        <option value="Por ubicar">Por ubicar</option>
+      </select>
+      <select id="plantCategoryFilter">
+        <option value="ALL">Todos los tipos</option>
+      </select>
+      <div class="view-toggle">
+        <button id="btnPlantCards" class="btn btn-light active" type="button">Fichas</button>
+        <button id="btnPlantTable" class="btn btn-light" type="button">Tabla</button>
+      </div>
+    </section>
+
+    <div class="count-row">
+      <span id="plantCountText">Cargando plantas...</span>
+      <button id="btnPlantClear" class="btn btn-light" type="button">Limpiar filtros</button>
+    </div>
+
+    <section id="plantCardsContainer" class="plant-cards-grid"></section>
+    <section id="plantTableContainer" class="table-card hidden"></section>
+  </main>
+
+  <!-- MODAL EDICIÓN SEMILLAS -->
   <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
     <div class="modal-panel">
       <h2 id="modalHeading">Editar registro</h2>
@@ -100,7 +156,7 @@
 
         <label class="form-label" for="editPhotoUrl">Foto pequeña (enlace o imagen local)</label>
         <div class="photo-input-row">
-          <input class="form-input" type="text" id="editPhotoUrl" placeholder="Ej. fotos/valeriana.jpg o https://..." />
+          <input class="form-input" type="text" id="editPhotoUrl" placeholder="Ej. img/valeriana.jpg o https://..." />
           <label class="btn btn-light photo-file-btn" for="editPhotoFile">Elegir archivo</label>
           <input type="file" id="editPhotoFile" accept="image/*" class="hidden" />
         </div>
@@ -117,6 +173,95 @@
           <button class="btn btn-accent" type="submit">Guardar</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL EDICIÓN PLANTAS -->
+  <div id="plantModalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="plantModalHeading">
+    <div class="modal-panel">
+      <h2 id="plantModalHeading">Editar ficha de planta</h2>
+      <p id="plantModalMeta" class="modal-meta"></p>
+      <form id="plantEditForm">
+        <input type="hidden" id="plantEditId" />
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="plantEditName">Nombre común / Tipo</label>
+            <input class="form-input" type="text" id="plantEditName" required />
+          </div>
+          <div>
+            <label class="form-label" for="plantEditSpecies">Nombre científico</label>
+            <input class="form-input" type="text" id="plantEditSpecies" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="plantEditStatus">Estado actual</label>
+            <input class="form-input" type="text" id="plantEditStatus" />
+          </div>
+          <div>
+            <label class="form-label" for="plantEditVerdict">Valoración general</label>
+            <select class="form-input" id="plantEditVerdict">
+              <option value="Óptima">Óptima</option>
+              <option value="Buena con matices">Buena con matices</option>
+              <option value="Conviene reubicar">Conviene reubicar</option>
+              <option value="Por ubicar">Por ubicar</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="form-label" for="plantEditPhoto">Foto de la planta (ruta o archivo)</label>
+        <div class="photo-input-row">
+          <input class="form-input" type="text" id="plantEditPhoto" placeholder="img/plantas/..." />
+          <label class="btn btn-light photo-file-btn" for="plantEditPhotoFile">Cambiar foto</label>
+          <input type="file" id="plantEditPhotoFile" accept="image/*" class="hidden" />
+        </div>
+
+        <label class="form-label">Ubicaciones de esta planta (Zona | Sitio exacto | Valoración | Motivo)</label>
+        <div id="plantLocationsEditor" class="loc-editor-list"></div>
+        <button type="button" id="btnAddPlantLoc" class="btn btn-light" style="margin-top:6px;">+ Añadir otra ubicación</button>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="plantEditLight">Luz ideal</label>
+            <textarea class="form-input form-textarea" id="plantEditLight"></textarea>
+          </div>
+          <div>
+            <label class="form-label" for="plantEditWater">Riego ideal</label>
+            <textarea class="form-input form-textarea" id="plantEditWater"></textarea>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="plantEditSubstrate">Sustrato y abono</label>
+            <textarea class="form-input form-textarea" id="plantEditSubstrate"></textarea>
+          </div>
+          <div>
+            <label class="form-label" for="plantEditMaint">Mantenimiento clave</label>
+            <textarea class="form-input form-textarea" id="plantEditMaint"></textarea>
+          </div>
+        </div>
+
+        <label class="form-label" for="plantEditNotes">Mis notas personales</label>
+        <textarea class="form-input form-textarea" id="plantEditNotes" placeholder="Trasplantes, floración, observaciones..."></textarea>
+
+        <div class="modal-actions">
+          <button id="btnCancelPlantModal" class="btn btn-light" type="button">Cancelar</button>
+          <button class="btn btn-accent" type="submit">Guardar cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX FOTO AMPLIADA -->
+  <div id="photoLightbox" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="lightbox-panel">
+      <img id="lightboxImg" src="" alt="Foto ampliada" />
+      <div class="lightbox-caption">
+        <span id="lightboxText"></span>
+        <button id="btnCloseLightbox" class="btn btn-light" type="button">Cerrar</button>
+      </div>
     </div>
   </div>
 

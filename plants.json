@@ -1,347 +1,416 @@
 [
   {
     "id": 1,
-    "name": "Sobre de semillas de Hierbabuena",
-    "species": "Mentha spicata",
-    "category": "Aromática / Semilla",
-    "zone": "Sin asignar",
-    "location_detail": "Sobre de semillas Batlle (marco 25x15 cm)",
-    "status": "Por sembrar",
-    "sun_light": "Sol o semisombra luminosa",
-    "watering": "Moderada; mantener frescura sin encharcar",
-    "care_notes": "Muy invasiva en suelo: conviene cultivar en maceta o contenedor propio; los cortes regulares estimulan el rebrote.",
-    "source_photos": "image_f1416a.heic",
-    "photo_url": "",
+    "name": "Echeveria (Rosetas suculentas)",
+    "species": "Echeveria spp.",
+    "category": "Suculenta de roseta",
+    "photo_url": "img/plantas/echeveria.jpg",
+    "status": "En cultivo y propagación",
+    "overall_verdict": "Óptima",
+    "locations": [
+      {
+        "zone": "Jardín de invierno",
+        "spot": "Estantería escalonada negra junto al ventanal",
+        "suitability": "Óptima",
+        "reason": "Recibe luz brillante y sol filtrado sin riesgo de heladas ni exceso de lluvia."
+      },
+      {
+        "zone": "Jardín de invierno",
+        "spot": "Mesa central (bandejas de propagación y macetas grises)",
+        "suitability": "Buena con matices",
+        "reason": "Buena luminosidad general, aunque conviene acercarlas a la ventana en cuanto enraícen para evitar que se estiren (ahilamiento)."
+      },
+      {
+        "zone": "Jardín de invierno",
+        "spot": "Alféizar / repisa junto a la ventana y mueble de madera de 3 niveles",
+        "suitability": "Óptima",
+        "reason": "Luz intensa de ventana que mantiene compactas las rosetas y realza sus tonos rosados y anaranjados."
+      }
+    ],
+    "perfect_care": {
+      "light": "Mucha luz brillante o sol suave de mañana/tarde; evitar sol directo tras cristal en pleno verano para no quemar hojas.",
+      "watering": "Riego profundo solo cuando el sustrato esté 100 % seco. Nunca mojar el centro de la roseta.",
+      "substrate": "Mezcla muy drenante (50 % sustrato universal ligero + 50 % perlita, piedra pómez o arena gruesa) en macetas con agujero.",
+      "maintenance": "Girar las macetas cada 2 semanas para que crezcan simétricas, retirar hojas basales secas y podar/esquejar si algún tallo se alarga."
+    },
     "personal_notes": ""
   },
   {
     "id": 2,
-    "name": "Conjunto de plantas junto a la cristalera (hoja ancha, euforbias/cactus y aloes)",
-    "species": "Dieffenbachia / Strelitzia / Euphorbia / Aloe",
-    "category": "Conjunto mixto (Exterior / Interior luminoso)",
-    "zone": "Jardín de invierno",
-    "location_detail": "Junto a la cristalera / paso hacia la terraza",
+    "name": "Haworthia y Gasteria",
+    "species": "Haworthia spp. / Gasteria spp.",
+    "category": "Suculenta de sombra luminosa",
+    "photo_url": "img/plantas/haworthia_gasteria.jpg",
     "status": "En cultivo",
-    "sun_light": "Luz abundante (evitar quemaduras por cristal en verano)",
-    "watering": "Escasa/moderada en cactus, euforbias y aloes; regular en hoja ancha",
-    "care_notes": "Sustrato muy drenante en cactáceas, euforbias y aloes; proteger de corrientes frías directas y revisar drenaje en platos.",
-    "source_photos": "image_2d11c0.heic, image_350b72.heic",
-    "photo_url": "",
-    "personal_notes": "Foto repetida en pack 1 y pack 2."
+    "overall_verdict": "Óptima",
+    "locations": [
+      {
+        "zone": "Jardín de invierno",
+        "spot": "Estantería escalonada, mueble de 3 niveles y bandejas sobre la mesa",
+        "suitability": "Óptima",
+        "reason": "Prefieren luz brillante tamizada antes que el sol directo intenso, por lo que el jardín de invierno es ideal."
+      },
+      {
+        "zone": "Escaleras",
+        "spot": "Estante de madera alargado en la pared",
+        "suitability": "Buena con matices",
+        "reason": "Son de las pocas suculentas que toleran bien la luz indirecta de interior; vigilar que reciba claridad natural suficiente y no acumule agua en el plato."
+      }
+    ],
+    "perfect_care": {
+      "light": "Luz indirecta muy brillante o sol muy suave filtrado; el sol fuerte las vuelve marrones o rojizas por estrés.",
+      "watering": "Moderado en primavera-otoño (dejando secar el sustrato entre riegos) y muy escaso en invierno.",
+      "substrate": "Sustrato mineral poroso con excelente drenaje; raíces gruesas sensibles al encharcamiento.",
+      "maintenance": "Separar hijuelos basales en primavera si llenan la maceta y limpiar polvo de las hojas con un pincel suave."
+    },
+    "personal_notes": ""
   },
   {
     "id": 3,
-    "name": "Estantería escalonada y bandeja de suculentas y cactus",
-    "species": "Echeveria / Haworthia / Cactaceae / Aloe",
-    "category": "Suculentas y cactus",
-    "zone": "Jardín de invierno",
-    "location_detail": "Estantería negra escalonada y bandeja blanca junto al ventanal",
-    "status": "En cultivo",
-    "sun_light": "Luz muy brillante / sol filtrado",
-    "watering": "Espaciada; dejar secar el sustrato entre riegos",
-    "care_notes": "Usar mezcla muy porosa y drenante; girar las macetas periódicamente para evitar inclinaciones hacia la luz.",
-    "source_photos": "image_513ab4.heic, image_2ff3eb.heic",
-    "photo_url": "",
-    "personal_notes": "Foto repetida en pack 1 y pack 2."
+    "name": "Sedum y Graptopetalum (Propagación por hoja)",
+    "species": "Sedum spp. / Graptopetalum spp.",
+    "category": "Suculenta tapizante / colgante",
+    "photo_url": "img/plantas/sedum_graptopetalum.jpg",
+    "status": "Enraizando / Brotando",
+    "overall_verdict": "Óptima",
+    "locations": [
+      {
+        "zone": "Jardín de invierno",
+        "spot": "Bandeja transparente de propagación y macetitas sobre la mesa central",
+        "suitability": "Óptima",
+        "reason": "Temperatura estable y luz difusa perfecta para que las hojas madre emitan raíces y rosetas nuevas sin deshidratarse."
+      }
+    ],
+    "perfect_care": {
+      "light": "Luminosidad indirecta durante el enraizamiento; una vez formadas las rosetas, pasar gradualmente a luz brillante o sol suave.",
+      "watering": "Pulverización ligera o gotas de agua sobre la tierra solo cuando ya asoman raíces; riego normal al pasar a maceta.",
+      "substrate": "Capa superficial fina y aireada durante la propagación; sustrato para cactus/suculentas al trasplantar.",
+      "maintenance": "Esperar a que la hoja madre se seque por completo antes de retirarla o mover el brote a su maceta definitiva."
+    },
+    "personal_notes": ""
   },
   {
     "id": 4,
-    "name": "Fila de helechos en macetas cuadradas y bandejas de propagación",
-    "species": "Nephrolepis / Suculentas y cactus en bandeja",
-    "category": "Helechos y propagación",
-    "zone": "Jardín de invierno",
-    "location_detail": "Sobre la mesa central",
-    "status": "En cultivo / Propagación",
-    "sun_light": "Luz tamizada / indirecta (sin sol directo fuerte)",
-    "watering": "Helechos: sustrato ligeramente húmedo sin encharcar; bandejas: muy suave",
-    "care_notes": "Retirar frondes secas o dañadas; en las bandejas de propagación vigilar exceso de humedad para prevenir pudriciones.",
-    "source_photos": "image_8f0f78.heic, image_9c25ec.heic",
-    "photo_url": "",
-    "personal_notes": "Foto repetida en pack 1 y pack 2."
+    "name": "Cactus globosos y columnares",
+    "species": "Mammillaria spp. / Echinopsis / Cactaceae",
+    "category": "Cactus",
+    "photo_url": "img/plantas/cactus.jpg",
+    "status": "En cultivo y semillero",
+    "overall_verdict": "Buena con matices",
+    "locations": [
+      {
+        "zone": "Jardín de invierno",
+        "spot": "Repisa junto a la ventana, estantería negra, mueble de madera y bandejas de cría",
+        "suitability": "Óptima",
+        "reason": "Mucha claridad, protección frente a lluvias invernales y temperatura suave para los ejemplares jóvenes en bandeja."
+      },
+      {
+        "zone": "Terraza",
+        "spot": "Jardinera de madera junto al muro blanco (cactus columnar)",
+        "suitability": "Buena con matices",
+        "reason": "Excelente sol directo en terraza, pero al compartir jardinera con un hibisco hay que vigilar que los riegos del hibisco no encharquen la zona del cactus."
+      },
+      {
+        "zone": "Escaleras",
+        "spot": "Estante de madera alargado en la pared",
+        "suitability": "Conviene reubicar",
+        "reason": "Los cactus globosos necesitan mucha luz directa para no deformarse (ahilarse); si las escaleras no tienen un ventanal muy luminoso justo enfrente, estarán mucho mejor en el jardín de invierno o terraza."
+      }
+    ],
+    "perfect_care": {
+      "light": "Sol directo suave a intenso (mínimo 4-6 h diarias en ejemplares adultos); aclimatación progresiva en los de semillero.",
+      "watering": "Cada 10-15 días en primavera/verano (solo con tierra totalmente seca) y casi nulo en invierno (1 vez al mes o menos).",
+      "substrate": "Muy drenante (60 % material mineral: pómice, grava volcánica, arena gruesa + 40 % sustrato).",
+      "maintenance": "Repicar los cactus globosos jóvenes de la bandeja blanca a macetitas individuales en primavera; revisar cochinilla algodonosa en el cuello."
+    },
+    "personal_notes": ""
   },
   {
     "id": 5,
-    "name": "Bandeja negra con cactus de espinas marcadas, rosetas y hojas moteadas",
-    "species": "Cactaceae / Echeveria / Gasteria",
-    "category": "Suculentas y cactus",
-    "zone": "Jardín de invierno",
-    "location_detail": "Sobre la mesa (bandeja negra)",
-    "status": "En propagación / Adaptación",
-    "sun_light": "Luz brillante; hojas moteadas en luz más tamizada",
-    "watering": "Moderada y controlada",
-    "care_notes": "Sustrato suelto y con buen drenaje; separar o dar más espacio cuando crezcan.",
-    "source_photos": "image_28b039.heic, image_d3bd2b.heic",
-    "photo_url": "",
-    "personal_notes": "Foto repetida en pack 1 y pack 2."
+    "name": "Chumbera de orejas de conejo (Opuntia)",
+    "species": "Opuntia microdasys",
+    "category": "Cactus",
+    "photo_url": "img/plantas/opuntia.jpg",
+    "status": "En cultivo",
+    "overall_verdict": "Óptima",
+    "locations": [
+      {
+        "zone": "Terraza",
+        "spot": "Suelo de la terraza junto al muro blanco (maceta cuadrada de barro)",
+        "suitability": "Óptima",
+        "reason": "Ubicación soleada, aireada y en maceta de barro transpirable que favorece el secado rápido del sustrato."
+      }
+    ],
+    "perfect_care": {
+      "light": "Pleno sol durante la mayor parte del día para mantener palas compactas y firmes.",
+      "watering": "Muy espaciado; dejar secar por completo todo el cepellón. En invierno proteger de lluvias continuas.",
+      "substrate": "Sustrato específico para cactus con grava o arlita en el fondo de la maceta.",
+      "maintenance": "Manipular siempre con pinzas o guantes gruesos (sus gloquidios son diminutos y muy irritantes) y arrancar las hierbas espontáneas de la maceta."
+    },
+    "personal_notes": ""
   },
   {
     "id": 6,
-    "name": "Bandeja blanca de cría con cactus globosos jóvenes",
-    "species": "Cactaceae (cactus globosos)",
-    "category": "Cactus",
-    "zone": "Jardín de invierno",
-    "location_detail": "Sobre la mesa (bandeja blanca)",
-    "status": "En semillero / Cría",
-    "sun_light": "Luz brillante gradual",
-    "watering": "Espaciada; evitar encharcamiento en el cuello de la raíz",
-    "care_notes": "Preparar macetas individuales con sustrato muy drenante para trasplantar conforme ganen tamaño.",
-    "source_photos": "image_bf145f.heic, image_91af40.heic",
-    "photo_url": "",
-    "personal_notes": "Foto repetida en pack 1 y pack 2."
+    "name": "Aloe",
+    "species": "Aloe vera / Aloe spp.",
+    "category": "Suculenta",
+    "photo_url": "img/plantas/aloe.jpg",
+    "status": "En cultivo",
+    "overall_verdict": "Óptima",
+    "locations": [
+      {
+        "zone": "Jardín de invierno",
+        "spot": "Junto a la cristalera de paso a la terraza y estantería escalonada",
+        "suitability": "Óptima",
+        "reason": "Recibe abundante claridad natural sin exposición a heladas ni viento frío."
+      }
+    ],
+    "perfect_care": {
+      "light": "Luz muy brillante o sol directo suave; en verano evitar sol extremo tras cristal para que las hojas no se pongan pardas.",
+      "watering": "Riego moderado-bajo: empapar bien y esperar a que se sequen los 4-5 cm superiores antes de volver a regar.",
+      "substrate": "Sustrato ligero y muy drenante, evitando platos con agua estancada bajo la maceta.",
+      "maintenance": "Retirar hijuelos laterales cuando midan 8-10 cm para dar aire a la planta madre y cortar hojas viejas dañadas desde la base."
+    },
+    "personal_notes": ""
   },
   {
     "id": 7,
-    "name": "Bandeja transparente de propagación de suculentas por hoja",
-    "species": "Crassulaceae (Echeveria / Sedum / Graptopetalum)",
-    "category": "Propagación de suculentas",
-    "zone": "Jardín de invierno",
-    "location_detail": "Sobre la mesa (bandeja transparente)",
-    "status": "Enraizando / Brotando",
-    "sun_light": "Luminosidad indirecta / suave",
-    "watering": "Pulverización o riego muy ligero solo donde haya raíces",
-    "care_notes": "Muchos esquejes ya muestran raíces y brotes; trasplantar a macetita cuando la hoja madre se seque y el brote tenga raíz firme.",
-    "source_photos": "image_c63e6f.heic, image_88d7e5.heic",
-    "photo_url": "",
-    "personal_notes": "Foto repetida en pack 1 y pack 2."
+    "name": "Euforbias candelabriformes",
+    "species": "Euphorbia trigona / Euphorbia spp.",
+    "category": "Suculenta de porte alto",
+    "photo_url": "img/plantas/euphorbia.jpg",
+    "status": "En cultivo",
+    "overall_verdict": "Óptima",
+    "locations": [
+      {
+        "zone": "Jardín de invierno",
+        "spot": "Agrupación en el suelo junto a la cristalera hacia la terraza",
+        "suitability": "Óptima",
+        "reason": "Muy buena luminosidad vertical y resguardo frente a bajadas bruscas de temperatura nocturna."
+      }
+    ],
+    "perfect_care": {
+      "light": "Luz intensa abundante o sol filtrado; toleran bien ambientes luminosos de interior/invernadero.",
+      "watering": "Moderado en primavera-verano y muy escaso en otoño-invierno (sensibles al frío húmedo en raíces).",
+      "substrate": "Mezcla mineral muy porosa con buen peso en la base para equilibrar su altura.",
+      "maintenance": "Usar guantes al podar o trasplantar (su savia blanca/látex es irritante para piel y ojos) y tutorear si algún tallo alto se inclina."
+    },
+    "personal_notes": ""
   },
   {
     "id": 8,
-    "name": "Bandeja negra con cactus globosos y suculentas en recuperación",
-    "species": "Cactaceae / Haworthia / Gasteria",
-    "category": "Suculentas y cactus",
-    "zone": "Jardín de invierno",
-    "location_detail": "Sobre la mesa (bandeja negra)",
-    "status": "A revisar / Recuperación",
-    "sun_light": "Luz brillante sin exceso de sol directo inmediato",
-    "watering": "Muy prudente tras comprobar firmeza del tejido",
-    "care_notes": "Limpiar hojas secas o muertas y comprobar que no haya pudrición blanda en raíces o base.",
-    "source_photos": "image_67bcba.heic, image_b6e388.heic",
-    "photo_url": "",
-    "personal_notes": "Foto repetida en pack 1 y pack 2."
+    "name": "Ave del paraíso y Diefenbaquia",
+    "species": "Strelitzia reginae / Dieffenbachia spp.",
+    "category": "Planta tropical de hoja ancha",
+    "photo_url": "img/plantas/strelitzia_dieffenbachia.jpg",
+    "status": "En cultivo",
+    "overall_verdict": "Óptima",
+    "locations": [
+      {
+        "zone": "Jardín de invierno",
+        "spot": "Junto a la cristalera de paso a la terraza (macetas grandes de suelo)",
+        "suitability": "Óptima",
+        "reason": "Espacio amplio, luminoso y protegido donde ambas desarrollan hojas grandes sin quemaduras por viento seco."
+      }
+    ],
+    "perfect_care": {
+      "light": "Luz abundante filtrada (la Strelitzia agradece incluso algunas horas de sol directo suave; la Dieffenbachia prefiere luz tamizada).",
+      "watering": "Regular en primavera y verano manteniendo ligera humedad sin encharcar; reducir en invierno.",
+      "substrate": "Sustrato rico en materia orgánica pero aireado (fibra de coco/turba + perlita y corteza).",
+      "maintenance": "Limpiar el polvo de las hojas grandes con un paño húmedo para mejorar la fotosíntesis y abonar cada 3-4 semanas en época de crecimiento."
+    },
+    "personal_notes": ""
   },
   {
     "id": 9,
-    "name": "Bandeja transparente con macetitas de rosetas suculentas y macetas grises",
-    "species": "Graptopetalum / Echeveria / Gasteria",
-    "category": "Suculentas",
-    "zone": "Jardín de invierno",
-    "location_detail": "Sobre la mesa (bandeja transparente)",
+    "name": "Helecho de Boston",
+    "species": "Nephrolepis exaltata",
+    "category": "Helecho",
+    "photo_url": "img/plantas/helecho.jpg",
     "status": "En cultivo",
-    "sun_light": "Buena luz (favorece tonos rosados/anaranjados)",
-    "watering": "Moderada; regar cuando el sustrato esté seco",
-    "care_notes": "No dejar agua estancada en el fondo; vigilar tallos alargados por si conviene podar y esquejar.",
-    "source_photos": "image_d93ef6.heic, image_3cd7f7.heic",
-    "photo_url": "",
-    "personal_notes": "Foto repetida en pack 1 y pack 2."
+    "overall_verdict": "Buena con matices",
+    "locations": [
+      {
+        "zone": "Jardín de invierno",
+        "spot": "Mesa central (fila de macetas cuadradas)",
+        "suitability": "Óptima",
+        "reason": "Luz indirecta tamizada y ambiente resguardado del viento seco, ideal para mantener frondes verdes y tiernas."
+      },
+      {
+        "zone": "Terraza",
+        "spot": "Junto a la estructura/pared de madera",
+        "suitability": "Buena con matices",
+        "reason": "En la foto se aprecian algunas puntas amarillentas/secas por mayor insolación o aire seco en exterior; conviene mantenerlo en sombra luminosa y vigilar que el cepellón no se seque."
+      }
+    ],
+    "perfect_care": {
+      "light": "Sombra luminosa o luz indirecta tamizada; nunca sol directo fuerte de mediodía.",
+      "watering": "Frecuente y regular: el sustrato debe mantenerse siempre ligeramente húmedo, sin quedar sumergido en agua.",
+      "substrate": "Sustrato esponjoso rico en humus, fibra de coco o turba con perlita que retenga humedad sin compactarse.",
+      "maintenance": "Pulverizar agua sin cal sobre las frondes en días secos, podar las hojas amarillas o secas desde la base y abonar suavemente en primavera-verano."
+    },
+    "personal_notes": ""
   },
   {
     "id": 10,
-    "name": "Mueble de madera de 3 niveles con cactus y suculentas",
-    "species": "Cactaceae / Haworthia / Echeveria",
-    "category": "Suculentas y cactus",
-    "zone": "Jardín de invierno / Terraza",
-    "location_detail": "Mueble de madera de 3 pisos junto a la cristalera y fregadero",
-    "status": "En cultivo",
-    "sun_light": "Luz brillante / sol de mañana o filtrado",
-    "watering": "Espaciada; sustrato bien drenado",
-    "care_notes": "Revisar la humedad del sustrato antes de regar y retirar malas hierbas espontáneas en las macetas inferiores.",
-    "source_photos": "image_bf8e5f.heic",
-    "photo_url": "",
+    "name": "Hibisco / Rosa de China",
+    "species": "Hibiscus rosa-sinensis",
+    "category": "Arbusto de flor",
+    "photo_url": "img/plantas/hibisco.jpg",
+    "status": "En cultivo / Con capullos",
+    "overall_verdict": "Óptima",
+    "locations": [
+      {
+        "zone": "Terraza",
+        "spot": "Maceta cuadrada junto al muro blanco",
+        "suitability": "Óptima",
+        "reason": "El muro blanco refleja luz y guarda calor, favoreciendo la brotación y la formación de capullos florales."
+      },
+      {
+        "zone": "Terraza",
+        "spot": "Jardinera de madera junto al muro blanco (con trepadora y cactus)",
+        "suitability": "Buena con matices",
+        "reason": "Buena exposición solar, aunque al compartir jardinera con un cactus columnar conviene regar de forma localizada en la base del hibisco."
+      }
+    ],
+    "perfect_care": {
+      "light": "Pleno sol o semisombra muy luminosa (cuanta más luz reciba, más flores producirá).",
+      "watering": "Abundante y regular en primavera y verano (sin encharcar); moderado en otoño-invierno.",
+      "substrate": "Sustrato fértil, ligeramente ácido y bien drenado, enriquecido con humus de lombriz o compost.",
+      "maintenance": "Abono rico en potasio durante la floración, poda ligera a finales de invierno para mantener copa compacta y revisar envés de hojas por pulgón o mosca blanca."
+    },
     "personal_notes": ""
   },
   {
     "id": 11,
-    "name": "Repisa junto a la ventana con cactus columnares, globosos y suculentas",
-    "species": "Mammillaria / Cactaceae / Echeveria / Haworthia",
-    "category": "Suculentas y cactus",
-    "zone": "Jardín de invierno",
-    "location_detail": "Alféizar / repisa junto a la ventana",
+    "name": "Clivia",
+    "species": "Clivia miniata",
+    "category": "Planta de hoja acintada y flor",
+    "photo_url": "img/plantas/clivia.jpg",
     "status": "En cultivo",
-    "sun_light": "Luz directa de ventana / brillante",
-    "watering": "Moderada a baja según estación",
-    "care_notes": "Girar las macetas para un crecimiento equilibrado y mantener el sustrato aireado.",
-    "source_photos": "image_b19e7d.heic",
-    "photo_url": "",
+    "overall_verdict": "Óptima",
+    "locations": [
+      {
+        "zone": "Escaleras",
+        "spot": "Rincón de peldaño sobre soporte de madera",
+        "suitability": "Óptima",
+        "reason": "Luz indirecta suave y temperatura fresca en escaleras, justo lo que necesita la Clivia para descansar en invierno y florecer con fuerza."
+      }
+    ],
+    "perfect_care": {
+      "light": "Luz indirecta media a brillante; el sol directo quema sus hojas acintadas verde oscuro.",
+      "watering": "Moderado en primavera-verano (dejando secar la capa superior); reducir mucho el riego en otoño-invierno para inducir la vara floral.",
+      "substrate": "Sustrato aireado y drenante; prefiere estar algo justa de maceta (no trasplantar salvo que las raíces levanten la planta).",
+      "maintenance": "Limpiar el polvo de las hojas con un paño húmedo, cortar la vara floral seca tras la floración y evitar moverla de sitio cuando empiece a sacar capullos."
+    },
     "personal_notes": ""
   },
   {
     "id": 12,
-    "name": "Opuntia de palas moteadas en maceta cuadrada de barro",
-    "species": "Opuntia microdasys (palas moteadas)",
-    "category": "Cactus",
-    "zone": "Terraza",
-    "location_detail": "Suelo de la terraza junto al muro",
+    "name": "Espatifilo / Lirio de paz",
+    "species": "Spathiphyllum wallisii",
+    "category": "Planta de interior",
+    "photo_url": "img/plantas/espatifilo.jpg",
     "status": "En cultivo",
-    "sun_light": "Pleno sol / mucha luz",
-    "watering": "Baja; dejar secar completamente entre riegos",
-    "care_notes": "Tiene gloquidios (espinas diminutas muy irritantes): manipular con guantes o pinzas y escardar la hierba de la maceta.",
-    "source_photos": "image_78f891.heic, image_9bc3c0.heic",
-    "photo_url": "",
-    "personal_notes": "Aparece en dos tomas de la terraza."
+    "overall_verdict": "Buena con matices",
+    "locations": [
+      {
+        "zone": "Escaleras",
+        "spot": "Peldaños y rellano junto a la pared",
+        "suitability": "Óptima",
+        "reason": "Se adapta estupendamente a la semisombra luminosa de las escaleras sin corrientes de aire directas."
+      },
+      {
+        "zone": "Escaleras",
+        "spot": "Estante de madera colgado en la pared (dos macetas negras)",
+        "suitability": "Buena con matices",
+        "reason": "En la foto se observa una hoja caída/doblada: en estantes altos el sustrato se seca antes o puede faltar algo de luz; revisar riego y firmeza del tallo."
+      }
+    ],
+    "perfect_care": {
+      "light": "Luz indirecta suave o semisombra luminosa; tolera rincones más sombríos que otras plantas, pero florece más con buena claridad.",
+      "watering": "Regular manteniendo el sustrato fresco (ni seco ni encharcado); cuando tiene sed baja las hojas avisando al instante.",
+      "substrate": "Sustrato universal esponjoso con turba/fibra de coco y perlita.",
+      "maintenance": "Usar agua reposada o filtrada si aparecen puntas marrones, pulverizar en ambientes secos y retirar flores o hojas viejas desde la base."
+    },
+    "personal_notes": ""
   },
   {
     "id": 13,
-    "name": "Helecho en maceta junto a estructura de madera en terraza",
-    "species": "Nephrolepis exaltata",
-    "category": "Helecho",
-    "zone": "Terraza",
-    "location_detail": "Junto a estructura/pared de madera en la terraza",
+    "name": "Potus",
+    "species": "Epipremnum aureum",
+    "category": "Planta trepadora / colgante de interior",
+    "photo_url": "img/plantas/potus.jpg",
     "status": "En cultivo",
-    "sun_light": "Sombra o semisombra protegida del sol fuerte",
-    "watering": "Regular; evitar que el cepellón se seque por completo",
-    "care_notes": "En exterior conviene resguardarlo del sol directo intenso y del viento seco para que no se quemen las frondes.",
-    "source_photos": "image_b23bde.heic",
-    "photo_url": "",
+    "overall_verdict": "Óptima",
+    "locations": [
+      {
+        "zone": "Escaleras",
+        "spot": "Maceta negra con tutor junto al banco",
+        "suitability": "Óptima",
+        "reason": "Luz indirecta ideal para conservar el variegado verde-dorado de las hojas sin riesgo de quemaduras."
+      },
+      {
+        "zone": "Escaleras",
+        "spot": "Rellano y repisas superiores de las escaleras",
+        "suitability": "Óptima",
+        "reason": "Ambiente estable y espacio perfecto para que trepe o cuelgue con vigor."
+      }
+    ],
+    "perfect_care": {
+      "light": "Luz indirecta media a brillante; con poca luz sobrevive pero pierde las manchas claras de las hojas.",
+      "watering": "Moderado: regar cuando los 3-4 cm superiores de tierra estén secos al tacto.",
+      "substrate": "Sustrato ligero y bien drenado con perlita o corteza fina.",
+      "maintenance": "Ir sujetando los tallos al tutor para que desarrolle hojas más grandes y pinzar puntas si se quiere un porte más frondoso."
+    },
     "personal_notes": ""
   },
   {
     "id": 14,
-    "name": "Hibisco / Rosa de China en maceta cuadrada",
-    "species": "Hibiscus rosa-sinensis",
-    "category": "Arbusto de flor",
-    "zone": "Terraza",
-    "location_detail": "Junto al muro blanco en la terraza",
-    "status": "En cultivo / Con capullos",
-    "sun_light": "Sol directo o semisombra muy luminosa",
-    "watering": "Regular en época cálida; moderada en frío",
-    "care_notes": "Agradece sustrato fértil y drenante; proteger si bajan mucho las temperaturas invernales.",
-    "source_photos": "image_2038a8.heic, image_3a6481.heic",
-    "photo_url": "",
+    "name": "Drácena / Palo de agua",
+    "species": "Dracaena fragrans",
+    "category": "Planta de interior de porte alto",
+    "photo_url": "img/plantas/dracena.jpg",
+    "status": "En cultivo",
+    "overall_verdict": "Buena con matices",
+    "locations": [
+      {
+        "zone": "Escaleras",
+        "spot": "Junto a la puerta de madera y en el rellano de escaleras",
+        "suitability": "Buena con matices",
+        "reason": "Buena luz indirecta, aunque al estar junto a una puerta conviene evitar corrientes de aire frío al abrir y vigilar puntas secas."
+      }
+    ],
+    "perfect_care": {
+      "light": "Luz indirecta luminosa; evitar el sol directo que decolora o quema el follaje.",
+      "watering": "Moderado a bajo: dejar secar la mitad superior del sustrato entre riegos; es muy sensible al exceso de agua.",
+      "substrate": "Sustrato bien drenado con perlita y capa de drenaje en el fondo de la maceta.",
+      "maintenance": "Regar preferiblemente con agua baja en cal/cloro para evitar puntas marrones; recortar solo el borde seco siguiendo la punta natural de la hoja."
+    },
     "personal_notes": ""
   },
   {
     "id": 15,
-    "name": "Jardinera de madera con plantas trepadoras/verdes y cactus",
-    "species": "Trepadora / Cactaceae / Herbáceas",
-    "category": "Conjunto mixto",
-    "zone": "Terraza",
-    "location_detail": "Jardinera de madera junto al muro blanco",
-    "status": "En cultivo",
-    "sun_light": "Sol o semisombra luminosa",
-    "watering": "Moderada; comprobar drenaje de la jardinera",
-    "care_notes": "Guiar o podar las ramas trepadoras para que no invadan otras especies cercanas.",
-    "source_photos": "image_3ee45e.heic",
-    "photo_url": "",
-    "personal_notes": ""
-  },
-  {
-    "id": 16,
-    "name": "Jardinera de madera con hibisco y cactus columnar",
-    "species": "Hibiscus rosa-sinensis / Cactaceae",
-    "category": "Conjunto mixto",
-    "zone": "Terraza",
-    "location_detail": "Jardinera de madera junto al muro blanco",
-    "status": "En cultivo",
-    "sun_light": "Sol / luz intensa",
-    "watering": "Moderada; adaptar al ritmo de cada especie",
-    "care_notes": "Revisar hojas amarillentas bajas (pueden deberse a falta de nutrientes, riego irregular o cambio de estación).",
-    "source_photos": "image_db49ba.heic",
-    "photo_url": "",
-    "personal_notes": ""
-  },
-  {
-    "id": 17,
-    "name": "Clivia en maceta negra sobre soporte de madera",
-    "species": "Clivia miniata",
-    "category": "Planta de hoja acintada / Floración",
-    "zone": "Escaleras",
-    "location_detail": "Rincón / peldaño de las escaleras sobre soporte de madera",
-    "status": "En cultivo",
-    "sun_light": "Luz brillante indirecta o tamizada (sin sol directo fuerte)",
-    "watering": "Moderada; reducir riego en invierno para favorecer la floración",
-    "care_notes": "Hojas acintadas perennes; limpiar puntas secas y evitar encharcamientos.",
-    "source_photos": "image_525f0c.heic, image_fcb8ce.heic",
-    "photo_url": "",
-    "personal_notes": ""
-  },
-  {
-    "id": 18,
-    "name": "Espatifilo / Lirio de paz en maceta negra",
-    "species": "Spathiphyllum wallisii",
-    "category": "Planta de interior",
-    "zone": "Escaleras",
-    "location_detail": "Escalera junto a la pared",
-    "status": "En cultivo",
-    "sun_light": "Semisombra / luz indirecta",
-    "watering": "Regular; mantener el sustrato ligeramente húmedo sin encharcar",
-    "care_notes": "Las hojas caídas suelen avisar de sed o de falta de luz; evitar corrientes frías.",
-    "source_photos": "image_e2ed14.heic, image_a6d96e.heic",
-    "photo_url": "",
-    "personal_notes": ""
-  },
-  {
-    "id": 19,
-    "name": "Grupo de plantas en escaleras y repisas superiores (Potus, Drácena, Espatifilo y más)",
-    "species": "Epipremnum aureum / Dracaena / Spathiphyllum",
-    "category": "Plantas de interior / Escalera",
-    "zone": "Escaleras",
-    "location_detail": "Rellano/tramo de escaleras y repisas de pared",
-    "status": "En cultivo",
-    "sun_light": "Luz indirecta / media a luminosa",
-    "watering": "Moderada; comprobar sustrato antes de regar",
-    "care_notes": "Ideal para espacios de escalera con buena luz difusa; revisar puntas secas en drácenas y podar hojas amarillas.",
-    "source_photos": "image_f04205.heic, image_927c0e.heic, image_842e6a.heic",
-    "photo_url": "",
-    "personal_notes": ""
-  },
-  {
-    "id": 20,
-    "name": "Potus con tutor en maceta negra junto a banco",
-    "species": "Epipremnum aureum",
-    "category": "Trepadora / Interior",
-    "zone": "Escaleras",
-    "location_detail": "Junto al banco en la zona de escaleras",
-    "status": "En cultivo",
-    "sun_light": "Luz indirecta media a brillante",
-    "watering": "Moderada; regar cuando la capa superior del sustrato esté seca",
-    "care_notes": "Muy resistente y adaptable; ir guiando los tallos alrededor del tutor.",
-    "source_photos": "image_876a4b.heic",
-    "photo_url": "",
-    "personal_notes": ""
-  },
-  {
-    "id": 21,
-    "name": "Estante de pared con dos macetas negras",
-    "species": "Spathiphyllum / Suculenta de roseta pequeña",
-    "category": "Plantas de interior / Pared",
-    "zone": "Escaleras",
-    "location_detail": "Estante de madera colgado en la pared de las escaleras",
-    "status": "En cultivo / A revisar",
-    "sun_light": "Luz indirecta",
-    "watering": "Moderada; revisar si el tallo de la hoja grande necesita agua o drenaje",
-    "care_notes": "En `image_bc242a.heic` / `image_81a571.heic` se ve una hoja con el peciolo doblado/caído: comprobar hidratación y firmeza de la base.",
-    "source_photos": "image_bc242a.heic, image_81a571.heic, image_97e213.heic",
-    "photo_url": "",
-    "personal_notes": ""
-  },
-  {
-    "id": 22,
-    "name": "Estante de pared alargado con suculentas y cactus",
-    "species": "Haworthia / Gasteria / Cactaceae",
-    "category": "Suculentas y cactus de pared",
-    "zone": "Escaleras",
-    "location_detail": "Estante de madera alargado en la pared de las escaleras",
-    "status": "En cultivo",
-    "sun_light": "Luz indirecta luminosa",
-    "watering": "Baja a moderada",
-    "care_notes": "Asegurar que los platos recojan bien el agua para no manchar la madera ni la pared.",
-    "source_photos": "image_ee3135.heic, image_078c62.heic",
-    "photo_url": "",
-    "personal_notes": ""
-  },
-  {
-    "id": 23,
-    "name": "Drácena / Palo de agua de porte alto junto a la puerta",
-    "species": "Dracaena fragrans",
-    "category": "Planta de interior de porte alto",
-    "zone": "Escaleras",
-    "location_detail": "Junto a la puerta de madera en la zona de escaleras",
-    "status": "En cultivo",
-    "sun_light": "Luz indirecta luminosa (evitar sol directo fuerte)",
-    "watering": "Moderada; dejar secar parcialmente el sustrato entre riegos",
-    "care_notes": "Las puntas marrones o secas en las hojas son frecuentes por aire seco o exceso de sales/riego irregular; recortar solo la punta seca siguiendo la forma de la hoja.",
-    "source_photos": "image_2a722d.heic",
-    "photo_url": "",
+    "name": "Hierbabuena (Semillas por sembrar)",
+    "species": "Mentha spicata",
+    "category": "Aromática / Culinaria",
+    "photo_url": "img/plantas/hierbabuena.jpg",
+    "status": "Por sembrar",
+    "overall_verdict": "Por ubicar",
+    "locations": [
+      {
+        "zone": "Terraza",
+        "spot": "Recomendada para maceta propia en semisombra luminosa de la terraza",
+        "suitability": "Óptima",
+        "reason": "Aún está en sobre de semillas Batlle; en terraza tendrá aireación y luz ideal, siempre en maceta separada porque es muy invasiva."
+      }
+    ],
+    "perfect_care": {
+      "light": "Sol suave o semisombra luminosa (en pleno sol de verano pide más riego).",
+      "watering": "Frecuente: mantener el sustrato siempre húmedo pero con buen drenaje.",
+      "substrate": "Sustrato fértil, fresco y rico en humus en maceta ancha y profunda.",
+      "maintenance": "Cultivar siempre en maceta individual para que sus rizomas no invadan otras plantas; cortar tallos regularmente para estimular brotes tiernos."
+    },
     "personal_notes": ""
   }
 ]
