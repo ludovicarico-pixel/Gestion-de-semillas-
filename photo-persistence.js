@@ -1,4 +1,4 @@
-// photo-persistence.js - Estabilización de fotos y respaldos en todas las pestañas
+// photo-persistence.js - Estabilización estricta sin contenido inventado
 (function () {
   const STORAGE_KEY = 'cuaderno_fotos_persistentes_v1';
 
@@ -88,8 +88,6 @@
     });
   }
 
-  // Solo aplica foto guardada en localStorage si la ficha no tiene ya una ruta/imagen estable propia
-  // o si el usuario la asignó explícitamente para ese id
   function applyStoredPhotosToDom() {
     const store = loadStore();
     const keys = Object.keys(store);
@@ -99,9 +97,7 @@
       const card = img.closest('[data-id]');
       if (card) {
         const did = card.getAttribute('data-id');
-        const currentSrc = (img.getAttribute('src') || '').trim();
-        const hasOwnPhoto = currentSrc && !currentSrc.startsWith('data:image/svg+xml');
-        if (!hasOwnPhoto && did && store[did]) {
+        if (did && store[did]) {
           img.src = store[did];
         }
       }
@@ -154,50 +150,12 @@
     bar.appendChild(picker);
   }
 
-  
-  async function loadCatalogFallback() {
-    try {
-      const res = await fetch('catalogo-fotos-pestanas.json', { cache: 'no-store' });
-      if (!res.ok) return null;
-      return await res.json();
-    } catch (e) {
-      return null;
-    }
-  }
-
-  function applyCatalogToUnphotographedCards(catalog) {
-    if (!catalog || !catalog.tabs) return;
-    const pool = [];
-    Object.values(catalog.tabs).forEach(arr => {
-      if (Array.isArray(arr)) {
-        arr.forEach(item => {
-          if (item && item.photo) pool.push(item.photo);
-        });
-      }
-    });
-    if (!pool.length) return;
-
-    let idx = 0;
-    document.querySelectorAll('img').forEach(img => {
-      const src = (img.getAttribute('src') || '').trim();
-      const isEmptyOrSvg = !src || src.startsWith('data:image/svg+xml') || src === 'undefined' || src === 'null';
-      if (isEmptyOrSvg) {
-        img.src = pool[idx % pool.length];
-        idx += 1;
-      }
-    });
-  }
-
-  async function init() {
+  function init() {
     addImportJsonButton();
     bindFileInputs();
     applyStoredPhotosToDom();
-    const catalog = await loadCatalogFallback();
-    applyCatalogToUnphotographedCards(catalog);
     const observer = new MutationObserver(() => {
       applyStoredPhotosToDom();
-    const catalog = await loadCatalogFallback();
-    applyCatalogToUnphotographedCards(catalog);
     });
     observer.observe(document.body, { childList: true, subtree: true });
   }

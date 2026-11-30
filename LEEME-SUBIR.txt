@@ -1,19 +1,11 @@
-PAQUETE ESTABILIZADO DE TU CUADERNO (ludovicarico-pixel.github.io)
+CUADERNO LIMPIO Y ESTABILIZADO (SIN CONTENIDO INVENTADO)
 
-Qué incluye este ZIP:
+Qué contiene este ZIP:
 - index.html
 - garden-tab.js
-- photo-persistence.js
-- jardin-datos.json (con las 21 fichas del jardín estabilizadas con sus recortes en fotos-jardin/)
-- Carpeta fotos-jardin/ con los 21 recortes (.jpg) generados a partir de las fotos del jardín.
+- photo-persistence.js (sin catálogos inventados ni asignaciones genéricas; conserva tus fotos guardadas y permite Importar/Exportar JSON)
+- jardin-datos.json (con las 21 fichas reales del jardín y recortes específicos en fotos-jardin/)
+- fotos-jardin/ (21 recortes ajustados para identificar cada planta, arbusto o zona del jardín)
 
-CÓMO SUBIRLO A GITHUB:
-1. Descomprime este ZIP en tu dispositivo/ordenador.
-2. En la RAÍZ de tu repositorio, sube:
-   - index.html (reemplazando el anterior)
-   - garden-tab.js
-   - photo-persistence.js
-   - jardin-datos.json
-3. Sube la carpeta "fotos-jardin" con sus 21 archivos .jpg dentro (en la ruta fotos-jardin/...).
-4. Espera 1-2 minutos a que GitHub Pages publique y recarga en ventana privada o con caché limpia.
-5. Para respaldar o restaurar tus datos sin perder nada, usa "Exportar JSON" / "Importar JSON" en la barra superior.
+Nota sobre Semillas, Plantas por especie y ubicación y Animalitos:
+No se incluyen fichas ni fotos inventadas para especies o apartados de los que no se haya subido listado o imagen real. Tus datos actuales se mantienen intactos y puedes respaldarlos/restaurarlos con Exportar JSON / Importar JSON.
