@@ -1,0 +1,553 @@
+{
+  "section": "jardin",
+  "title": "Cuaderno del Jardín",
+  "zones": [
+    {
+      "id": "bancal-cultivo",
+      "name": "Bancal de cultivo",
+      "description": "Parterre rectangular delimitado con bordura de madera y rodeado de sacos, con brotes emergiendo."
+    },
+    {
+      "id": "escaleras-jardin",
+      "name": "Escaleras y pasillo de escaleras",
+      "description": "Peldaños, barandilla y zona contigua con macetas de barro y negras."
+    },
+    {
+      "id": "muro-jardineras",
+      "name": "Muro blanco y jardineras",
+      "description": "Macetas, jardineras alargadas, plantas colgantes y tilandsias colgadas junto al muro blanco."
+    },
+    {
+      "id": "parterre-suelo",
+      "name": "Parterre / Suelo de jardín",
+      "description": "Tierra trabajada con arbustos grisáceos, trepadoras, frutales jóvenes, herbáceas/brotes y Strelitzia."
+    }
+  ],
+  "plants": [
+    {
+      "id": "jardin-crassula-ovata",
+      "commonName": "Árbol de jade",
+      "scientificName": "Crassula ovata",
+      "category": "Suculentas y crasas",
+      "status": "Bueno",
+      "photos": [
+        "IMG_5323.heic",
+        "IMG_5328.heic",
+        "IMG_5324.heic",
+        "IMG_5321.heic"
+      ],
+      "locations": [
+        {
+          "zoneId": "escaleras-jardin",
+          "reason": "Maceta grande en escaleras y pasillo con buena iluminación."
+        },
+        {
+          "zoneId": "parterre-suelo",
+          "reason": "Ejemplar en suelo/borde junto a otras plantas de parterre."
+        }
+      ],
+      "diagnosis": "Tronco lignificado firme y hojas carnosas con buen color.",
+      "care": "Sol directo o mucha luz; sustrato muy drenante; riego moderado dejando secar bien la capa superior entre riegos."
+    },
+    {
+      "id": "jardin-sansevieria",
+      "commonName": "Lengua de tigre / Sansevieria",
+      "scientificName": "Dracaena trifasciata",
+      "category": "Suculentas y crasas",
+      "status": "Regular",
+      "photos": [
+        "IMG_5337.heic",
+        "IMG_5323.heic",
+        "IMG_5328.heic",
+        "IMG_5332.heic",
+        "IMG_5321.heic",
+        "IMG_5315.heic"
+      ],
+      "locations": [
+        {
+          "zoneId": "bancal-cultivo",
+          "reason": "Hilera en borde exterior junto al bancal."
+        },
+        {
+          "zoneId": "escaleras-jardin",
+          "reason": "Macetas en zona de escaleras."
+        },
+        {
+          "zoneId": "muro-jardineras",
+          "reason": "Jardinera y macetas negras junto al muro blanco (compartiendo espacio con cactus columnar en una de ellas)."
+        },
+        {
+          "zoneId": "parterre-suelo",
+          "reason": "Planta en borde de tierra/parterre."
+        }
+      ],
+      "diagnosis": "Estado general aceptable a regular; alguna maceta está muy densa o comparte espacio con cactus columnar.",
+      "care": "Tolera semisombra y sol suave; riegos espaciados; evitar encharcamientos y separar si hay competencia excesiva."
+    },
+    {
+      "id": "jardin-aeonium",
+      "commonName": "Aeonium oscuro",
+      "scientificName": "Aeonium arboreum",
+      "category": "Suculentas y crasas",
+      "status": "Bueno",
+      "photos": [
+        "IMG_5316.heic",
+        "IMG_5315.heic"
+      ],
+      "locations": [
+        {
+          "zoneId": "muro-jardineras",
+          "reason": "Maceta pequeña en el borde de plantas junto al muro."
+        }
+      ],
+      "diagnosis": "Roseta firme con tonalidad oscura característica.",
+      "care": "Luz brillante o sol suave; sustrato arenoso/drenante; riego moderado y mayor prudencia en calor intenso."
+    },
+    {
+      "id": "jardin-cactus-varios",
+      "commonName": "Cactus columnares y globosos",
+      "scientificName": "Cactaceae",
+      "category": "Suculentas y crasas",
+      "status": "Bueno",
+      "photos": [
+        "IMG_5336.heic"
+      ],
+      "locations": [
+        {
+          "zoneId": "muro-jardineras",
+          "reason": "Alineados en macetas junto al muro blanco."
+        }
+      ],
+      "diagnosis": "Espinas y cuerpos firmes, sin pudrición visible.",
+      "care": "Mucha luz y buen drenaje; riego escaso y profundo cuando el sustrato esté completamente seco."
+    },
+    {
+      "id": "jardin-euphorbia-columnar",
+      "commonName": "Cactus / Euphorbia columnar grande",
+      "scientificName": "Euphorbia / Cactaceae",
+      "category": "Suculentas y crasas",
+      "status": "Regular",
+      "photos": [
+        "IMG_5332.heic",
+        "IMG_5317.heic",
+        "IMG_5316.heic"
+      ],
+      "locations": [
+        {
+          "zoneId": "muro-jardineras",
+          "reason": "Jardinera rectangular clara junto a sansevierias y brote/esqueje en maceta."
+        }
+      ],
+      "diagnosis": "Tallo alto y firme; convive en jardinera estrecha con abundante sansevieria.",
+      "care": "Mucha luz; vigilar drenaje y competencia de raíces/humedad en la jardinera compartida."
+    },
+    {
+      "id": "jardin-monstera",
+      "commonName": "Monstera",
+      "scientificName": "Monstera deliciosa",
+      "category": "Follaje de semisombra y sombra",
+      "status": "Regular",
+      "photos": [
+        "IMG_5323.heic",
+        "IMG_5325.heic",
+        "IMG_5322.heic",
+        "IMG_5317.heic",
+        "IMG_5318.heic"
+      ],
+      "locations": [
+        {
+          "zoneId": "escaleras-jardin",
+          "reason": "Maceta en la parte superior de la escalera."
+        },
+        {
+          "zoneId": "muro-jardineras",
+          "reason": "Ejemplares junto a jardinera de piedra y pasillo junto al muro."
+        }
+      ],
+      "diagnosis": "En IMG_5325 se aprecian hojas algo caídas y con marcas claras o bordes castigados; mejor aspecto general en otras macetas.",
+      "care": "Semisombra luminosa sin sol directo fuerte; sustrato aireado; regar cuando los primeros centímetros estén secos y dar tutor."
+    },
+    {
+      "id": "jardin-alocasia",
+      "commonName": "Alocasia de hoja grande",
+      "scientificName": "Alocasia sp.",
+      "category": "Follaje de semisombra y sombra",
+      "status": "Regular",
+      "photos": [
+        "IMG_5326.heic"
+      ],
+      "locations": [
+        {
+          "zoneId": "muro-jardineras",
+          "reason": "Plantada en jardinera de piedra junto a la puerta y el muro."
+        }
+      ],
+      "diagnosis": "Peciolos largos con hojas amplias; comparte jardinera y está cerca de objetos/herramientas.",
+      "care": "Luz tamizada/semisombra y resguardo del viento fuerte; sustrato rico y drenante; humedad equilibrada sin encharcar."
+    },
+    {
+      "id": "jardin-schefflera",
+      "commonName": "Schefflera / Cheflera",
+      "scientificName": "Schefflera arboricola",
+      "category": "Follaje de semisombra y sombra",
+      "status": "Bueno",
+      "photos": [
+        "IMG_5324.heic",
+        "IMG_5322.heic",
+        "IMG_5317.heic",
+        "IMG_5318.heic",
+        "IMG_5316.heic",
+        "IMG_5314.heic",
+        "IMG_5315.heic"
+      ],
+      "locations": [
+        {
+          "zoneId": "escaleras-jardin",
+          "reason": "Maceta en zona de escaleras."
+        },
+        {
+          "zoneId": "muro-jardineras",
+          "reason": "Jardinera grande de piedra (IMG_5314) y varias macetas verdes y variegadas junto al muro."
+        }
+      ],
+      "diagnosis": "Follaje abundante y variegación amarilla bien definida en las formas matizadas.",
+      "care": "Luz brillante o semisombra; riego moderado; poda suave de formación si se estira demasiado."
+    },
+    {
+      "id": "jardin-syngonium",
+      "commonName": "Syngonium",
+      "scientificName": "Syngonium podophyllum",
+      "category": "Follaje de semisombra y sombra",
+      "status": "Bueno",
+      "photos": [
+        "IMG_5322.heic",
+        "IMG_5316.heic",
+        "IMG_5315.heic"
+      ],
+      "locations": [
+        {
+          "zoneId": "muro-jardineras",
+          "reason": "Macetas en la hilera de plantas junto al muro."
+        }
+      ],
+      "diagnosis": "Hojas sagitadas variegadas con buen vigor.",
+      "care": "Semisombra o luz indirecta; sustrato húmedo pero bien drenado; evitar sol directo intenso."
+    },
+    {
+      "id": "jardin-cinta",
+      "commonName": "Cinta o malamadre",
+      "scientificName": "Chlorophytum comosum",
+      "category": "Follaje de semisombra y sombra",
+      "status": "Regular",
+      "photos": [
+        "IMG_5322.heic",
+        "IMG_5317.heic",
+        "IMG_5316.heic",
+        "IMG_5310.heic",
+        "IMG_5309.heic"
+      ],
+      "locations": [
+        {
+          "zoneId": "muro-jardineras",
+          "reason": "Macetas colgantes en el muro y macetas en el suelo/borde."
+        }
+      ],
+      "diagnosis": "Presenta puntas y hojas secas o marrones, especialmente en las macetas colgantes del muro.",
+      "care": "Retirar hojas secas; luz luminosa sin sol directo fuerte; riego regular moderado y drenaje libre."
+    },
+    {
+      "id": "jardin-begonia",
+      "commonName": "Begonia de hoja grande",
+      "scientificName": "Begonia sp.",
+      "category": "Follaje de semisombra y sombra",
+      "status": "Regular",
+      "photos": [
+        "IMG_5322.heic",
+        "IMG_5317.heic",
+        "IMG_5316.heic",
+        "IMG_5315.heic",
+        "IMG_5313.heic",
+        "IMG_5310.heic",
+        "IMG_5309.heic"
+      ],
+      "locations": [
+        {
+          "zoneId": "muro-jardineras",
+          "reason": "Maceta colgante en el muro, jardinera de piedra y macetas en hilera."
+        }
+      ],
+      "diagnosis": "Algunas hojas muestran zonas secas, bordes pardos o mordeduras en IMG_5310 y IMG_5313.",
+      "care": "Semisombra fresca y protegida; no mojar las hojas al regar; evitar agua estancada en el plato."
+    },
+    {
+      "id": "jardin-ficus-elastica",
+      "commonName": "Ficus del caucho",
+      "scientificName": "Ficus elastica",
+      "category": "Follaje de semisombra y sombra",
+      "status": "Bueno",
+      "photos": [
+        "IMG_5308.heic",
+        "IMG_5309.heic",
+        "IMG_5310.heic"
+      ],
+      "locations": [
+        {
+          "zoneId": "muro-jardineras",
+          "reason": "Maceta grande junto al muro blanco."
+        }
+      ],
+      "diagnosis": "Porte erguido y hojas grandes con algo de polvo o pequeñas marcas mecánicas en hojas bajas.",
+      "care": "Limpiar el polvo de las hojas con paño húmedo; luz brillante; riego moderado dejando secar la parte superior."
+    },
+    {
+      "id": "jardin-helechos-asparagus",
+      "commonName": "Helechos y Asparagus plumoso",
+      "scientificName": "Polypodiopsida / Asparagus setaceus",
+      "category": "Follaje de semisombra y sombra",
+      "status": "Regular",
+      "photos": [
+        "IMG_5328.heic",
+        "IMG_5326.heic",
+        "IMG_5322.heic",
+        "IMG_5317.heic",
+        "IMG_5318.heic",
+        "IMG_5308.heic"
+      ],
+      "locations": [
+        {
+          "zoneId": "escaleras-jardin",
+          "reason": "Maceta en zona de escaleras."
+        },
+        {
+          "zoneId": "muro-jardineras",
+          "reason": "Macetas y jardineras junto al muro blanco."
+        }
+      ],
+      "diagnosis": "Frondes verdes en varias macetas; zonas más finas con ramillas secas o mezcladas con otras plantas.",
+      "care": "Sombra o semisombra fresca; sustrato ligeramente húmedo sin encharcar y protección frente al viento seco."
+    },
+    {
+      "id": "jardin-tillandsia",
+      "commonName": "Claveles del aire / Tilandsias",
+      "scientificName": "Tillandsia sp.",
+      "category": "Follaje de semisombra y sombra",
+      "status": "Regular",
+      "photos": [
+        "IMG_5319.heic",
+        "IMG_5324.heic"
+      ],
+      "locations": [
+        {
+          "zoneId": "muro-jardineras",
+          "reason": "Colgadas en la estructura metálica junto al muro y en zona cercana."
+        }
+      ],
+      "diagnosis": "Agrupaciones densas colgadas; el centro/base de alguna mata muestra zonas más oscuras o secas.",
+      "care": "Sin tierra: pulverizar con agua sin cal (o inmersión breve ocasional) y dejar escurrir bien con buena ventilación."
+    },
+    {
+      "id": "jardin-croton",
+      "commonName": "Croton",
+      "scientificName": "Codiaeum variegatum",
+      "category": "Follaje de semisombra y sombra",
+      "status": "Bueno",
+      "photos": [
+        "IMG_5323.heic",
+        "IMG_5328.heic",
+        "IMG_5324.heic"
+      ],
+      "locations": [
+        {
+          "zoneId": "escaleras-jardin",
+          "reason": "Macetas alineadas en las escaleras."
+        }
+      ],
+      "diagnosis": "Buen colorido en variedades de hoja estrecha y lanceolada.",
+      "care": "Mucha luz (sol suave o luz intensa) para mantener el color; evitar cambios bruscos de temperatura."
+    },
+    {
+      "id": "jardin-strelitzia",
+      "commonName": "Ave del paraíso",
+      "scientificName": "Strelitzia sp.",
+      "category": "Arbustos, trepadoras, frutales y suelo",
+      "status": "Regular",
+      "photos": [
+        "IMG_5320.heic",
+        "IMG_5296.heic",
+        "IMG_5297.heic"
+      ],
+      "locations": [
+        {
+          "zoneId": "parterre-suelo",
+          "reason": "Mata grande en suelo/parterre junto al muro."
+        }
+      ],
+      "diagnosis": "Mata vigorosa con hojas alargadas; algunas puntas o bordes presentan rasgaduras o tramos secos.",
+      "care": "Pleno sol o mucha luz; suelo fértil y drenado; riego regular en periodos secos y limpieza de hojas secas."
+    },
+    {
+      "id": "jardin-arbustos-grisaceos",
+      "commonName": "Arbustos grisáceos / plateados de parterre",
+      "scientificName": "Arbusto perenne",
+      "category": "Arbustos, trepadoras, frutales y suelo",
+      "status": "Bueno",
+      "photos": [
+        "IMG_5329.heic",
+        "IMG_5328.heic"
+      ],
+      "locations": [
+        {
+          "zoneId": "parterre-suelo",
+          "reason": "Borde del parterre de tierra."
+        }
+      ],
+      "diagnosis": "Porte redondeado y follaje gris-plateado denso.",
+      "care": "Pleno sol y suelo con excelente drenaje; riegos moderados; poda suave de mantenimiento."
+    },
+    {
+      "id": "jardin-limonero",
+      "commonName": "Limonero joven con frutos",
+      "scientificName": "Citrus limon",
+      "category": "Arbustos, trepadoras, frutales y suelo",
+      "status": "Regular",
+      "photos": [
+        "IMG_5299.heic",
+        "IMG_5298.heic"
+      ],
+      "locations": [
+        {
+          "zoneId": "parterre-suelo",
+          "reason": "Plantado en tierra en el parterre junto al muro."
+        }
+      ],
+      "diagnosis": "Tiene frutos en desarrollo, pero presenta ramas algo desguarnecidas y hojas con amarilleamiento o bordes claros en IMG_5298.",
+      "care": "Pleno sol y buen drenaje; revisar posible clorosis/carencia nutricional y humedad del suelo; controlar competencia cercana."
+    },
+    {
+      "id": "jardin-nispero",
+      "commonName": "Níspero joven",
+      "scientificName": "Eriobotrya japonica",
+      "category": "Arbustos, trepadoras, frutales y suelo",
+      "status": "Bueno",
+      "photos": [
+        "IMG_5299.heic"
+      ],
+      "locations": [
+        {
+          "zoneId": "parterre-suelo",
+          "reason": "Plantado en tierra en el parterre junto al limonero."
+        }
+      ],
+      "diagnosis": "Árbol joven con hojas verdes, nervaduras marcadas y crecimiento activo.",
+      "care": "Sol o semisombra luminosa inicial; suelo profundo y drenado; riego regular los primeros años."
+    },
+    {
+      "id": "jardin-trepadoras-muro",
+      "commonName": "Trepadoras y arbustos junto a muro",
+      "scientificName": "Hedera helix / Arbustos",
+      "category": "Arbustos, trepadoras, frutales y suelo",
+      "status": "Regular",
+      "photos": [
+        "IMG_5329.heic",
+        "IMG_5319.heic",
+        "IMG_5307.heic",
+        "IMG_5299.heic",
+        "IMG_5298.heic",
+        "IMG_5296.heic",
+        "IMG_5295.heic"
+      ],
+      "locations": [
+        {
+          "zoneId": "parterre-suelo",
+          "reason": "Cubriendo parte del muro y parterre."
+        },
+        {
+          "zoneId": "muro-jardineras",
+          "reason": "Jardinera y zona junto al muro con tallos trepadores/arbustivos."
+        }
+      ],
+      "diagnosis": "Cobertura verde densa en tramos de hiedra, pero otros tallos o brotes muestran mordeduras, manchas o ramaje seco.",
+      "care": "Guiar ramas útiles, podar madera muerta y revisar plagas o mordeduras en hojas tiernas."
+    },
+    {
+      "id": "jardin-brotes-bancal-suelo",
+      "commonName": "Brotes en bancal y hierbas en parterre",
+      "scientificName": "Plántulas / Herbáceas",
+      "category": "Arbustos, trepadoras, frutales y suelo",
+      "status": "Bueno",
+      "photos": [
+        "IMG_5337.heic",
+        "IMG_5297.heic",
+        "IMG_5299.heic",
+        "IMG_5298.heic",
+        "IMG_5295.heic"
+      ],
+      "locations": [
+        {
+          "zoneId": "bancal-cultivo",
+          "reason": "Plántulas jóvenes emergiendo en el sustrato del bancal con bordura de madera."
+        },
+        {
+          "zoneId": "parterre-suelo",
+          "reason": "Manchas verdes de hierbas/brotes en la tierra del parterre."
+        }
+      ],
+      "diagnosis": "En fase inicial de desarrollo; sustrato húmedo y trabajado.",
+      "care": "Regar suave con pulverizador o regadera fina para no desenterrar las plántulas; proteger del pisoteo."
+    }
+  ],
+  "seedsAndSupplies": [
+    {
+      "name": "Tomate marmande Raf (semillas ecológicas)",
+      "type": "Huerto"
+    },
+    {
+      "name": "Remolacha Detroit 2 (semillas ecológicas)",
+      "type": "Huerto"
+    },
+    {
+      "name": "Puerro grueso de Carentan (semillas ecológicas)",
+      "type": "Huerto"
+    },
+    {
+      "name": "Pepino marketmore (semillas ecológicas)",
+      "type": "Huerto"
+    },
+    {
+      "name": "Lechuga Mantecosa 4 estaciones (semillas ecológicas)",
+      "type": "Huerto"
+    },
+    {
+      "name": "Bróculi Verde Calabrese Natalino (semillas)",
+      "type": "Huerto"
+    },
+    {
+      "name": "Manzanilla Camomila (Matricaria chamomilla)",
+      "type": "Aromática / Medicinal"
+    },
+    {
+      "name": "Lavanda officinalis (Lavandula angustifolia)",
+      "type": "Aromática / Ornamental"
+    },
+    {
+      "name": "Dichondra repens (250 g)",
+      "type": "Tapizante / Césped"
+    },
+    {
+      "name": "Prado Japonés Batlle (500 g)",
+      "type": "Césped y flores"
+    },
+    {
+      "name": "Coleus Variados (semillas)",
+      "type": "Ornamental"
+    },
+    {
+      "name": "Fertilizante para diluir COMPO huerto y frutales 1L ecológico",
+      "type": "Suministro"
+    },
+    {
+      "name": "Velo de hibernación de polipropileno 2x5 m",
+      "type": "Suministro"
+    }
+  ]
+}
