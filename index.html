@@ -3,2612 +3,428 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Semillas · Inventario Maestro, Calendario, Seguimiento y 7 Bancales</title>
-  <style>
-    :root {
-      --bg: #f6f7f3;
-      --surface: #ffffff;
-      --surface-alt: #eef2ea;
-      --ink: #1b241c;
-      --muted: #556256;
-      --accent: #2d5a36;
-      --accent-soft: #e3efe5;
-      --accent-2: #8c5a2b;
-      --accent-2-soft: #f7ece1;
-      --border: #d7dfd5;
-      --warn-bg: #fff6e5;
-      --warn-ink: #8a5300;
-      --danger-bg: #fdecec;
-      --danger-ink: #991b1b;
-      --ok-bg: #e7f5ea;
-      --ok-ink: #1e602c;
-      --shadow: 0 2px 10px rgba(27, 36, 28, 0.06);
-      --radius: 12px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.48;
-    }
-
-    header {
-      background: linear-gradient(135deg, #1f4226 0%, #2d5a36 65%, #3c6e45 100%);
-      color: #ffffff;
-      padding: 20px 24px 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .header-inner {
-      max-width: 1380px;
-      margin: 0 auto;
-    }
-
-    .header-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    header p.subtitle {
-      margin: 4px 0 0;
-      font-size: 0.9rem;
-      color: #dceadc;
-    }
-
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    button {
-      cursor: pointer;
-      border: 1px solid transparent;
-      border-radius: 8px;
-      padding: 8px 13px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      transition: all 0.15s ease;
-    }
-
-    .btn-light {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.28);
-    }
-
-    .btn-light:hover {
-      background: rgba(255, 255, 255, 0.24);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: #23472a;
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--ink);
-      border-color: var(--border);
-    }
-
-    .btn-secondary:hover {
-      background: var(--surface-alt);
-    }
-
-    .btn-danger {
-      background: var(--danger-bg);
-      color: var(--danger-ink);
-      border-color: #f4c7c7;
-    }
-
-    nav.tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      max-width: 1380px;
-      margin: 0 auto;
-    }
-
-    .tab-btn {
-      background: rgba(255, 255, 255, 0.1);
-      color: #e9f3ea;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 9px 9px 0 0;
-      padding: 9px 15px;
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    .tab-btn.active {
-      background: var(--bg);
-      color: var(--ink);
-      border-color: var(--bg);
-    }
-
-    main {
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: 20px 24px 48px;
-    }
-
-    .tab-panel {
-      display: none;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .stat-label {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .stat-value {
-      font-size: 1.45rem;
-      font-weight: 700;
-      margin-top: 4px;
-      color: var(--accent);
-    }
-
-    .stat-sub {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .toolbar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 10px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow);
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      background: #fff;
-      color: var(--ink);
-    }
-
-    label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-      gap: 16px;
-    }
-
-    .seed-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .front-visual {
-      background: #eef3ed;
-      border-bottom: 1px solid var(--border);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .front-visual-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .packet-mock {
-      background: #ffffff;
-      border: 1px solid #c8d4c6;
-      border-radius: 10px;
-      padding: 12px;
-      box-shadow: inset 0 0 0 1px rgba(45, 90, 54, 0.06);
-    }
-
-    .packet-header {
-      border-radius: 7px;
-      padding: 8px 10px;
-      color: #fff;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .packet-brand {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      opacity: 0.92;
-      font-weight: 700;
-    }
-
-    .packet-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-      line-height: 1.2;
-      margin-top: 2px;
-    }
-
-    .packet-sci {
-      font-size: 0.8rem;
-      font-style: italic;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .packet-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: 0.76rem;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      background: var(--surface-alt);
-      color: var(--ink);
-    }
-
-    .pill-warn {
-      background: var(--warn-bg);
-      color: var(--warn-ink);
-    }
-
-    .pill-danger {
-      background: var(--danger-bg);
-      color: var(--danger-ink);
-    }
-
-    .pill-ok {
-      background: var(--ok-bg);
-      color: var(--ok-ink);
-    }
-
-    .card-body {
-      padding: 14px 16px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
-    }
-
-    .kv-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      font-size: 0.84rem;
-    }
-
-    .kv-list li {
-      padding: 3px 0;
-      border-bottom: 1px dashed #e6ece4;
-    }
-
-    .kv-list li:last-child {
-      border-bottom: none;
-    }
-
-    .kv-key {
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .nd {
-      font-weight: 700;
-      color: #7c2d12;
-      background: #ffedd5;
-      padding: 0 5px;
-      border-radius: 4px;
-      font-size: 0.78rem;
-    }
-
-    .card-footer {
-      padding: 10px 16px 14px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: space-between;
-      align-items: center;
-      background: #fafbf9;
-    }
-
-    .month-selector {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-
-    .month-pill {
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .month-pill.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .calendar-month-block {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .calendar-month-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-    }
-
-    .cal-item {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border: 1px solid #e3e9e1;
-      border-radius: 10px;
-      margin-bottom: 8px;
-      background: #fcfdfb;
-    }
-
-    .cal-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .cal-link-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      text-decoration: none;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--accent);
-    }
-
-    .cal-link-btn:hover {
-      background: var(--accent-soft);
-    }
-
-    .panel-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow);
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .timeline {
-      position: relative;
-      margin-top: 14px;
-      padding-left: 22px;
-      border-left: 3px solid var(--accent);
-    }
-
-    .step-card {
-      background: #fcfdfb;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      position: relative;
-    }
-
-    .step-card::before {
-      content: "";
-      position: absolute;
-      left: -29px;
-      top: 16px;
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid #fff;
-    }
-
-    .step-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-
-    .step-date {
-      font-weight: 700;
-      color: var(--accent);
-      font-size: 0.86rem;
-    }
-
-    .beds-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
-      gap: 16px;
-      margin-bottom: 18px;
-    }
-
-    .bed-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .bed-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-      margin-bottom: 10px;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.84rem;
-    }
-
-    th, td {
-      padding: 9px 11px;
-      border-bottom: 1px solid #e5ebe3;
-      text-align: left;
-      vertical-align: top;
-    }
-
-    th {
-      background: var(--surface-alt);
-      font-weight: 700;
-      color: var(--ink);
-      position: sticky;
-      top: 0;
-    }
-
-    .note-box {
-      background: var(--accent-soft);
-      border-left: 4px solid var(--accent);
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      margin-bottom: 14px;
-    }
-
-    @media (max-width: 640px) {
-      main {
-        padding: 14px 12px 40px;
-      }
-      .cards-grid, .beds-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  <title>Cuaderno de Huerto, Plantas y Animalitos</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <div class="header-top">
-        <div>
-          <h1>Semillas · Inventario Maestro del Huerto</h1>
-          <p class="subtitle">39 registros catalogados · Vista frontal automática · Calendario con enlaces · Seguimiento de siembra · 7 Bancales</p>
-        </div>
-        <div class="header-actions">
-          <button class="btn-light" type="button" onclick="downloadAllIcs()">Descargar .ICS General</button>
-          <button class="btn-light" type="button" onclick="exportJson()">Exportar JSON</button>
-          <button class="btn-light" type="button" onclick="resetAllData()">Restablecer datos base</button>
-        </div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>Cuaderno de Huerto, Plantas y Animalitos</h1>
+        <p class="subtitle">Inventario interactivo de semillas, bulbos, granel e insumos · Fichas por especie y ubicaciones · Jardín · Animalitos</p>
       </div>
-      <nav class="tabs" role="tablist" aria-label="Secciones de Semillas">
-        <button class="tab-btn active" type="button" data-tab="fichas">1. Fichas (39)</button>
-        <button class="tab-btn" type="button" data-tab="calendario">2. Calendario y Enlaces</button>
-        <button class="tab-btn" type="button" data-tab="seguimiento">3. Seguimiento de Siembra</button>
-        <button class="tab-btn" type="button" data-tab="bancales">4. 7 Bancales y Rotación</button>
-      </nav>
+      <div class="actions-bar">
+        <button class="btn btn-light" id="btnExportJson" type="button">Exportar JSON</button>
+        <button class="btn btn-light" id="btnExportCsv" type="button">Exportar CSV</button>
+        <button class="btn btn-warn" id="btnReset" type="button">Restablecer</button>
+      </div>
     </div>
   </header>
 
-  <main>
-    <!-- PESTAÑA 1: FICHAS -->
-    <section id="tab-fichas" class="tab-panel active">
-      <div class="stats-grid" id="stats-bar"></div>
+  <nav class="section-tabs container">
+    <button class="tab-btn active" id="tabSeeds" type="button">Semillas e Insumos</button>
+    <button class="tab-btn" id="tabPlants" type="button">Plantas por Especie y Ubicaciones</button>
+    <button class="tab-btn" id="tabGarden" type="button">Plantas del Jardín</button>
+    <button class="tab-btn" id="tabAnimals" type="button">Animalitos</button>
+  </nav>
 
-      <div class="toolbar">
-        <div>
-          <label for="search-input">Buscar por nombre, especie, familia o lote</label>
-          <input id="search-input" type="text" placeholder="Ej. zanahoria, Mentha, 002/AE013, Dahlia..." />
-        </div>
-        <div>
-          <label for="category-filter">Categoría</label>
-          <select id="category-filter">
-            <option value="ALL">Todas las categorías</option>
-            <option value="Hortaliza de raíz y bulbo">Hortaliza de raíz y bulbo</option>
-            <option value="Hortaliza de hoja y tallo">Hortaliza de hoja y tallo</option>
-            <option value="Hortaliza de fruto">Hortaliza de fruto</option>
-            <option value="Aromática y culinaria">Aromática y culinaria</option>
-            <option value="Medicinal">Medicinal</option>
-            <option value="Ornamental, flor, bulbo y suculenta">Ornamental, flor, bulbo y suculenta</option>
-            <option value="Frutal">Frutal</option>
-          </select>
-        </div>
-        <div>
-          <label for="brand-filter">Marca / Procedencia</label>
-          <select id="brand-filter">
-            <option value="ALL">Todas las marcas / orígenes</option>
-          </select>
-        </div>
-        <div>
-          <label for="month-filter">Época de siembra / plantación</label>
-          <select id="month-filter">
-            <option value="ALL">Todo el año / Cualquier mes</option>
-            <option value="1">Enero</option>
-            <option value="2">Febrero</option>
-            <option value="3">Marzo</option>
-            <option value="4">Abril</option>
-            <option value="5">Mayo</option>
-            <option value="6">Junio</option>
-            <option value="7">Julio</option>
-            <option value="8">Agosto</option>
-            <option value="9">Septiembre</option>
-            <option value="10">Octubre</option>
-            <option value="11">Noviembre</option>
-            <option value="12">Diciembre</option>
-          </select>
-        </div>
+  <main id="seedsSection" class="container">
+    <section class="stats-grid" id="statsGrid"></section>
+
+    <section class="alert-banner">
+      <div>
+        <strong>Revisión rápida:</strong> 1 artículo con validez en <strong>2026.12</strong> (Eneldo Mammoth) y 4 envases/tarros a granel sin etiqueta visible.
       </div>
-
-      <div id="fichas-list" class="cards-grid"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-light" type="button" data-quick-status="Revisar validez (2026.12)">Ver validez 2026.12</button>
+        <button class="btn btn-light" type="button" data-quick-status="Por identificar">Ver por identificar</button>
+      </div>
     </section>
 
-    <!-- PESTAÑA 2: CALENDARIO MENSUAL Y ENLACES -->
-    <section id="tab-calendario" class="tab-panel">
-      <div class="note-box">
-        <strong>Calendario mensual de siembra y plantación:</strong> selecciona un mes o consulta el año completo. Cada registro incluye la ventana/fecha recomendada de siembra o plantación (o <strong>ND</strong> cuando no viene indicada en el envase ni tiene ventana fija cerrada), un enlace directo para añadirlo a <strong>Google Calendar</strong> y descarga individual en formato <strong>.ics</strong> para cualquier calendario (Apple, Outlook, Android, etc.).
+    <section class="controls">
+      <div class="controls-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="Buscar nombre, especie, lote, bancal..." />
+        <select id="categoryFilter" class="select-input">
+          <option value="ALL">Todas las categorías</option>
+          <option value="Semilla">Semilla</option>
+          <option value="Bulbo">Bulbo</option>
+          <option value="Granel / Tarro">Granel / Tarro</option>
+          <option value="Insumo">Insumo</option>
+        </select>
+        <select id="statusFilter" class="select-input">
+          <option value="ALL">Todos los estados</option>
+          <option value="En inventario">En inventario</option>
+          <option value="Revisar validez (2026.12)">Revisar validez (2026.12)</option>
+          <option value="Por identificar">Por identificar</option>
+        </select>
+        <select id="brandFilter" class="select-input">
+          <option value="ALL">Todas las marcas</option>
+        </select>
+        <div class="view-toggle">
+          <button class="btn btn-light active" id="btnCards" type="button">Tarjetas</button>
+          <button class="btn btn-light" id="btnTable" type="button">Tabla</button>
+        </div>
       </div>
-
-      <div class="toolbar">
-        <div>
-          <label for="cal-year-input">Año de referencia para los enlaces de calendario</label>
-          <input id="cal-year-input" type="number" min="2026" max="2035" value="2027" />
-        </div>
-        <div>
-          <label for="cal-search">Filtrar productos en el calendario</label>
-          <input id="cal-search" type="text" placeholder="Filtrar por producto o especie..." />
-        </div>
-        <div style="display:flex; align-items:flex-end; gap:8px;">
-          <button class="btn-secondary" type="button" id="toggle-all-months-btn">Ver todos los meses (Ene–Dic)</button>
-        </div>
+      <div class="meta-bar">
+        <span id="countText">Cargando...</span>
+        <button class="btn btn-light" id="btnClear" type="button">Limpiar filtros</button>
       </div>
-
-      <div class="month-selector" id="month-pills"></div>
-      <div id="calendar-content"></div>
     </section>
 
-    <!-- PESTAÑA 3: SEGUIMIENTO DE SIEMBRA -->
-    <section id="tab-seguimiento" class="tab-panel">
-      <div class="panel-box">
-        <h2 style="margin:0 0 6px; font-size:1.15rem;">Registrar nueva siembra o plantación con plan de pasos</h2>
-        <p style="margin:0 0 14px; font-size:0.86rem; color:var(--muted);">
-          Al registrar una siembra se calcula automáticamente el cronograma estimado de labores hasta la cosecha o floración (germinación, aclareo, riego, escarda, entutorado/aporque y recolección), con enlaces de recordatorio para cada hito.
-        </p>
+    <section id="cardsContainer" class="cards-grid"></section>
+    <section id="tableContainer" class="table-wrap hidden"></section>
+  </main>
 
-        <form id="planting-form">
-          <div class="form-grid">
-            <div>
-              <label for="log-seed-select">Producto / Semilla / Bulbo</label>
-              <select id="log-seed-select"></select>
-            </div>
-            <div>
-              <label for="log-date-input">Fecha de siembra / plantación</label>
-              <input id="log-date-input" type="date" value="2026-11-30" required />
-            </div>
-            <div>
-              <label for="log-bed-select">Bancal / Ubicación</label>
-              <select id="log-bed-select">
-                <option value="Bancal Nº 1">Bancal Nº 1</option>
-                <option value="Bancal Nº 2">Bancal Nº 2</option>
-                <option value="Bancal Nº 3">Bancal Nº 3</option>
-                <option value="Bancal Nº 4">Bancal Nº 4</option>
-                <option value="Bancal Nº 5">Bancal Nº 5</option>
-                <option value="Bancal Nº 6">Bancal Nº 6</option>
-                <option value="Bancal Nº 7">Bancal Nº 7</option>
-                <option value="Macetas / Contenedores">Macetas / Contenedores</option>
-              </select>
-            </div>
-            <div>
-              <label for="log-notes-input">Notas de siembra (opcional)</label>
-              <input id="log-notes-input" type="text" placeholder="Ej. Siembra directa en líneas, sustrato suelto..." />
-            </div>
+  <main id="plantsSection" class="container hidden">
+    <section class="stats-grid" id="plantStatsGrid"></section>
+
+    <section class="zones-panel">
+      <div class="zones-panel-head">
+        <div>
+          <h2>Zonas de cultivo y diagnóstico por especie</h2>
+          <p class="subtitle-dark">Cada tipo de planta tiene una ficha única con todas sus ubicaciones actuales y los cuidados recomendados para que esté perfecta.</p>
+        </div>
+        <button class="btn btn-light active" id="btnZoneAll" type="button">Todas las zonas</button>
+      </div>
+      <div id="zonesSummaryGrid" class="zones-summary-grid"></div>
+    </section>
+
+    <section class="controls">
+      <div class="controls-row">
+        <input type="text" id="plantSearchInput" class="search-input" placeholder="Buscar especie, nombre común, cuidado, ubicación..." />
+        <select id="plantZoneFilter" class="select-input">
+          <option value="ALL">Todas las zonas</option>
+          <option value="Terraza">Terraza</option>
+          <option value="Jardín de invierno">Jardín de invierno</option>
+          <option value="Escaleras">Escaleras</option>
+        </select>
+        <select id="plantSuitabilityFilter" class="select-input">
+          <option value="ALL">Toda idoneidad</option>
+          <option value="Óptima">Óptima</option>
+          <option value="Buena con matices">Buena con matices</option>
+          <option value="Conviene reubicar">Conviene reubicar</option>
+          <option value="Por ubicar">Por ubicar</option>
+        </select>
+        <select id="plantCategoryFilter" class="select-input">
+          <option value="ALL">Todos los tipos</option>
+        </select>
+        <div class="view-toggle">
+          <button class="btn btn-light active" id="btnPlantCards" type="button">Tarjetas</button>
+          <button class="btn btn-light" id="btnPlantTable" type="button">Tabla</button>
+        </div>
+      </div>
+      <div class="meta-bar">
+        <span id="plantCountText">Cargando especies...</span>
+        <button class="btn btn-light" id="btnPlantClear" type="button">Limpiar filtros</button>
+      </div>
+    </section>
+
+    <section id="plantCardsContainer" class="plant-cards-grid"></section>
+    <section id="plantTableContainer" class="table-wrap hidden"></section>
+  </main>
+
+  <main id="gardenSection" class="container hidden">
+    <section class="stats-grid" id="gardenStatsGrid"></section>
+
+    <section class="zones-panel">
+      <div class="zones-panel-head">
+        <div>
+          <h2>Zonas del Jardín y diagnóstico por especie</h2>
+          <p class="subtitle-dark">Bancal de cultivo, escaleras y pasillo, muro blanco y jardineras, y parterre / suelo de jardín.</p>
+        </div>
+        <button class="btn btn-light active" id="btnGardenZoneAll" type="button">Todas las zonas</button>
+      </div>
+      <div id="gardenZonesSummaryGrid" class="zones-summary-grid"></div>
+    </section>
+
+    <section class="controls">
+      <div class="controls-row">
+        <input type="text" id="gardenSearchInput" class="search-input" placeholder="Buscar planta, arbusto, frutal, cuidados, ubicación..." />
+        <select id="gardenZoneFilter" class="select-input">
+          <option value="ALL">Todas las zonas</option>
+          <option value="Bancal de cultivo">Bancal de cultivo</option>
+          <option value="Escaleras y pasillo de escaleras">Escaleras y pasillo de escaleras</option>
+          <option value="Muro blanco y jardineras">Muro blanco y jardineras</option>
+          <option value="Parterre / Suelo de jardín">Parterre / Suelo de jardín</option>
+        </select>
+        <select id="gardenStatusFilter" class="select-input">
+          <option value="ALL">Todos los estados</option>
+          <option value="Bueno">Bueno</option>
+          <option value="Regular">Regular</option>
+        </select>
+        <select id="gardenCategoryFilter" class="select-input">
+          <option value="ALL">Todos los grupos</option>
+          <option value="Suculentas y crasas">Suculentas y crasas</option>
+          <option value="Follaje de semisombra y sombra">Follaje de semisombra y sombra</option>
+          <option value="Arbustos, trepadoras, frutales y suelo">Arbustos, trepadoras, frutales y suelo</option>
+        </select>
+        <div class="view-toggle">
+          <button class="btn btn-light active" id="btnGardenCards" type="button">Tarjetas</button>
+          <button class="btn btn-light" id="btnGardenTable" type="button">Tabla</button>
+        </div>
+      </div>
+      <div class="meta-bar">
+        <span id="gardenCountText">Cargando plantas del jardín...</span>
+        <button class="btn btn-light" id="btnGardenClear" type="button">Limpiar filtros</button>
+      </div>
+    </section>
+
+    <section id="gardenCardsContainer" class="plant-cards-grid"></section>
+    <section id="gardenTableContainer" class="table-wrap hidden"></section>
+  </main>
+
+  <main id="animalsSection" class="container hidden">
+    <section class="stats-grid" id="animalStatsGrid"></section>
+
+    <section class="controls">
+      <div class="controls-row">
+        <input type="text" id="animalSearchInput" class="search-input" placeholder="Buscar raza, edad, grupo, recinto, cuidados..." />
+        <select id="animalZoneFilter" class="select-input">
+          <option value="ALL">Todos los recintos</option>
+          <option value="Gallinero / Recinto joven">Gallinero / Recinto joven</option>
+          <option value="Gallinero / Recinto adultos">Gallinero / Recinto adultos</option>
+        </select>
+        <select id="animalCategoryFilter" class="select-input">
+          <option value="ALL">Todos los grupos</option>
+        </select>
+        <div class="view-toggle">
+          <button class="btn btn-light active" id="btnAnimalCards" type="button">Tarjetas</button>
+          <button class="btn btn-light" id="btnAnimalTable" type="button">Tabla</button>
+        </div>
+      </div>
+      <div class="meta-bar">
+        <span id="animalCountText">Cargando animalitos...</span>
+        <button class="btn btn-light" id="btnAnimalClear" type="button">Limpiar filtros</button>
+      </div>
+    </section>
+
+    <section id="animalCardsContainer" class="plant-cards-grid"></section>
+    <section id="animalTableContainer" class="table-wrap hidden"></section>
+  </main>
+
+  <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+    <div class="modal-box">
+      <h2 id="modalHeading">Editar registro</h2>
+      <p id="modalMeta" class="subtitle-dark" style="margin-top:4px;"></p>
+      <form id="editForm" style="margin-top:14px;">
+        <input type="hidden" id="editId" />
+        <div class="form-group">
+          <label class="form-label" for="editName">Nombre</label>
+          <input type="text" id="editName" class="form-input" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editSpecies">Especie / descripción</label>
+          <input type="text" id="editSpecies" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editStatus">Estado</label>
+          <select id="editStatus" class="form-input">
+            <option value="En inventario">En inventario</option>
+            <option value="Revisar validez (2026.12)">Revisar validez (2026.12)</option>
+            <option value="Por identificar">Por identificar</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editBed">Bancal / ubicación</label>
+          <input type="text" id="editBed" class="form-input" placeholder="Ej. Bancal 2, Maceta terraza..." />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editPhotoUrl">Foto (archivo o URL)</label>
+          <input type="text" id="editPhotoUrl" class="form-input" placeholder="Ej. valeriana.jpg o https://..." />
+          <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap;">
+            <input type="file" id="editPhotoFile" accept="image/*" class="form-input" style="max-width:260px;" />
+            <button type="button" class="btn btn-light" id="btnRemovePhoto">Quitar foto</button>
           </div>
-          <button class="btn-primary" type="submit">Añadir siembra y generar pasos</button>
-        </form>
-      </div>
+          <div id="photoPreviewWrap" class="hidden" style="margin-top:8px;">
+            <img id="photoPreviewImg" src="" alt="Vista previa" class="modal-photo-preview" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editNotes">Notas personales / seguimiento</label>
+          <textarea id="editNotes" class="form-input" rows="3" placeholder="Anota siembras, germinación, ubicación, observaciones..."></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+          <button type="button" class="btn btn-light" id="btnCancelModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-      <div id="plantings-container"></div>
-    </section>
+  <div id="plantModalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="plantModalHeading">
+    <div class="modal-box modal-box-wide">
+      <h2 id="plantModalHeading">Editar ficha de planta</h2>
+      <p id="plantModalMeta" class="subtitle-dark" style="margin-top:4px;"></p>
+      <form id="plantEditForm" style="margin-top:14px;">
+        <input type="hidden" id="plantEditId" />
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="plantEditName">Nombre común</label>
+            <input type="text" id="plantEditName" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="plantEditSpecies">Nombre científico / tipo</label>
+            <input type="text" id="plantEditSpecies" class="form-input" />
+          </div>
+        </div>
 
-    <!-- PESTAÑA 4: 7 BANCALES Y ROTACIÓN -->
-    <section id="tab-bancales" class="tab-panel">
-      <div class="note-box">
-        <strong>Estrategia para 7 bancales (Tánger · clima mediterráneo/atlántico templado):</strong> inviernos suaves (raras heladas severas en costa) y veranos secos y cálidos. Se combina <strong>siembra escalonada</strong> en cultivos básicos de uso continuo (lechuga, acelga, perejil/cilantro/cebollino, zanahoria/rábano/ajo/puerro o cultivos de temporada) con <strong>rotación por familia botánica</strong> entre los 7 bancales para evitar agotamiento del suelo y plagas/enfermedades repetidas.
-      </div>
-
-      <div class="panel-box">
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
-          <h2 style="margin:0; font-size:1.15rem;">Calendario estacional y asignación de los 7 bancales</h2>
-          <div>
-            <label for="season-selector" style="display:inline; margin-right:6px;">Ver ciclo estacional:</label>
-            <select id="season-selector" style="width:auto; display:inline-block;">
-              <option value="otoño-invierno">Otoño – Invierno (Nov – Feb)</option>
-              <option value="primavera">Primavera (Mar – May)</option>
-              <option value="verano">Verano (Jun – Ago)</option>
-              <option value="final-verano-otono">Final de Verano – Otoño (Sep – Nov)</option>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="plantEditStatus">Estado general</label>
+            <input type="text" id="plantEditStatus" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="plantEditVerdict">Valoración de ubicación</label>
+            <select id="plantEditVerdict" class="form-input">
+              <option value="Óptima">Óptima</option>
+              <option value="Buena con matices">Buena con matices</option>
+              <option value="Conviene reubicar">Conviene reubicar</option>
+              <option value="Por ubicar">Por ubicar</option>
             </select>
           </div>
         </div>
-        <div id="beds-grid" class="beds-grid"></div>
-      </div>
 
-      <div class="panel-box">
-        <h2 style="margin:0 0 10px; font-size:1.15rem;">Matriz de rotación de 4 ciclos (Bancales Nº 1 a Nº 7)</h2>
-        <div class="table-wrap">
-          <table id="rotation-table"></table>
+        <div class="form-group">
+          <label class="form-label" for="plantEditPhoto">Foto (archivo o URL)</label>
+          <input type="text" id="plantEditPhoto" class="form-input" />
+          <input type="file" id="plantEditPhotoFile" accept="image/*" class="form-input" style="max-width:280px;margin-top:8px;" />
         </div>
-      </div>
-    </section>
-  </main>
 
-  <script>
-    const STORAGE_KEY = "semillas_inventario_v2_2026";
-    const PLANTINGS_KEY = "semillas_seguimiento_v2_2026";
-    const BEDS_KEY = "semillas_bancales_v2_2026";
-
-    const MONTH_NAMES = [
-      "", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
-      "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
-    ];
-
-    // Catálogo estricto de 39 entradas catalogadas. Los datos no presentes en los envases figuran como "ND".
-    const INITIAL_SEEDS = [
-      {
-        id: 1,
-        name: "Apio (كرافس)",
-        scientificName: "Apium graveolens",
-        family: "Apiaceae",
-        category: "Hortaliza de hoja y tallo",
-        brand: "Compra a granel (suelto)",
-        lot: "ND",
-        codes: "ND",
-        weight: "ND",
-        packDate: "ND",
-        expiryDate: "ND",
-        price: "ND",
-        sowingMonths: [],
-        sowingLabel: "ND",
-        harvestLabel: "ND",
-        germination: "ND",
-        spacing: "ND",
-        depth: "0,2–0,5 cm (verificado · semilla fina)",
-        lightSoilWater: "Sol o semisombra luminosa; suelo fértil, fresco y húmedo sin encharcar (verificado)",
-        harvestNotes: "Cortar tallos exteriores según necesidad (verificado)",
-        associations: "Compatible con puerro, cebolla, tomate y col; evitar zanahoria/eneldo/perejil cercanos (verificado)",
-        cycleDays: { germMin: 14, germMax: 21, thinDay: 30, midDay: 55, harvestDay: 95 },
-        headerColor: "#2d5a36"
-      },
-      {
-        id: 2,
-        name: "Cilantro (قزبر)",
-        scientificName: "Coriandrum sativum",
-        family: "Apiaceae",
-        category: "Aromática y culinaria",
-        brand: "Compra a granel (suelto)",
-        lot: "ND",
-        codes: "ND",
-        weight: "ND",
-        packDate: "ND",
-        expiryDate: "ND",
-        price: "ND",
-        sowingMonths: [],
-        sowingLabel: "ND",
-        harvestLabel: "ND",
-        germination: "ND",
-        spacing: "ND",
-        depth: "1–1,5 cm (verificado)",
-        lightSoilWater: "Sol o semisombra suave; suelo ligero y bien drenado; riego moderado (verificado)",
-        harvestNotes: "Cosechar hojas tiernas o semillas maduras en umbela (verificado)",
-        associations: "Compatible con lechuga, espinaca y guisante; evitar hinojo muy próximo (verificado)",
-        cycleDays: { germMin: 10, germMax: 21, thinDay: 28, midDay: 45, harvestDay: 65 },
-        headerColor: "#3b6e42"
-      },
-      {
-        id: 3,
-        name: "Perejil (معدنوس)",
-        scientificName: "Petroselinum crispum",
-        family: "Apiaceae",
-        category: "Aromática y culinaria",
-        brand: "Conserva en tarro de cristal",
-        lot: "ND",
-        codes: "ND",
-        weight: "ND",
-        packDate: "ND",
-        expiryDate: "ND",
-        price: "ND",
-        sowingMonths: [],
-        sowingLabel: "ND",
-        harvestLabel: "ND",
-        germination: "ND",
-        spacing: "ND",
-        depth: "0,5–1 cm (verificado · remojo previo acelera germinación)",
-        lightSoilWater: "Sol o semisombra; suelo fértil y fresco con humedad regular sin encharcar (verificado)",
-        harvestNotes: "Cortar hojas por el tallo desde el exterior dejando el centro (verificado)",
-        associations: "Compatible con tomate, cebollino, espárrago y rábano; evitar menta invasora (verificado)",
-        cycleDays: { germMin: 18, germMax: 30, thinDay: 40, midDay: 65, harvestDay: 85 },
-        headerColor: "#2d5a36"
-      },
-      {
-        id: 4,
-        name: "Girasol para pipas",
-        scientificName: "Helianthus annuus",
-        family: "Asteraceae",
-        category: "Ornamental, flor, bulbo y suculenta",
-        brand: "Batlle",
-        lot: "ND",
-        codes: "ND",
-        weight: "ND",
-        packDate: "ND",
-        expiryDate: "ND",
-        price: "ND",
-        sowingMonths: [],
-        sowingLabel: "ND",
-        harvestLabel: "ND",
-        germination: "ND",
-        spacing: "ND",
-        depth: "2–3 cm (verificado)",
-        lightSoilWater: "Pleno sol; suelo profundo, fértil y bien drenado; riego moderado (verificado)",
-        harvestNotes: "Cosechar capítulo cuando el dorso vira a amarillo/marrón y las pipas están llenas (verificado)",
-        associations: "Compatible con maíz, pepino y calabacín como borde o tutor natural; evitar patata cerca (verificado)",
-        cycleDays: { germMin: 7, germMax: 14, thinDay: 21, midDay: 55, harvestDay: 95 },
-        headerColor: "#8c5a2b"
-      },
-      {
-        id: 5,
-        name: "Tomate de Colgar · Selección Domingo",
-        scientificName: "Solanum lycopersicum",
-        family: "Solanaceae",
-        category: "Hortaliza de fruto",
-        brand: "Batlle Bio",
-        lot: "ND",
-        codes: "ND",
-        weight: "ND",
-        packDate: "ND",
-        expiryDate: "ND",
-        price: "ND",
-        sowingMonths: [],
-        sowingLabel: "ND",
-        harvestLabel: "ND",
-        germination: "ND",
-        spacing: "ND",
-        depth: "0,5–1 cm en semillero (verificado)",
-        lightSoilWater: "Pleno sol; suelo fértil y bien drenado; riego regular evitando mojar el follaje (verificado)",
-        harvestNotes: "Variedad de colgar con excelente conservación tras la recolección (verificado)",
-        associations: "Compatible con albahaca, caléndula, zanahoria y cebollino; evitar patata y col cerca (verificado)",
-        cycleDays: { germMin: 7, germMax: 14, thinDay: 35, midDay: 65, harvestDay: 105 },
-        headerColor: "#9e3429"
-      },
-      {
-        id: 6,
-        name: "Pepino Marketmore 70",
-        scientificName: "Cucumis sativus",
-        family: "Cucurbitaceae",
-        category: "Hortaliza de fruto",
-        brand: "Planeta Huerto",
-        lot: "ND",
-        codes: "ND",
-        weight: "ND",
-        packDate: "ND",
-        expiryDate: "ND",
-        price: "ND",
-        sowingMonths: [],
-        sowingLabel: "ND",
-        harvestLabel: "ND",
-        germination: "ND",
-        spacing: "ND",
-        depth: "1,5–2,5 cm (verificado)",
-        lightSoilWater: "Pleno sol; suelo rico en materia orgánica, suelto y con humedad constante sin encharcar (verificado)",
-        harvestNotes: "Cosechar frutos firmes y verdes con frecuencia para estimular nueva cuaja (verificado)",
-        associations: "Compatible con judía, maíz, guisante, rábano y eneldo; evitar melón/calabacín muy apretados (verificado)",
-        cycleDays: { germMin: 6, germMax: 12, thinDay: 20, midDay: 40, harvestDay: 62 },
-        headerColor: "#2d5a36"
-      },
-      {
-        id: 7,
-        name: "Tomate Marmande Raf",
-        scientificName: "Solanum lycopersicum",
-        family: "Solanaceae",
-        category: "Hortaliza de fruto",
-        brand: "Planeta Huerto",
-        lot: "ND",
-        codes: "ND",
-        weight: "ND",
-        packDate: "ND",
-        expiryDate: "ND",
-        price: "ND",
-        sowingMonths: [],
-        sowingLabel: "ND",
-        harvestLabel: "ND",
-        germination: "ND",
-        spacing: "ND",
-        depth: "0,5–1 cm en semillero (verificado)",
-        lightSoilWater: "Pleno sol; suelo fértil y bien drenado; moderar riego en maduración según manejo RAF (verificado)",
-        harvestNotes: "Fruto acostillado de sabor intenso; recolectar en punto óptimo de madurez (verificado)",
-        associations: "Compatible con albahaca, cebolla, lechuga y tagetes/caléndula; evitar patata/col (verificado)",
-        cycleDays: { germMin: 7, germMax: 14, thinDay: 35, midDay: 65, harvestDay: 100 },
-        headerColor: "#9e3429"
-      },
-      {
-        id: 8,
-        name: "Tomate Tres Cantos Gigante Rosa",
-        scientificName: "Solanum lycopersicum",
-        family: "Solanaceae",
-        category: "Hortaliza de fruto",
-        brand: "Planeta Huerto",
-        lot: "ND",
-        codes: "ND",
-        weight: "ND",
-        packDate: "ND",
-        expiryDate: "ND",
-        price: "ND",
-        sowingMonths: [],
-        sowingLabel: "ND",
-        harvestLabel: "ND",
-        germination: "ND",
-        spacing: "ND",
-        depth: "0,5–1 cm en semillero (verificado)",
-        lightSoilWater: "Pleno sol; suelo fértil y bien drenado; entutorar por el peso de frutos grandes (verificado)",
-        harvestNotes: "Cosechar frutos rosados/maduros tutoreando bien los racimos pesados (verificado)",
-        associations: "Compatible con albahaca, perejil, zanahoria y caléndula; evitar col y patata (verificado)",
-        cycleDays: { germMin: 7, germMax: 14, thinDay: 35, midDay: 65, harvestDay: 110 },
-        headerColor: "#9e3429"
-      },
-      {
-        id: 9,
-        name: "Albahaca Genovesa Hoja Grande",
-        scientificName: "Ocimum basilicum",
-        family: "Lamiaceae",
-        category: "Aromática y culinaria",
-        brand: "Planeta Huerto",
-        lot: "ND",
-        codes: "ND",
-        weight: "ND",
-        packDate: "ND",
-        expiryDate: "ND",
-        price: "ND",
-        sowingMonths: [],
-        sowingLabel: "ND",
-        harvestLabel: "ND",
-        germination: "ND",
-        spacing: "ND",
-        depth: "0,5–1 cm (verificado)",
-        lightSoilWater: "Sol o semisombra luminosa; sensible al frío; suelo fértil y húmedo sin encharcar (verificado)",
-        harvestNotes: "Pinzar flores y cosechar hojas de forma regular (verificado)",
-        associations: "Compatible con tomate, pimiento, calabacín y pepino; evitar ruda (verificado)",
-        cycleDays: { germMin: 6, germMax: 12, thinDay: 25, midDay: 45, harvestDay: 70 },
-        headerColor: "#2d5a36"
-      },
-      {
-        id: 10,
-        name: "Valeriana",
-        scientificName: "Valeriana officinalis",
-        family: "Caprifoliaceae",
-        category: "Medicinal",
-        brand: "Batlle",
-        lot: "ND",
-        codes: "ND",
-        weight: "ND",
-        packDate: "ND",
-        expiryDate: "ND",
-        price: "ND",
-        sowingMonths: [],
-        sowingLabel: "ND",
-        harvestLabel: "ND",
-        germination: "ND",
-        spacing: "ND",
-        depth: "0,2–0,5 cm (verificado · semilla pequeña)",
-        lightSoilWater: "Pleno sol o semisombra; suelo fértil, fresco y con buena humedad (verificado)",
-        harvestNotes: "Raíces/rizomas se recolectan en otoño del 1.º o 2.º año; flores en verano (verificado)",
-        associations: "Compatible con plantas de bordura y huerto de humedad moderada (verificado)",
-        cycleDays: { germMin: 14, germMax: 28, thinDay: 35, midDay: 75, harvestDay: 150 },
-        headerColor: "#4c5f73"
-      },
-      {
-        id: 11,
-        name: "Calabaza Luffa Planta Esponjas",
-        scientificName: "Luffa aegyptiaca",
-        family: "Cucurbitaceae",
-        category: "Hortaliza de fruto",
-        brand: "Batlle",
-        lot: "ND",
-        codes: "ND",
-        weight: "ND",
-        packDate: "ND",
-        expiryDate: "ND",
-        price: "ND",
-        sowingMonths: [],
-        sowingLabel: "ND",
-        harvestLabel: "ND",
-        germination: "ND",
-        spacing: "ND",
-        depth: "2 cm (verificado)",
-        lightSoilWater: "Pleno sol y calor; suelo rico en materia orgánica y bien drenado; entutorar o guiar en espaldera (verificado)",
-        harvestNotes: "Para esponja vegetal, dejar madurar y secar en la planta hasta que la piel se torne marrón y ligera (verificado)",
-        associations: "Compatible con maíz o judía trepadora; dar espacio amplio por su vigor trepador (verificado)",
-        cycleDays: { germMin: 7, germMax: 15, thinDay: 22, midDay: 55, harvestDay: 140 },
-        headerColor: "#8c5a2b"
-      },
-      {
-        id: 12,
-        name: "Espinaca Gigante de Invierno",
-        scientificName: "Spinacia oleracea",
-        family: "Amaranthaceae",
-        category: "Hortaliza de hoja y tallo",
-        brand: "Planeta Huerto",
-        lot: "ND",
-        codes: "ND",
-        weight: "ND",
-        packDate: "ND",
-        expiryDate: "ND",
-        price: "ND",
-        sowingMonths: [],
-        sowingLabel: "ND",
-        harvestLabel: "ND",
-        germination: "ND",
-        spacing: "ND",
-        depth: "1–2 cm (verificado)",
-        lightSoilWater: "Sol en otoño/invierno y semisombra en primavera; suelo fértil y fresco (verificado)",
-        harvestNotes: "Recolectar hojas grandes externas o cortar toda la roseta antes de subir a flor (verificado)",
-        associations: "Compatible con fresa, guisante, rábano y col; evitar acelga y remolacha juntas (verificado)",
-        cycleDays: { germMin: 7, germMax: 14, thinDay: 20, midDay: 35, harvestDay: 55 },
-        headerColor: "#2d5a36"
-      },
-      {
-        id: 13,
-        name: "Fresones Cuatro Estaciones",
-        scientificName: "Fragaria sp.",
-        family: "Rosaceae",
-        category: "Frutal",
-        brand: "Batlle",
-        lot: "ND",
-        codes: "ND",
-        weight: "ND",
-        packDate: "ND",
-        expiryDate: "ND",
-        price: "ND",
-        sowingMonths: [],
-        sowingLabel: "ND",
-        harvestLabel: "ND",
-        germination: "ND",
-        spacing: "ND",
-        depth: "0–0,3 cm (verificado · semillas muy pequeñas, requieren luz)",
-        lightSoilWater: "Sol o semisombra luminosa; suelo fértil, ligeramente ácido a neutro y bien drenado (verificado)",
-        harvestNotes: "Fructificación escalonada desde primavera/verano según siembra y clima (verificado)",
-        associations: "Compatible con borraja, cebollino, ajo y lechuga; evitar col cerca (verificado)",
-        cycleDays: { germMin: 14, germMax: 35, thinDay: 45, midDay: 85, harvestDay: 130 },
-        headerColor: "#9e3429"
-      },
-      {
-        id: 14,
-        name: "Coliflor Napoletano Gennarese",
-        scientificName: "Brassica oleracea",
-        family: "Brassicaceae",
-        category: "Hortaliza de hoja y tallo",
-        brand: "ROCALBA",
-        lot: "ND",
-        codes: "ND",
-        weight: "ND",
-        packDate: "ND",
-        expiryDate: "ND",
-        price: "ND",
-        sowingMonths: [],
-        sowingLabel: "ND",
-        harvestLabel: "ND",
-        germination: "ND",
-        spacing: "ND",
-        depth: "1 cm en semillero (verificado)",
-        lightSoilWater: "Sol; suelo muy fértil, rico en humus y con humedad uniforme sin encharcar (verificado)",
-        harvestNotes: "Cortar pella compacta y bien formada antes de que se abra o amarillee (verificado)",
-        associations: "Compatible con apio, cebolla, remolacha y aromáticas; evitar otras brasicas seguidas (verificado)",
-        cycleDays: { germMin: 6, germMax: 12, thinDay: 30, midDay: 65, harvestDay: 105 },
-        headerColor: "#2d5a36"
-      },
-      {
-        id: 15,
-        name: "Espárrago Verde Mary Washington",
-        scientificName: "Asparagus officinalis",
-        family: "Asparagaceae",
-        category: "Hortaliza de hoja y tallo",
-        brand: "Batlle",
-        lot: "ND",
-        codes: "ND",
-        weight: "ND",
-        packDate: "ND",
-        expiryDate: "ND",
-        price: "ND",
-        sowingMonths: [],
-        sowingLabel: "ND",
-        harvestLabel: "ND",
-        germination: "ND",
-        spacing: "ND",
-        depth: "1,5–2 cm (verificado)",
-        lightSoilWater: "Pleno sol; suelo profundo, arenoso-franco, suelto y muy bien drenado; cultivo perenne (verificado)",
-        harvestNotes: "Cultivo perenne: no cosechar turiones el primer año y moderar el segundo para fortalecer la corona (verificado)",
-        associations: "Compatible con tomate, perejil, albahaca y fresa; evitar cebolla/ajo si compiten en exceso (verificado)",
-        cycleDays: { germMin: 18, germMax: 35, thinDay: 45, midDay: 90, harvestDay: 180 },
-        headerColor: "#2d5a36"
-      },
-      {
-        id: 16,
-        name: "Lechuga Mantecosa 4 Estaciones",
-        scientificName: "Lactuca sativa",
-        family: "Asteraceae",
-        category: "Hortaliza de hoja y tallo",
-        brand: "Planeta Huerto",
-        lot: "ND",
-        codes: "ND",
-        weight: "ND",
-        packDate: "ND",
-        expiryDate: "ND",
-        price: "ND",
-        sowingMonths: [],
-        sowingLabel: "ND",
-        harvestLabel: "ND",
-        germination: "ND",
-        spacing: "ND",
-        depth: "0,5 cm (verificado)",
-        lightSoilWater: "Sol suave y algo de sombra en horas de máximo calor; suelo fértil y fresco (verificado)",
-        harvestNotes: "Cosechar cogollos tiernos o cortar hojas exteriores de forma escalonada (verificado)",
-        associations: "Compatible con zanahoria, rábano, fresa, cebolla y tomate (verificado)",
-        cycleDays: { germMin: 5, germMax: 10, thinDay: 18, midDay: 35, harvestDay: 55 },
-        headerColor: "#2d5a36"
-      },
-      {
-        id: 17,
-        name: "Puerro Grueso de Carentan 3",
-        scientificName: "Allium porrum",
-        family: "Amaryllidaceae",
-        category: "Hortaliza de raíz y bulbo",
-        brand: "Planeta Huerto",
-        lot: "ND",
-        codes: "ND",
-        weight: "ND",
-        packDate: "ND",
-        expiryDate: "ND",
-        price: "ND",
-        sowingMonths: [],
-        sowingLabel: "ND",
-        harvestLabel: "ND",
-        germination: "ND",
-        spacing: "ND",
-        depth: "1 cm (verificado)",
-        lightSoilWater: "Pleno sol o semisombra ligera; suelo fértil, suelto y profundo; aporcar el tallo para blanquear (verificado)",
-        harvestNotes: "Arrancar o cosechar tallos engrosados tras el aporcado (verificado)",
-        associations: "Compatible con zanahoria, apio, fresa y tomate; evitar cebolla, ajo y judía (verificado)",
-        cycleDays: { germMin: 12, germMax: 20, thinDay: 35, midDay: 75, harvestDay: 120 },
-        headerColor: "#4c6b45"
-      },
-      {
-        id: 18,
-        name: "Borraja",
-        scientificName: "Borago officinalis",
-        family: "Boraginaceae",
-        category: "Aromática y culinaria",
-        brand: "Batlle",
-        lot: "ND",
-        codes: "ND",
-        weight: "ND",
-        packDate: "ND",
-        expiryDate: "ND",
-        price: "ND",
-        sowingMonths: [],
-        sowingLabel: "ND",
-        harvestLabel: "ND",
-        germination: "ND",
-        spacing: "ND",
-        depth: "1–1,5 cm (verificado)",
-        lightSoilWater: "Sol o semisombra; tolera suelos variados con buen drenaje; riego moderado (verificado)",
-        harvestNotes: "Cosechar hojas jóvenes antes de endurecerse y flores para ensalada/infusión; atrae polinizadores (verificado)",
-        associations: "Compatible con fresa, tomate, calabacín y cultivos que requieran polinización (verificado)",
-        cycleDays: { germMin: 7, germMax: 14, thinDay: 20, midDay: 40, harvestDay: 60 },
-        headerColor: "#3b5978"
-      },
-      {
-        id: 19,
-        name: "Caléndula Semi Alta Doble Variada",
-        scientificName: "Calendula officinalis",
-        family: "Asteraceae",
-        category: "Ornamental, flor, bulbo y suculenta",
-        brand: "BATLLE",
-        lot: "ND",
-        codes: "ND",
-        weight: "ND",
-        packDate: "ND",
-        expiryDate: "ND",
-        price: "ND",
-        sowingMonths: [],
-        sowingLabel: "ND",
-        harvestLabel: "ND",
-        germination: "ND",
-        spacing: "ND",
-        depth: "0,5–1 cm (verificado)",
-        lightSoilWater: "Pleno sol o semisombra luminosa; suelo drenado y moderadamente fértil; riego moderado (verificado)",
-        harvestNotes: "Recolectar capítulos florales abiertos con frecuencia para prolongar la floración (verificado)",
-        associations: "Excelente compañera de tomate, calabacín, pepino, col y huerto en general (verificado)",
-        cycleDays: { germMin: 7, germMax: 14, thinDay: 20, midDay: 45, harvestDay: 65 },
-        headerColor: "#b85d19"
-      },
-      {
-        id: 20,
-        name: "Melón Piel de Sapo",
-        scientificName: "Cucumis melo",
-        family: "Cucurbitaceae",
-        category: "Hortaliza de fruto",
-        brand: "Planeta Huerto",
-        lot: "ND",
-        codes: "ND",
-        weight: "ND",
-        packDate: "ND",
-        expiryDate: "ND",
-        price: "ND",
-        sowingMonths: [],
-        sowingLabel: "ND",
-        harvestLabel: "ND",
-        germination: "ND",
-        spacing: "ND",
-        depth: "2–3 cm (verificado)",
-        lightSoilWater: "Pleno sol y calor; suelo fértil, suelto y bien drenado; reducir riego cerca de la maduración (verificado)",
-        harvestNotes: "Cosechar cuando el fruto desprende aroma dulce y se aproxima al punto de desprendimiento del pedúnculo (verificado)",
-        associations: "Compatible con maíz y girasol; evitar patata y exceso de humedad en frutos (verificado)",
-        cycleDays: { germMin: 7, germMax: 14, thinDay: 22, midDay: 50, harvestDay: 95 },
-        headerColor: "#3e6b37"
-      },
-      {
-        id: 21,
-        name: "Manzanilla Camomila",
-        scientificName: "Matricaria chamomilla",
-        family: "Asteraceae",
-        category: "Medicinal",
-        brand: "Planeta Huerto",
-        lot: "ND",
-        codes: "ND",
-        weight: "ND",
-        packDate: "ND",
-        expiryDate: "ND",
-        price: "ND",
-        sowingMonths: [],
-        sowingLabel: "ND",
-        harvestLabel: "ND",
-        germination: "ND",
-        spacing: "ND",
-        depth: "0–0,3 cm (verificado · apenas cubrir, requiere luz)",
-        lightSoilWater: "Pleno sol; suelo ligero y drenado; riego moderado sin encharcar (verificado)",
-        harvestNotes: "Cosechar capítulos florales cuando los pétalos blancos están extendidos y el centro amarillo destaca (verificado)",
-        associations: "Compatible con col, cebolla, pepino y plantas aromáticas; evitar menta invasora (verificado)",
-        cycleDays: { germMin: 7, germMax: 14, thinDay: 20, midDay: 42, harvestDay: 65 },
-        headerColor: "#7c6823"
-      },
-      {
-        id: 22,
-        name: "Cebollino Praga",
-        scientificName: "Allium schoenoprasum",
-        family: "Amaryllidaceae",
-        category: "Aromática y culinaria",
-        brand: "ROCALBA (ECO)",
-        lot: "286278-IT",
-        codes: "Ref. SHEB1869 - ZDIS1869 · EAN 8 423737 194064",
-        weight: "0,5 g",
-        packDate: "ND",
-        expiryDate: "ND (validez análisis 06-26/06-29)",
-        price: "ND",
-        sowingMonths: [2, 3, 4, 5, 6, 7, 8, 9, 10],
-        sowingLabel: "Según pictograma del sobre (ciclo primavera–otoño / mayor parte del año)",
-        harvestLabel: "Primavera–otoño (según pictograma)",
-        germination: "ND en el sobre (habitualmente 10–20 días a 15–20 °C)",
-        spacing: "30 x 50 cm (según pictograma del sobre)",
-        depth: "0,5–1 cm (verificado)",
-        lightSoilWater: "Sol o semisombra; suelo fértil y drenado; cortar dejando al menos 1/3 de altura (según sobre)",
-        harvestNotes: "Cortar hojas tubulares dejando siempre 1/3 de la altura para favorecer el rebrote (según sobre)",
-        associations: "Compatible con zanahoria, tomate, fresa y lechuga; evitar cebolla, ajo y puerro (verificado)",
-        cycleDays: { germMin: 10, germMax: 20, thinDay: 25, midDay: 50, harvestDay: 75 },
-        headerColor: "#2d5a36"
-      },
-      {
-        id: 23,
-        name: "Acelga Verde Penca Blanca 3",
-        scientificName: "Beta vulgaris",
-        family: "Amaranthaceae",
-        category: "Hortaliza de hoja y tallo",
-        brand: "Planeta Huerto",
-        lot: "002/AE013",
-        codes: "0124M4/1000 · 60 sem/g · EAN 8 445303 173679",
-        weight: "2,500 g",
-        packDate: "03/2024",
-        expiryDate: "12/2029",
-        price: "ND",
-        sowingMonths: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        sowingLabel: "ENE a DIC (según calendario del sobre)",
-        harvestLabel: "ENE a DIC (según calendario del sobre)",
-        germination: "10–12 días a 10 °C (temperatura del suelo)",
-        spacing: "50 x 30 cm (según pictograma del sobre)",
-        depth: "1–2 cm (verificado)",
-        lightSoilWater: "Pleno sol o semisombra; suelo fértil y bien drenado; riego regular sin encharcar",
-        harvestNotes: "Recolectar hojas exteriores manteniendo el brote central activo",
-        associations: "Compatible con cebolla, puerro, rábano y zanahoria; evitar remolacha y espinaca (verificado)",
-        cycleDays: { germMin: 10, germMax: 12, thinDay: 22, midDay: 42, harvestDay: 60 },
-        headerColor: "#2d5a36"
-      },
-      {
-        id: 24,
-        name: "Brócoli Verde Calabrese Natalino",
-        scientificName: "Brassica oleracea",
-        family: "Brassicaceae",
-        category: "Hortaliza de hoja y tallo",
-        brand: "aGreen (Calidad Batlle)",
-        lot: "002/M1066",
-        codes: "000130BOLSH · 300 sem/g · EAN 8 423913 001612",
-        weight: "ND",
-        packDate: "04/2023",
-        expiryDate: "12/2028",
-        price: "ND",
-        sowingMonths: [5, 6, 7, 8],
-        sowingLabel: "May a Ago (según dorso); trasplantar cuando tenga 12 cm",
-        harvestLabel: "A partir de 5/6 meses (según dorso)",
-        germination: "6–10 días a 10 °C (temperatura del suelo)",
-        spacing: "80 x 50 cm (según dorso y pictograma)",
-        depth: "1 cm en semillero (verificado)",
-        lightSoilWater: "Sol; suelo fértil, fresco y bien drenado; trasplantar a 12 cm",
-        harvestNotes: "Cortar la cabeza central antes de que se abran las yemas florales y aprovechar brotes laterales",
-        associations: "Compatible con apio, lechuga, cebolla y aromáticas; evitar otras brasicas en el mismo ciclo (verificado)",
-        cycleDays: { germMin: 6, germMax: 10, thinDay: 30, midDay: 75, harvestDay: 150 },
-        headerColor: "#2d5a36"
-      },
-      {
-        id: 25,
-        name: "Menta Spicata (Hierbabuena)",
-        scientificName: "Mentha spicata",
-        family: "Lamiaceae",
-        category: "Aromática y culinaria",
-        brand: "BATLLE",
-        lot: "201213.61",
-        codes: "0925MT/15000 · 12.000 sem/g · EAN 8 414934 004485",
-        weight: "0,200 g",
-        packDate: "04/2026",
-        expiryDate: "12/2031",
-        price: "ND",
-        sowingMonths: [2, 3, 4, 5, 6],
-        sowingLabel: "Febrero a Junio (según dorso); trasplantar cuando tenga 10 cm",
-        harvestLabel: "A partir de 3 meses (según dorso)",
-        germination: "15–18 °C (temperatura del suelo · días ND en dorso)",
-        spacing: "30 cm (dorso) / 25 x 15 cm (pictograma frontal)",
-        depth: "0–0,5 cm (verificado · semilla muy fina)",
-        lightSoilWater: "Pleno sol o semisombra; suelo fresco y fértil; recomendable en maceta por su expansión por estolones",
-        harvestNotes: "Cortar tallos y hojas desde los 3 meses para estimular rebrotes",
-        associations: "Compatible con col o tomate en contenedor; evitar perejil/manzanilla en bancal abierto por invasión de raíces (verificado)",
-        cycleDays: { germMin: 12, germMax: 21, thinDay: 28, midDay: 55, harvestDay: 90 },
-        headerColor: "#2d5a36"
-      },
-      {
-        id: 26,
-        name: "Manzanilla Camomila (2.º sobre)",
-        scientificName: "Matricaria chamomilla",
-        family: "Asteraceae",
-        category: "Medicinal",
-        brand: "BATLLE",
-        lot: "134217.11",
-        codes: "097304BOLS · 10.000 sem/g · EAN 8 414934 953219",
-        weight: "ND",
-        packDate: "11/2025",
-        expiryDate: "12/2030",
-        price: "ND",
-        sowingMonths: [3, 4, 5],
-        sowingLabel: "Primavera / Mar–May (según pictograma frontal)",
-        harvestLabel: "Verano / Jun–Sep (según pictograma frontal)",
-        germination: "15–18 °C (temperatura del suelo · días ND en dorso)",
-        spacing: "25 cm (dorso) / 25 x 25 cm (pictograma frontal)",
-        depth: "0–0,3 cm (verificado · luz favorece germinación)",
-        lightSoilWater: "Pleno sol o semisombra luminosa; suelo ligero y drenado; riego moderado",
-        harvestNotes: "Recolectar capítulos florales en plena apertura",
-        associations: "Compatible con col, cebolla, pepino y cultivos del huerto (verificado)",
-        cycleDays: { germMin: 7, germMax: 14, thinDay: 20, midDay: 42, harvestDay: 65 },
-        headerColor: "#7c6823"
-      },
-      {
-        id: 27,
-        name: "Menta Piperita",
-        scientificName: "Mentha piperita",
-        family: "Lamiaceae",
-        category: "Aromática y culinaria",
-        brand: "Planeta Huerto",
-        lot: "P00233/SG7082",
-        codes: "0124M4/1000 · 667303BOLSPH · 12.000 sem/g · EAN 8 445303 173662",
-        weight: "0,050 g",
-        packDate: "03/2024",
-        expiryDate: "12/2029",
-        price: "ND",
-        sowingMonths: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        sowingLabel: "ENE a DIC (según calendario del sobre); trasplantar a ~8 cm",
-        harvestLabel: "ENE a DIC (según calendario del sobre)",
-        germination: "15–18 °C (temperatura del suelo · días ND en dorso)",
-        spacing: "20 x 15 cm (según pictograma del sobre)",
-        depth: "0–0,5 cm (verificado · semilla muy fina)",
-        lightSoilWater: "Pleno sol o semisombra; suelo fértil y fresco; secar hojas en lugar ventilado en manojos suspendidos (según dorso)",
-        harvestNotes: "Cortar tallos y hojas; secar en lugar ventilado y guardar en manojos colgados (según dorso)",
-        associations: "Compatible en maceta/zona contenida; evitar perejil/manzanilla en bancal abierto (verificado)",
-        cycleDays: { germMin: 12, germMax: 21, thinDay: 28, midDay: 55, harvestDay: 90 },
-        headerColor: "#2d5a36"
-      },
-      {
-        id: 28,
-        name: "Menta Piperita (unidad duplicada)",
-        scientificName: "Mentha piperita",
-        family: "Lamiaceae",
-        category: "Aromática y culinaria",
-        brand: "Planeta Huerto",
-        lot: "P00233/SG7082",
-        codes: "0124M4/1000 · 667303BOLSPH · 12.000 sem/g · EAN 8 445303 173662",
-        weight: "0,050 g",
-        packDate: "03/2024",
-        expiryDate: "12/2029",
-        price: "ND",
-        sowingMonths: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        sowingLabel: "ENE a DIC (según calendario del sobre); trasplantar a ~8 cm",
-        harvestLabel: "ENE a DIC (según calendario del sobre)",
-        germination: "15–18 °C (temperatura del suelo · días ND en dorso)",
-        spacing: "20 x 15 cm (según pictograma del sobre)",
-        depth: "0–0,5 cm (verificado)",
-        lightSoilWater: "Pleno sol o semisombra; suelo fértil y fresco; planta vivaz de 40–50 cm (según dorso)",
-        harvestNotes: "Secar hojas en lugar ventilado y almacenar en manojos suspendidos (según dorso)",
-        associations: "Compatible en maceta/zona contenida; evitar perejil/manzanilla en bancal abierto (verificado)",
-        cycleDays: { germMin: 12, germMax: 21, thinDay: 28, midDay: 55, harvestDay: 90 },
-        headerColor: "#2d5a36"
-      },
-      {
-        id: 29,
-        name: "Lavanda Officinalis",
-        scientificName: "Lavandula officinalis",
-        family: "Lamiaceae",
-        category: "Aromática y culinaria",
-        brand: "BATLLE",
-        lot: "PL2302105072A",
-        codes: "097303BOLS · 1.000 sem/g · EAN 8 414934 950911",
-        weight: "ND",
-        packDate: "11/2025",
-        expiryDate: "12/2030",
-        price: "ND",
-        sowingMonths: [4, 5],
-        sowingLabel: "Abril, Mayo (según dorso)",
-        harvestLabel: "A partir de verano (según dorso)",
-        germination: "15–18 °C (temperatura del suelo · días ND en dorso)",
-        spacing: "Líneas a 40 cm, aclarar a 30 cm (dorso) / 100 x 100 cm (pictograma frontal)",
-        depth: "0,2–0,5 cm (verificado)",
-        lightSoilWater: "Pleno sol; suelo muy bien drenado; evitar encharcamientos y exceso de humedad (verificado)",
-        harvestNotes: "Cosechar flores/hojas desde verano; apta para perfumería y culinaria (según dorso)",
-        associations: "Compatible con romero, tomillo, salvia y plantas de suelo seco/drenado (verificado)",
-        cycleDays: { germMin: 14, germMax: 30, thinDay: 35, midDay: 70, harvestDay: 110 },
-        headerColor: "#5b4b7a"
-      },
-      {
-        id: 30,
-        name: "Albahaca / Manjericão Genovesa Hoja Grande",
-        scientificName: "Ocimum basilicum",
-        family: "Lamiaceae",
-        category: "Aromática y culinaria",
-        brand: "BATLLE BiO",
-        lot: "PL430122105028A",
-        codes: "667301BOLSBB · 0624M1/4000 · 600 sem/g · EAN 8 414934 090518",
-        weight: "ND",
-        packDate: "04/2026",
-        expiryDate: "12/2031",
-        price: "ND",
-        sowingMonths: [3, 4, 5],
-        sowingLabel: "De Marzo a Mayo (según dorso)",
-        harvestLabel: "A partir de 5 meses (según dorso) / Verano–otoño (pictograma)",
-        germination: "6–8 días a 15–18 °C (temperatura del suelo)",
-        spacing: "50 x 10 cm (dorso) / 25 x 25 cm (pictograma frontal)",
-        depth: "0,5–1 cm (verificado)",
-        lightSoilWater: "Sol o semisombra luminosa; sensible al frío; suelo fértil y drenado",
-        harvestNotes: "Cortar hojas y pinzar brotes florales para estimular ramificación",
-        associations: "Compatible con tomate, pimiento, berenjena, calabacín y pepino (verificado)",
-        cycleDays: { germMin: 6, germMax: 8, thinDay: 22, midDay: 45, harvestDay: 150 },
-        headerColor: "#2d5a36"
-      },
-      {
-        id: 31,
-        name: "Anís Verde Común",
-        scientificName: "Pimpinella anisum L.",
-        family: "Apiaceae",
-        category: "Aromática y culinaria",
-        brand: "La Semiorto Sementi / PHYTO SOUSS",
-        lot: "Z9E50",
-        codes: "Ref. 651 · EAN 8 017486 106517",
-        weight: "3 g",
-        packDate: "21/22 (campaña/producción en dorso)",
-        expiryDate: "6/2024",
-        price: "ND",
-        sowingMonths: [3, 4],
-        sowingLabel: "Entre marzo y abril, cuidando heladas tardías (según dorso)",
-        harvestLabel: "Floración al comienzo del verano (según dorso); semillas finales de verano",
-        germination: "Unos 30 días (según dorso)",
-        spacing: "Asiento en líneas ~30–45 cm, aclarar a ~15–20 cm (verificado)",
-        depth: "0,5–1,5 cm (verificado)",
-        lightSoilWater: "Pleno sol; planta herbácea anual de 40–60 cm muy sensible a heladas tardías (según dorso)",
-        harvestNotes: "Comprobar germinación previamente por fecha 6/2024; cosechar umbelas maduras",
-        associations: "Compatible con cilantro y eneldo en huerto soleado y drenado (verificado)",
-        cycleDays: { germMin: 25, germMax: 35, thinDay: 42, midDay: 65, harvestDay: 105 },
-        headerColor: "#4b6b52"
-      },
-      {
-        id: 32,
-        name: "Cactus Variados / Cacto e plantas gordas",
-        scientificName: "ND (mezcla Cactaceae y crasas)",
-        family: "Cactaceae / Varias crasas",
-        category: "Ornamental, flor, bulbo y suculenta",
-        brand: "Auchan (Alcampo / NIF A25004714)",
-        lot: "366489",
-        codes: "091201BOLSAU · 0422M3/2000 · 1.800 sem/g · EAN 8 414934 097128",
-        weight: "0,400 g",
-        packDate: "07/2022",
-        expiryDate: "12/2027",
-        price: "ND",
-        sowingMonths: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        sowingLabel: "Todo el año en semillero (dorso); primavera–otoño en pictograma frontal",
-        harvestLabel: "Floración después del 3.er año (según dorso)",
-        germination: "21 °C temperatura del suelo (días ND en dorso)",
-        spacing: "Maceta o rocalla con sustrato muy drenante (altura 15–20 cm en pictograma)",
-        depth: "0–0,2 cm (verificado · apenas cubrir, ambiente templado, húmedo y con poca luz al inicio según dorso)",
-        lightSoilWater: "Ambiente templado con humedad y poca luz al sembrar (dorso); luego sustrato muy drenante y riego moderado",
-        harvestNotes: "Floración estimada después del 3.er año desde la siembra",
-        associations: "Compatible con otras plantas crasas y cactus de sustrato drenante; evitar exceso de agua (verificado)",
-        cycleDays: { germMin: 10, germMax: 30, thinDay: 45, midDay: 90, harvestDay: 365 },
-        headerColor: "#8c5a2b"
-      },
-      {
-        id: 33,
-        name: "Eneldo Mammoth",
-        scientificName: "Anethum graveolens L.",
-        family: "Apiaceae",
-        category: "Aromática y culinaria",
-        brand: "NOJAUS SĖKLOS (UAB NOJUS)",
-        lot: "22046",
-        codes: "Ref. 1710",
-        weight: "3 g",
-        packDate: "ND",
-        expiryDate: "2026.12 (Best before)",
-        price: "ND",
-        sowingMonths: [2, 4, 6, 8, 9],
-        sowingLabel: "Pictogramas: II (1–2 cm) y IV, VI, VIII, IX (0,5 cm)",
-        harvestLabel: "IV–IX (según pictograma del dorso)",
-        germination: "ND en el sobre (habitualmente 10–14 días)",
-        spacing: "Altura 90–120 cm (dorso); aclarar para buena ventilación (verificado)",
-        depth: "0,5 cm y 1–2 cm (según pictogramas del dorso)",
-        lightSoilWater: "Pleno sol o semisombra luminosa; suelo fértil y drenado; riego moderado",
-        harvestNotes: "Apto para conservas/pepinos y uso culinario; consumir/sembrar preferentemente antes de 2026.12",
-        associations: "Compatible con pepino y coles; evitar hinojo y zanahoria muy cerca (verificado)",
-        cycleDays: { germMin: 10, germMax: 15, thinDay: 24, midDay: 45, harvestDay: 70 },
-        headerColor: "#2d5a36"
-      },
-      {
-        id: 34,
-        name: "Acelga Roja / Rhubarb Chard",
-        scientificName: "Beta vulgaris L.",
-        family: "Amaranthaceae",
-        category: "Hortaliza de hoja y tallo",
-        brand: "SEMILLAS BATLLE S.A.",
-        lot: "002/PID00",
-        codes: "60 sem/g · EAN 8 414934 127207",
-        weight: "ND",
-        packDate: "02/2026",
-        expiryDate: "12/2031",
-        price: "ND",
-        sowingMonths: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        sowingLabel: "Todo el año (dorso) / ENE–DIC (pictograma frontal)",
-        harvestLabel: "A partir de 3/4 meses (dorso) / ENE–DIC (pictograma frontal)",
-        germination: "10–12 días a 10 °C (temperatura del suelo)",
-        spacing: "50 x 30 cm (según dorso y pictograma)",
-        depth: "1–2 cm (verificado)",
-        lightSoilWater: "Pleno sol o semisombra; hojas verdes y pencas rojas; riego regular sin encharcar",
-        harvestNotes: "Cosechar hojas exteriores de forma escalonada desde los 3–4 meses",
-        associations: "Compatible con cebolla, puerro, rábano y zanahoria; evitar remolacha y espinaca (verificado)",
-        cycleDays: { germMin: 10, germMax: 12, thinDay: 22, midDay: 45, harvestDay: 90 },
-        headerColor: "#8f2d3a"
-      },
-      {
-        id: 35,
-        name: "Cardon Plein Blanc Interme",
-        scientificName: "Cynara cardunculus",
-        family: "Asteraceae",
-        category: "Hortaliza de hoja y tallo",
-        brand: "AMOUD BLADI",
-        lot: "441101/19",
-        codes: "Semences standard · Traitement sans",
-        weight: "5 g",
-        packDate: "12/2025",
-        expiryDate: "12/2029",
-        price: "ND",
-        sowingMonths: [3, 4, 5, 6],
-        sowingLabel: "Primavera / inicio de verano (según calendario frontal)",
-        harvestLabel: "Otoño / invierno (según calendario frontal)",
-        germination: "ND en el sobre (habitualmente 10–18 días)",
-        spacing: "~80–100 cm entre plantas por su porte amplio (verificado)",
-        depth: "1–2 cm (verificado)",
-        lightSoilWater: "Pleno sol; suelo profundo, fértil y bien drenado; blanquear pencas antes de cosechar (verificado)",
-        harvestNotes: "Cosechar pencas blancas y tiernas en otoño–invierno según calendario frontal",
-        associations: "Compatible con cultivos bajos en etapas iniciales; evitar saturar de sombra especies bajas (verificado)",
-        cycleDays: { germMin: 10, germMax: 18, thinDay: 28, midDay: 70, harvestDay: 135 },
-        headerColor: "#3b6e42"
-      },
-      {
-        id: 36,
-        name: "Acidanthera Murielae / Gladiolus Callianthus (10 cormos)",
-        scientificName: "Gladiolus callianthus",
-        family: "Iridaceae",
-        category: "Ornamental, flor, bulbo y suculenta",
-        brand: "BUDGET garden",
-        lot: "ND",
-        codes: "10 cormos · código bolsa M140813040325 (confirmar)",
-        weight: "ND (10 unidades)",
-        packDate: "ND",
-        expiryDate: "ND",
-        price: "ND",
-        sowingMonths: [3, 4, 5],
-        sowingLabel: "Plantación de cormos en primavera (verificado)",
-        harvestLabel: "Floración VII–X (según anverso)",
-        germination: "ND (brotación de cormo en primavera según temperatura del suelo)",
-        spacing: "Altura 70 cm (anverso); ~10–15 cm entre cormos a 8–10 cm de profundidad (verificado)",
-        depth: "8–10 cm (verificado)",
-        lightSoilWater: "Pleno sol o semisombra luminosa; suelo bien drenado; extraer cormos si hay heladas invernales (verificado)",
-        harvestNotes: "Floración perfumada de julio a octubre (VII–X)",
-        associations: "Compatible con ornamentales y vivaces de sol y buen drenaje (verificado)",
-        cycleDays: { germMin: 14, germMax: 28, thinDay: 30, midDay: 60, harvestDay: 95 },
-        headerColor: "#6a4c78"
-      },
-      {
-        id: 37,
-        name: "Gladiolus Grandiflora Purple (5 cormos)",
-        scientificName: "Gladiolus × hortulanus",
-        family: "Iridaceae",
-        category: "Ornamental, flor, bulbo y suculenta",
-        brand: "BUDGET garden",
-        lot: "ND",
-        codes: "5 cormos · Lote/fecha ND en imagen",
-        weight: "ND (5 unidades)",
-        packDate: "ND",
-        expiryDate: "ND",
-        price: "ND",
-        sowingMonths: [3, 4, 5],
-        sowingLabel: "Plantación de cormos en primavera (verificado)",
-        harvestLabel: "Floración VII–IX (según anverso)",
-        germination: "ND (brotación de cormo en primavera)",
-        spacing: "Altura 80–100 cm (anverso); ~10–15 cm entre cormos a 8–12 cm de profundidad (verificado)",
-        depth: "8–12 cm (verificado)",
-        lightSoilWater: "Pleno sol; suelo fértil y bien drenado; evitar encharcamientos (verificado)",
-        harvestNotes: "Floración de julio a septiembre (VII–IX); apto para flor cortada",
-        associations: "Compatible con plantas ornamentales de sol y drenaje moderado (verificado)",
-        cycleDays: { germMin: 14, germMax: 28, thinDay: 30, midDay: 60, harvestDay: 90 },
-        headerColor: "#6a2e68"
-      },
-      {
-        id: 38,
-        name: "Lilium Asiatic White (1 bulbo)",
-        scientificName: "Lilium spp.",
-        family: "Liliaceae",
-        category: "Ornamental, flor, bulbo y suculenta",
-        brand: "BUDGET garden",
-        lot: "ND",
-        codes: "1 bulbo · Lote/fecha ND en imagen",
-        weight: "ND (1 unidad)",
-        packDate: "ND",
-        expiryDate: "ND",
-        price: "ND",
-        sowingMonths: [3, 4, 5],
-        sowingLabel: "Plantación de bulbo en primavera / ciclo templado (verificado)",
-        harvestLabel: "Floración VI–VIII (según anverso)",
-        germination: "ND (brotación de bulbo según temperatura)",
-        spacing: "Altura 70 cm (anverso); plantar a ~10–15 cm de profundidad (verificado)",
-        depth: "10–15 cm (verificado)",
-        lightSoilWater: "Pleno sol o semisombra luminosa; suelo fértil y muy bien drenado; precaución si hay gatos (verificado)",
-        harvestNotes: "Floración de junio a agosto (VI–VIII)",
-        associations: "Compatible con ornamentales de suelo drenado; evitar encharcamientos (verificado)",
-        cycleDays: { germMin: 14, germMax: 30, thinDay: 30, midDay: 60, harvestDay: 85 },
-        headerColor: "#4f6d5a"
-      },
-      {
-        id: 39,
-        name: "Dahlia Decorative Pink (1 tubérculo)",
-        scientificName: "Dahlia spp.",
-        family: "Asteraceae",
-        category: "Ornamental, flor, bulbo y suculenta",
-        brand: "BUDGET garden",
-        lot: "ND",
-        codes: "1 tubérculo · PINK-ROSA-ROZE-ROSE",
-        weight: "ND (1 unidad)",
-        packDate: "ND",
-        expiryDate: "ND",
-        price: "ND",
-        sowingMonths: [3, 4, 5],
-        sowingLabel: "Plantación de tubérculo en primavera tras heladas (verificado)",
-        harvestLabel: "Floración VII–X (según anverso)",
-        germination: "ND (brotación de tubérculo tras riesgo de heladas)",
-        spacing: "Altura 80–100 cm (anverso); plantar a ~10–15 cm con yema hacia arriba (verificado)",
-        depth: "10–15 cm (verificado)",
-        lightSoilWater: "Pleno sol; mantener tierra húmeda especialmente en épocas secas sin encharcar (dorso/verificado)",
-        harvestNotes: "Floración VII–X; tallos aptos para corte; retirar flores marchitas para estimular nuevos capullos (dorso)",
-        associations: "Compatible con ornamentales de sol directo y suelo bien drenado (verificado)",
-        cycleDays: { germMin: 14, germMax: 28, thinDay: 30, midDay: 60, harvestDay: 95 },
-        headerColor: "#b54b6a"
-      }
-    ];
-
-    const INITIAL_PLANTINGS = [
-      {
-        id: "ejemplo-zanahoria-2026-11-30",
-        seedName: "Zanahoria (ejemplo de referencia de cultivo de raíz)",
-        scientificName: "Daucus carota",
-        bed: "Bancal Nº 1",
-        date: "2026-11-30",
-        notes: "Ejemplo de referencia: siembra directa en líneas sobre suelo suelto, sin piedras ni compost fresco sin descomponer, manteniendo humedad superficial hasta germinar.",
-        steps: [
-          { offsetDays: 0, title: "Siembra y riego inicial", detail: "Marcar surcos poco profundos (0,5–1 cm), distribuir semilla fina de forma uniforme, cubrir ligeramente y regar con lluvia fina sin formar costra." },
-          { offsetDays: 14, title: "Ventana de germinación y humedad constante", detail: "Revisar emergencia de plántulas (suele tardar entre 14 y 21 días según temperatura del suelo). Mantener la superficie ligeramente húmeda sin encharcar." },
-          { offsetDays: 28, title: "Primer aclareo de plántulas", detail: "Aclarear dejando las plantas más vigorosas separadas unos 3–4 cm para evitar competencia temprana." },
-          { offsetDays: 45, title: "Aclareo definitivo y aporcado suave", detail: "Dejar separación final de 6–8 cm entre zanahorias, escardar malas hierbas con cuidado de no dañar la raíz y cubrir ligeramente los hombros si asoman para evitar verdes." },
-          { offsetDays: 95, title: "Inicio de cosecha", detail: "Comprobar calibre tirando suavemente de algún ejemplar; cosechar de forma escalonada aflojando la tierra con horca antes de tirar para no partir la raíz." }
-        ]
-      }
-    ];
-
-    const BEDS_PLAN = {
-      "otoño-invierno": {
-        label: "Otoño – Invierno (Nov – Feb)",
-        beds: [
-          {
-            bed: "Bancal Nº 1",
-            family: "Apiaceae / Raíces y aromáticas de corte",
-            crops: "Apio (كرافس), Perejil (معدنوس), Cilantro (قزبر) · [Referencia activa: Zanahoria 30/11/2026]",
-            succession: "Siembra escalonada cada 3–4 semanas de cilantro/perejil y hojas de corte para consumo fresco continuo.",
-            rotationNote: "No repetir Apiaceae ni raíz profunda en este bancal en la siguiente temporada."
-          },
-          {
-            bed: "Bancal Nº 2",
-            family: "Amaranthaceae (Hojas de invierno)",
-            crops: "Espinaca Gigante de Invierno, Acelga Verde Penca Blanca 3, Acelga Roja / Rhubarb Chard",
-            succession: "Escalonar espinaca cada 3 semanas; cosechar pencas/hojas exteriores de acelga semanalmente.",
-            rotationNote: "Evitar colocar remolacha o espinaca en el mismo bancal en el ciclo inmediato."
-          },
-          {
-            bed: "Bancal Nº 3",
-            family: "Asteraceae (Lechugas y flores de borde)",
-            crops: "Lechuga Mantecosa 4 Estaciones + Caléndula Semi Alta Doble Variada",
-            succession: "Plantar tandas pequeñas cada 2–3 semanas para tener cogollos/hojas tiernas de forma continua.",
-            rotationNote: "Rotar hacia hortalizas de fruto o raíz en el ciclo siguiente."
-          },
-          {
-            bed: "Bancal Nº 4",
-            family: "Amaryllidaceae (Allium / Puerro y Cebollino)",
-            crops: "Puerro Grueso de Carentan 3 + Cebollino Praga (en borde/maceta o línea lateral)",
-            succession: "Aporcar progresivamente el puerro conforme engrosa; cortar cebollino dejando siempre 1/3 de altura.",
-            rotationNote: "Evitar repetir puerros/cebollinos en el mismo lugar sin rotación."
-          },
-          {
-            bed: "Bancal Nº 5",
-            family: "Brassicaceae (Brasicas de invierno)",
-            crops: "Coliflor Napoletano Gennarese + Brócoli Verde Calabrese Natalino (según fecha de trasplante)",
-            succession: "Escalonar trasplantes de coles/brócoli si se dispone de varias plantas para alargar la recolección.",
-            rotationNote: "Rotar a familia distinta (fruto, raíz o aromática) en primavera/verano."
-          },
-          {
-            bed: "Bancal Nº 6",
-            family: "Rosaceae / Perenne de huerto",
-            crops: "Fresones Cuatro Estaciones (y preparación de suelo/sombra para ciclo templado)",
-            succession: "Mantenimiento, limpieza de hojas secas y preparación de compost maduro en zonas libres.",
-            rotationNote: "Mantener drenaje óptimo y evitar encharcamientos invernales."
-          },
-          {
-            bed: "Bancal Nº 7",
-            family: "Lamiaceae / Medicinales y acondicionamiento",
-            crops: "Manzanilla Camomila, Valeriana y preparación de bancal con abono orgánico para primavera",
-            succession: "Recolección de infusiones/flores y acondicionamiento del suelo antes de los cultivos de calor.",
-            rotationNote: "Rotar cultivos anuales tras el ciclo de invierno."
-          }
-        ]
-      },
-      "primavera": {
-        label: "Primavera (Mar – May)",
-        beds: [
-          {
-            bed: "Bancal Nº 1",
-            family: "Solanaceae (Tomates)",
-            crops: "Tomate de Colgar · Selección Domingo, Tomate Marmande Raf, Tomate Tres Cantos Gigante Rosa",
-            succession: "Escalonar semillero y trasplante en 2 tandas (temprana y media) para extender la cosecha.",
-            rotationNote: "Tras rotación desde Apiaceae/raíz del invierno; evitar repetir solanáceas sin rotar."
-          },
-          {
-            bed: "Bancal Nº 2",
-            family: "Cucurbitaceae (Pepino y Melón)",
-            crops: "Pepino Marketmore 70 + Melón Piel de Sapo",
-            succession: "Sembrar pepino en dos tandas separadas 3–4 semanas para cosecha fresca prolongada.",
-            rotationNote: "Evitar repetir cucurbitáceas en el mismo bancal en el siguiente ciclo."
-          },
-          {
-            bed: "Bancal Nº 3",
-            family: "Lamiaceae (Albahaca) y Aromáticas",
-            crops: "Albahaca Genovesa Hoja Grande (Planeta Huerto y BATLLE BiO) + Menta Spicata / Menta Piperita (preferente en maceta/contención)",
-            succession: "Sembrar albahaca escalonadamente entre marzo y mayo y pinzar flores para hoja fresca.",
-            rotationNote: "Contener mentas para evitar invasión por estolones."
-          },
-          {
-            bed: "Bancal Nº 4",
-            family: "Apiaceae (Anís y Eneldo)",
-            crops: "Anís Verde Común (Mar–Abr, tras heladas tardías) + Eneldo Mammoth (según pictogramas)",
-            succession: "Sembrar eneldo en tandas cortas (evitando proximidad inmediata con hinojo/zanahoria).",
-            rotationNote: "Rotar familia de umbelíferas al terminar el ciclo."
-          },
-          {
-            bed: "Bancal Nº 5",
-            family: "Amaranthaceae / Hojas de primavera",
-            crops: "Acelga Verde Penca Blanca 3, Acelga Roja / Rhubarb Chard y Lechuga Mantecosa 4 Estaciones",
-            succession: "Siembra escalonada quincenal de lechuga y corte continuo de hojas de acelga.",
-            rotationNote: "Rotar hojas antes de subir a flor con el calor."
-          },
-          {
-            bed: "Bancal Nº 6",
-            family: "Iridaceae / Liliaceae / Asteraceae (Bulbos y flores)",
-            crops: "Acidanthera Murielae, Gladiolus Grandiflora Purple, Lilium Asiatic White, Dahlia Decorative Pink y Caléndula",
-            succession: "Plantar cormos/tubérculos en primavera y escalonar tandas de gladiolo/dalia para flor continua.",
-            rotationNote: "Mantener suelo muy bien drenado y tutorar tallos altos."
-          },
-          {
-            bed: "Bancal Nº 7",
-            family: "Asteraceae / Cucurbitaceae vigorosa",
-            crops: "Girasol para pipas + Calabaza Luffa Planta Esponjas + Borraja",
-            succession: "Ubicar especies de porte alto o trepador donde no den sombra excesiva a cultivos bajos.",
-            rotationNote: "Rotar en el ciclo siguiente."
-          }
-        ]
-      },
-      "verano": {
-        label: "Verano (Jun – Ago)",
-        beds: [
-          {
-            bed: "Bancal Nº 1",
-            family: "Solanaceae (Producción estival de tomate)",
-            crops: "Tomates en plena producción (Colgar, Marmande Raf, Tres Cantos Gigante Rosa)",
-            succession: "Riegos regulares profundos, entutorado firme y retirada de brotes laterales según variedad.",
-            rotationNote: "Al finalizar el ciclo estival, rotar a hojas o raíces."
-          },
-          {
-            bed: "Bancal Nº 2",
-            family: "Cucurbitaceae (Frutos de verano)",
-            crops: "Pepino Marketmore 70, Melón Piel de Sapo y Calabaza Luffa en desarrollo",
-            succession: "Cosechar pepinos a diario/cada 2 días y vigilar maduración del melón.",
-            rotationNote: "Rotar en otoño a hojas de invierno o leguminosas/raíces."
-          },
-          {
-            bed: "Bancal Nº 3",
-            family: "Lamiaceae / Aromáticas de calor",
-            crops: "Albahaca Genovesa, Lavanda Officinalis (en zona muy drenada) y Mentas (en maceta)",
-            succession: "Cosecha frecuente de hojas y flores; regar al atardecer o amanecer para reducir evaporación.",
-            rotationNote: "Mantener lavanda en suelo drenado sin encharcar."
-          },
-          {
-            bed: "Bancal Nº 4",
-            family: "Apiaceae / Aromáticas estivales",
-            crops: "Eneldo Mammoth (tandas de junio/agosto según pictograma) y recolección de semillas/hojas",
-            succession: "Siembra escalonada evitando golpes de calor extremos.",
-            rotationNote: "Rotar en el siguiente ciclo."
-          },
-          {
-            bed: "Bancal Nº 5",
-            family: "Brassicaceae (Semillero de verano para otoño)",
-            crops: "Semillero y trasplante de Brócoli Verde Calabrese Natalino (May–Ago) y Coliflor",
-            succession: "Proteger plántulas jóvenes del sol más fuerte de verano hasta que arraiguen.",
-            rotationNote: "Base del ciclo otoñal de brasicas."
-          },
-          {
-            bed: "Bancal Nº 6",
-            family: "Iridaceae / Liliaceae / Asteraceae (Floración de verano)",
-            crops: "Gladiolus, Acidanthera, Lilium, Dahlia Decorative Pink, Girasol y Caléndula",
-            succession: "Cortar flores marchitas o para jarrón para prolongar la floración estival.",
-            rotationNote: "Preparar extracción/reposo de bulbos/tubérculos según clima."
-          },
-          {
-            bed: "Bancal Nº 7",
-            family: "Amaranthaceae / Hojas frescas de verano",
-            crops: "Acelga Verde Penca Blanca 3 y Acelga Roja (con algo de sombra en horas centrales si hace mucho calor)",
-            succession: "Cosecha escalonada de pencas y hojas exteriores.",
-            rotationNote: "Rotar en el ciclo siguiente."
-          }
-        ]
-      },
-      "final-verano-otono": {
-        label: "Final de Verano – Otoño (Sep – Nov)",
-        beds: [
-          {
-            bed: "Bancal Nº 1",
-            family: "Apiaceae / Raíces y aromáticas",
-            crops: "Zanahoria (ej. siembra 30/11/2026), Perejil, Cilantro y Apio",
-            succession: "Siembra escalonada de cilantro/perejil y cultivo de raíz en suelo suelto.",
-            rotationNote: "Rotar en primavera hacia solanáceas o frutos."
-          },
-          {
-            bed: "Bancal Nº 2",
-            family: "Amaranthaceae (Hojas de otoño)",
-            crops: "Espinaca Gigante de Invierno, Acelga Verde Penca Blanca 3 y Acelga Roja",
-            succession: "Siembra escalonada de espinaca y acelga para otoño–invierno.",
-            rotationNote: "Rotar en primavera hacia cucurbitáceas o frutos."
-          },
-          {
-            bed: "Bancal Nº 3",
-            family: "Asteraceae (Lechugas y flores)",
-            crops: "Lechuga Mantecosa 4 Estaciones + Caléndula",
-            succession: "Tandas escalonadas cada 2–3 semanas para consumo fresco diario.",
-            rotationNote: "Rotar en primavera."
-          },
-          {
-            bed: "Bancal Nº 4",
-            family: "Amaryllidaceae / Puerro y Cebollino",
-            crops: "Puerro Grueso de Carentan 3 + Cebollino Praga",
-            succession: "Aporcado de puerros y corte escalonado de cebollino.",
-            rotationNote: "Rotar en primavera."
-          },
-          {
-            bed: "Bancal Nº 5",
-            family: "Brassicaceae / Coles y Cardo",
-            crops: "Brócoli Verde Calabrese Natalino, Coliflor Napoletano Gennarese y Cardon Plein Blanc Interme",
-            succession: "Desarrollo otoñal y cosecha de cardo en otoño–invierno según calendario del sobre.",
-            rotationNote: "Rotar en primavera."
-          },
-          {
-            bed: "Bancal Nº 6",
-            family: "Rosaceae / Fresal y cierre de floración estival",
-            crops: "Fresones Cuatro Estaciones y cierre de ciclo de dalias/gladiolos/acidantheras",
-            succession: "Limpieza de restos secos y acolchado protector.",
-            rotationNote: "Preparar para ciclo de primavera."
-          },
-          {
-            bed: "Bancal Nº 7",
-            family: "Medicinales / Perennes",
-            crops: "Valeriana, Manzanilla y Lavanda Officinalis",
-            succession: "Cuidados de otoño y mantenimiento de polinizadores y plantas perennes.",
-            rotationNote: "Mantener drenaje adecuado."
-          }
-        ]
-      }
-    };
-
-    const ROTATION_MATRIX = [
-      { bed: "Bancal Nº 1", c1: "Apiaceae / Raíces (Zanahoria, Apio, Perejil, Cilantro)", c2: "Solanaceae (Tomates)", c3: "Solanaceae / Fruto", c4: "Apiaceae / Raíces" },
-      { bed: "Bancal Nº 2", c1: "Amaranthaceae (Espinaca, Acelga verde y roja)", c2: "Cucurbitaceae (Pepino, Melón)", c3: "Cucurbitaceae (Pepino, Melón, Luffa)", c4: "Amaranthaceae (Espinaca, Acelga)" },
-      { bed: "Bancal Nº 3", c1: "Asteraceae (Lechuga 4 Estaciones, Caléndula)", c2: "Lamiaceae (Albahaca, Mentas en maceta)", c3: "Lamiaceae / Aromáticas", c4: "Asteraceae (Lechuga, Caléndula)" },
-      { bed: "Bancal Nº 4", c1: "Amaryllidaceae (Puerro, Cebollino)", c2: "Apiaceae (Anís verde, Eneldo)", c3: "Apiaceae (Eneldo)", c4: "Amaryllidaceae (Puerro, Cebollino)" },
-      { bed: "Bancal Nº 5", c1: "Brassicaceae (Coliflor, Brócoli)", c2: "Amaranthaceae / Hojas de primavera", c3: "Brassicaceae (Semillero/trasplante otoño)", c4: "Brassicaceae / Cardon (Asteraceae)" },
-      { bed: "Bancal Nº 6", c1: "Rosaceae (Fresones) / Perenne", c2: "Bulbos y flores (Acidanthera, Gladiolo, Lilium, Dalia)", c3: "Bulbos y flores en floración", c4: "Rosaceae / Reposo invernal" },
-      { bed: "Bancal Nº 7", c1: "Medicinales / Acondicionamiento (Manzanilla, Valeriana)", c2: "Asteraceae / Trepadoras (Girasol, Luffa, Borraja)", c3: "Amaranthaceae / Hojas frescas", c4: "Medicinales / Perennes" }
-    ];
-
-    function loadSeeds() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(INITIAL_SEEDS);
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length > 0 ? parsed : structuredClone(INITIAL_SEEDS);
-      } catch {
-        return structuredClone(INITIAL_SEEDS);
-      }
-    }
-
-    function saveSeeds(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-    }
-
-    function loadPlantings() {
-      try {
-        const raw = localStorage.getItem(PLANTINGS_KEY);
-        if (!raw) return structuredClone(INITIAL_PLANTINGS);
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length > 0 ? parsed : structuredClone(INITIAL_PLANTINGS);
-      } catch {
-        return structuredClone(INITIAL_PLANTINGS);
-      }
-    }
-
-    function savePlantings(list) {
-      localStorage.setItem(PLANTINGS_KEY, JSON.stringify(list));
-    }
-
-    let seeds = loadSeeds();
-    let plantings = loadPlantings();
-    let activeMonth = new Date().getMonth() + 1;
-    let showAllMonths = false;
-
-    function formatNdText(val) {
-      if (!val || String(val).trim() === "" || String(val).trim().toUpperCase() === "ND") {
-        return '<span class="nd">ND</span>';
-      }
-      return escapeHtml(String(val));
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
-    }
-
-    function getExpiryBadge(expiryDate) {
-      if (!expiryDate || expiryDate === "ND") {
-        return '<span class="pill">Caducidad: <strong>ND</strong></span>';
-      }
-      if (expiryDate.includes("2024")) {
-        return `<span class="pill pill-danger">Caducidad: ${escapeHtml(expiryDate)} (revisar viabilidad)</span>`;
-      }
-      if (expiryDate.includes("2026")) {
-        return `<span class="pill pill-warn">Caducidad: ${escapeHtml(expiryDate)} (próxima)</span>`;
-      }
-      return `<span class="pill pill-ok">Caducidad: ${escapeHtml(expiryDate)}</span>`;
-    }
-
-    function renderStats() {
-      const withMonths = seeds.filter(s => Array.isArray(s.sowingMonths) && s.sowingMonths.length > 0).length;
-      const ndCount = seeds.filter(s => s.sowingLabel === "ND" && s.packDate === "ND" && s.expiryDate === "ND").length;
-      const categoriesCount = new Set(seeds.map(s => s.category)).size;
-
-      document.getElementById("stats-bar").innerHTML = `
-        <div class="stat-card">
-          <div class="stat-label">Total catalogados</div>
-          <div class="stat-value">${seeds.length}</div>
-          <div class="stat-sub">Entradas activas en la pestaña Semillas</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Con época de siembra en envase</div>
-          <div class="stat-value">${withMonths} / ${seeds.length}</div>
-          <div class="stat-sub">Resto marcado como ND o cultivo verificado</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Categorías botánicas/uso</div>
-          <div class="stat-value">${categoriesCount}</div>
-          <div class="stat-sub">Hortalizas, aromáticas, medicinales, bulbos</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Registros con campos ND</div>
-          <div class="stat-value">${ndCount}</div>
-          <div class="stat-sub">Sin datos no presentes en el envase</div>
-        </div>
-      `;
-    }
-
-    function populateBrandFilter() {
-      const select = document.getElementById("brand-filter");
-      const current = select.value;
-      const brands = [...new Set(seeds.map(s => s.brand))].sort((a, b) => a.localeCompare(b, "es"));
-      select.innerHTML = '<option value="ALL">Todas las marcas / orígenes</option>' +
-        brands.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join("");
-      if (brands.includes(current)) select.value = current;
-    }
-
-    function renderFrontPacketVisual(seed) {
-      const monthsBadge = seed.sowingMonths && seed.sowingMonths.length
-        ? seed.sowingMonths.map(m => MONTH_NAMES[m].slice(0, 3)).join(" · ")
-        : "ND";
-      return `
-        <div class="front-visual">
-          <div class="front-visual-top">
-            <span>ANVERSO DEL ENVASE · REGISTRO #${seed.id}</span>
-            <span>${escapeHtml(seed.category)}</span>
+        <div class="form-group">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <label class="form-label" style="margin:0;">Ubicaciones actuales</label>
+            <button type="button" class="btn btn-light" id="btnAddPlantLoc">+ Añadir ubicación</button>
           </div>
-          <div class="packet-mock">
-            <div class="packet-header" style="background:${seed.headerColor || "#2d5a36"}">
-              <div>
-                <div class="packet-brand">${escapeHtml(seed.brand)}</div>
-                <div class="packet-title">${escapeHtml(seed.name)}</div>
-              </div>
-              <span style="font-size:0.72rem; background:rgba(255,255,255,0.2); padding:2px 7px; border-radius:999px; font-weight:700;">
-                ${seed.weight !== "ND" ? escapeHtml(seed.weight) : "ND"}
-              </span>
-            </div>
-            <div class="packet-sci">${escapeHtml(seed.scientificName)} · Familia ${escapeHtml(seed.family)}</div>
-            <div class="packet-meta-row">
-              <span class="pill">Siembra: <strong>${escapeHtml(monthsBadge)}</strong></span>
-              <span class="pill">Lote: <strong>${seed.lot !== "ND" ? escapeHtml(seed.lot) : "ND"}</strong></span>
-            </div>
+          <div id="plantLocationsEditor"></div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="plantEditLight">Luz</label>
+            <textarea id="plantEditLight" class="form-input" rows="2"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="plantEditWater">Riego</label>
+            <textarea id="plantEditWater" class="form-input" rows="2"></textarea>
           </div>
         </div>
-      `;
-    }
 
-    function renderFichas() {
-      renderStats();
-      populateBrandFilter();
-
-      const q = document.getElementById("search-input").value.trim().toLowerCase();
-      const cat = document.getElementById("category-filter").value;
-      const brand = document.getElementById("brand-filter").value;
-      const monthVal = document.getElementById("month-filter").value;
-
-      const filtered = seeds.filter(s => {
-        if (cat !== "ALL" && s.category !== cat) return false;
-        if (brand !== "ALL" && s.brand !== brand) return false;
-        if (monthVal !== "ALL") {
-          const mNum = Number(monthVal);
-          if (!Array.isArray(s.sowingMonths) || !s.sowingMonths.includes(mNum)) return false;
-        }
-        if (q) {
-          const hay = [
-            s.name, s.scientificName, s.family, s.brand, s.lot, s.codes, s.associations, s.sowingLabel
-          ].join(" ").toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-      const container = document.getElementById("fichas-list");
-      if (filtered.length === 0) {
-        container.innerHTML = '<div class="panel-box">No hay fichas que coincidan con los filtros seleccionados.</div>';
-        return;
-      }
-
-      container.innerHTML = filtered.map(s => `
-        <article class="seed-card">
-          ${renderFrontPacketVisual(s)}
-          <div class="card-body">
-            <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:space-between; align-items:center;">
-              ${getExpiryBadge(s.expiryDate)}
-              <span class="pill">Envase: <strong>${s.packDate !== "ND" ? escapeHtml(s.packDate) : "ND"}</strong></span>
-            </div>
-            <ul class="kv-list">
-              <li><span class="kv-key">Época siembra / plantación:</span> ${formatNdText(s.sowingLabel)}</li>
-              <li><span class="kv-key">Cosecha / floración:</span> ${formatNdText(s.harvestLabel)}</li>
-              <li><span class="kv-key">Germinación / brotación:</span> ${formatNdText(s.germination)}</li>
-              <li><span class="kv-key">Profundidad:</span> ${formatNdText(s.depth)}</li>
-              <li><span class="kv-key">Marco / separación:</span> ${formatNdText(s.spacing)}</li>
-              <li><span class="kv-key">Luz, suelo y riego:</span> ${formatNdText(s.lightSoilWater)}</li>
-              <li><span class="kv-key">Lote / Códigos / Precio:</span> Lote ${formatNdText(s.lot)} · Códigos ${formatNdText(s.codes)} · Precio ${formatNdText(s.price)}</li>
-              <li><span class="kv-key">Asociaciones:</span> ${formatNdText(s.associations)}</li>
-            </ul>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="plantEditSubstrate">Sustrato y abono</label>
+            <textarea id="plantEditSubstrate" class="form-input" rows="2"></textarea>
           </div>
-          <div class="card-footer">
-            <button class="btn-secondary" type="button" onclick="quickLogFromSeed(${s.id})">Sembrar / Seguir hoy</button>
-            <button class="btn-secondary" type="button" onclick="downloadSeedIcs(${s.id})">Descargar .ICS</button>
+          <div class="form-group">
+            <label class="form-label" for="plantEditMaint">Mantenimiento</label>
+            <textarea id="plantEditMaint" class="form-input" rows="2"></textarea>
           </div>
-        </article>
-      `).join("");
-    }
+        </div>
 
-    function buildGoogleCalendarUrl(seed, year, month) {
-      const m = month || (seed.sowingMonths && seed.sowingMonths[0]) || 3;
-      const mm = String(m).padStart(2, "0");
-      const start = `${year}${mm}01`;
-      const end = `${year}${mm}02`;
-      const title = encodeURIComponent(`Sembrar / Plantar: ${seed.name}`);
-      const details = encodeURIComponent(
-        `Especie: ${seed.scientificName} (${seed.family})
-Marca: ${seed.brand}
-Época indicada: ${seed.sowingLabel}
-Germinación: ${seed.germination}
-Marco: ${seed.spacing}`
-      );
-      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${start}/${end}&details=${details}`;
-    }
+        <div class="form-group">
+          <label class="form-label" for="plantEditNotes">Notas personales</label>
+          <textarea id="plantEditNotes" class="form-input" rows="2"></textarea>
+        </div>
 
-    function buildIcsString(events) {
-      const lines = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//Semillas//Inventario Maestro//ES",
-        "CALSCALE:GREGORIAN"
-      ];
-      events.forEach((ev, idx) => {
-        const dtStart = ev.dateCompact;
-        const dtEnd = ev.dateEndCompact || ev.dateCompact;
-        lines.push(
-          "BEGIN:VEVENT",
-          `UID:semillas-${idx}-${dtStart}@huerto-local`,
-          `DTSTAMP:20261130T000000Z`,
-          `DTSTART;VALUE=DATE:${dtStart}`,
-          `DTEND;VALUE=DATE:${dtEnd}`,
-          `SUMMARY:${ev.summary.replaceAll(",", "\,")}`,
-          `DESCRIPTION:${ev.description.replaceAll("
-", "\n").replaceAll(",", "\,")}`,
-          "END:VEVENT"
-        );
-      });
-      lines.push("END:VCALENDAR");
-      return lines.join("
-");
-    }
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+          <button type="button" class="btn btn-light" id="btnCancelPlantModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-    function triggerDownload(filename, content, mime = "text/calendar;charset=utf-8") {
-      const blob = new Blob([content], { type: mime });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-
-    function downloadSeedIcs(seedId, monthOverride = null) {
-      const seed = seeds.find(s => s.id === seedId);
-      if (!seed) return;
-      const year = Number(document.getElementById("cal-year-input")?.value) || 2027;
-      const m = monthOverride || (seed.sowingMonths && seed.sowingMonths[0]) || 3;
-      const mm = String(m).padStart(2, "0");
-      const dayNext = "02";
-      const ics = buildIcsString([{
-        dateCompact: `${year}${mm}01`,
-        dateEndCompact: `${year}${mm}${dayNext}`,
-        summary: `Sembrar / Plantar: ${seed.name}`,
-        description: `Especie: ${seed.scientificName} (${seed.family}) | Marca: ${seed.brand} | Siembra: ${seed.sowingLabel}`
-      }]);
-      triggerDownload(`semilla-${seed.id}-${year}-${mm}.ics`, ics);
-    }
-
-    function downloadAllIcs() {
-      const year = Number(document.getElementById("cal-year-input")?.value) || 2027;
-      const events = [];
-      seeds.forEach(s => {
-        if (Array.isArray(s.sowingMonths) && s.sowingMonths.length > 0) {
-          s.sowingMonths.forEach(m => {
-            const mm = String(m).padStart(2, "0");
-            events.push({
-              dateCompact: `${year}${mm}01`,
-              dateEndCompact: `${year}${mm}02`,
-              summary: `Sembrar / Plantar: ${s.name}`,
-              description: `Mes: ${MONTH_NAMES[m]} ${year} | Especie: ${s.scientificName} | Marca: ${s.brand} | ${s.sowingLabel}`
-            });
-          });
-        }
-      });
-      if (events.length === 0) {
-        alert("No hay meses de siembra indicados en los sobres para exportar.");
-        return;
-      }
-      triggerDownload(`calendario-siembras-${year}.ics`, buildIcsString(events));
-    }
-
-    function renderMonthPills() {
-      const container = document.getElementById("month-pills");
-      let html = "";
-      for (let m = 1; m <= 12; m++) {
-        const count = seeds.filter(s => Array.isArray(s.sowingMonths) && s.sowingMonths.includes(m)).length;
-        const isAct = !showAllMonths && activeMonth === m;
-        html += `<button type="button" class="month-pill ${isAct ? "active" : ""}" onclick="selectMonth(${m})">${MONTH_NAMES[m]} (${count})</button>`;
-      }
-      container.innerHTML = html;
-    }
-
-    function selectMonth(m) {
-      showAllMonths = false;
-      activeMonth = m;
-      document.getElementById("toggle-all-months-btn").textContent = "Ver todos los meses (Ene–Dic)";
-      renderCalendar();
-    }
-
-    function renderCalendar() {
-      renderMonthPills();
-      const year = Number(document.getElementById("cal-year-input").value) || 2027;
-      const q = document.getElementById("cal-search").value.trim().toLowerCase();
-      const monthsToRender = showAllMonths ? [1,2,3,4,5,6,7,8,9,10,11,12] : [activeMonth];
-
-      const matchesSearch = (s) => {
-        if (!q) return true;
-        return (s.name + " " + s.scientificName + " " + s.brand + " " + s.sowingLabel).toLowerCase().includes(q);
-      };
-
-      const ndOrUnscheduled = seeds.filter(s => (!s.sowingMonths || s.sowingMonths.length === 0) && matchesSearch(s));
-
-      let html = monthsToRender.map(m => {
-        const list = seeds.filter(s => Array.isArray(s.sowingMonths) && s.sowingMonths.includes(m) && matchesSearch(s));
-        const mm = String(m).padStart(2, "0");
-        const itemsHtml = list.length === 0
-          ? `<p style="color:var(--muted); font-size:0.86rem; margin:6px 0;">Sin fechas de siembra/plantación indicadas en envase para ${MONTH_NAMES[m]}.</p>`
-          : list.map(s => {
-              const gUrl = buildGoogleCalendarUrl(s, year, m);
-              return `
-                <div class="cal-item">
-                  <div>
-                    <strong>${escapeHtml(s.name)}</strong>
-                    <span style="color:var(--muted); font-size:0.82rem;"> · <em>${escapeHtml(s.scientificName)}</em> (${escapeHtml(s.brand)})</span>
-                    <div style="font-size:0.82rem; margin-top:2px;">
-                      <strong>Fecha / ventana recomendada:</strong> 01/${mm}/${year} — ${escapeHtml(s.sowingLabel)} · <strong>Germinación:</strong> ${escapeHtml(s.germination)}
-                    </div>
-                  </div>
-                  <div class="cal-links">
-                    <a class="cal-link-btn" href="${gUrl}" target="_blank" rel="noopener noreferrer">+ Google Calendar (${MONTH_NAMES[m].slice(0,3)} ${year})</a>
-                    <button class="cal-link-btn" type="button" onclick="downloadSeedIcs(${s.id}, ${m})">Descargar .ICS</button>
-                  </div>
-                </div>
-              `;
-            }).join("");
-
-        return `
-          <div class="calendar-month-block">
-            <div class="calendar-month-header">
-              <h3 style="margin:0; font-size:1.05rem;">${MONTH_NAMES[m]} ${year}</h3>
-              <span class="pill">${list.length} producto(s) con siembra/plantación indicada</span>
-            </div>
-            ${itemsHtml}
+  <div id="animalModalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="animalModalHeading">
+    <div class="modal-box modal-box-wide">
+      <h2 id="animalModalHeading">Editar ficha de animalitos</h2>
+      <form id="animalEditForm" style="margin-top:14px;">
+        <input type="hidden" id="animalEditId" />
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="animalEditName">Nombre / grupo</label>
+            <input type="text" id="animalEditName" class="form-input" required />
           </div>
-        `;
-      }).join("");
-
-      if (ndOrUnscheduled.length > 0) {
-        html += `
-          <div class="calendar-month-block">
-            <div class="calendar-month-header">
-              <h3 style="margin:0; font-size:1.05rem;">Registros sin fecha/mes impreso en envase (ND)</h3>
-              <span class="pill pill-warn">${ndOrUnscheduled.length} registro(s)</span>
-            </div>
-            <p style="font-size:0.84rem; color:var(--muted); margin-top:0;">
-              Estos registros no traen mes ni fecha impresa en el envase (o proceden de granel/tarro/sobre sin calendario). Se marcan como <strong>ND</strong> para no inventar fechas de sobre.
-            </p>
-            ${ndOrUnscheduled.map(s => `
-              <div class="cal-item">
-                <div>
-                  <strong>${escapeHtml(s.name)}</strong> <span style="color:var(--muted); font-size:0.82rem;">(${escapeHtml(s.brand)})</span>
-                  <div style="font-size:0.82rem;">Fecha en envase: <span class="nd">ND</span> · Profundidad/cuidados: ${escapeHtml(s.depth)}</div>
-                </div>
-              </div>
-            `).join("")}
+          <div class="form-group">
+            <label class="form-label" for="animalEditBreed">Raza</label>
+            <input type="text" id="animalEditBreed" class="form-input" />
           </div>
-        `;
-      }
-
-      document.getElementById("calendar-content").innerHTML = html;
-    }
-
-    function addDaysToIso(isoDateStr, offsetDays) {
-      const parts = isoDateStr.split("-").map(Number);
-      const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
-      dt.setUTCDate(dt.getUTCDate() + offsetDays);
-      const y = dt.getUTCFullYear();
-      const m = String(dt.getUTCMonth() + 1).padStart(2, "0");
-      const d = String(dt.getUTCDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
-    }
-
-    function formatSpanishDate(isoStr) {
-      const [y, m, d] = isoStr.split("-");
-      return `${d}/${m}/${y}`;
-    }
-
-    function buildStepsForSeed(seed, notes) {
-      const c = seed.cycleDays || { germMin: 10, germMax: 18, thinDay: 25, midDay: 50, harvestDay: 85 };
-      return [
-        {
-          offsetDays: 0,
-          title: "Siembra / plantación inicial y riego suave",
-          detail: `Profundidad/manejo: ${seed.depth}. ${notes || "Regar con suavidad para asentar semilla o bulbo/cormo/tubérculo sin encharcar."}`
-        },
-        {
-          offsetDays: c.germMin,
-          title: `Inicio de ventana de germinación / brotación (~día ${c.germMin} a ${c.germMax})`,
-          detail: `Referencia de germinación/brotación: ${seed.germination}. Vigilar humedad constante del sustrato y proteger de frío o sol excesivo según la especie.`
-        },
-        {
-          offsetDays: c.thinDay,
-          title: "Aclareo, control de hierbas y revisión de marco",
-          detail: `Marco/separación de referencia: ${seed.spacing}. Eliminar malas hierbas competidoras y dejar el espacio recomendado entre plantas.`
-        },
-        {
-          offsetDays: c.midDay,
-          title: "Desarrollo vegetativo, riego y tutorado/aporque",
-          detail: `${seed.lightSoilWater}. Revisar plagas/enfermedades y tutorear o aporcar si corresponde.`
-        },
-        {
-          offsetDays: c.harvestDay,
-          title: "Ventana estimada de cosecha o floración",
-          detail: `${seed.harvestNotes}. Asociaciones: ${seed.associations}.`
-        }
-      ];
-    }
-
-    function populatePlantingSelect() {
-      const sel = document.getElementById("log-seed-select");
-      sel.innerHTML = seeds.map(s => `<option value="${s.id}">#${s.id} · ${escapeHtml(s.name)} (${escapeHtml(s.brand)})</option>`).join("");
-    }
-
-    function quickLogFromSeed(seedId) {
-      switchTab("seguimiento");
-      document.getElementById("log-seed-select").value = String(seedId);
-      document.getElementById("log-date-input").focus();
-    }
-
-    function renderPlantings() {
-      populatePlantingSelect();
-      const container = document.getElementById("plantings-container");
-
-      container.innerHTML = plantings.map(p => {
-        const stepsHtml = p.steps.map(st => {
-          const stepDate = addDaysToIso(p.date, st.offsetDays);
-          const compact = stepDate.replaceAll("-", "");
-          const nextCompact = addDaysToIso(stepDate, 1).replaceAll("-", "");
-          const gUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`${p.seedName} (${p.bed}): ${st.title}`)}&dates=${compact}/${nextCompact}&details=${encodeURIComponent(st.detail)}`;
-          return `
-            <div class="step-card">
-              <div class="step-top">
-                <span class="step-date">${formatSpanishDate(stepDate)} (Día +${st.offsetDays})</span>
-                <a class="cal-link-btn" href="${gUrl}" target="_blank" rel="noopener noreferrer">+ Recordatorio Google Calendar</a>
-              </div>
-              <strong>${escapeHtml(st.title)}</strong>
-              <p style="margin:4px 0 0; font-size:0.84rem; color:var(--muted);">${escapeHtml(st.detail)}</p>
-            </div>
-          `;
-        }).join("");
-
-        return `
-          <div class="panel-box">
-            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
-              <div>
-                <h3 style="margin:0; font-size:1.08rem;">${escapeHtml(p.seedName)} — <span style="color:var(--accent);">${escapeHtml(p.bed)}</span></h3>
-                <div style="font-size:0.84rem; color:var(--muted); margin-top:2px;">
-                  Sembrado/plantado el <strong>${formatSpanishDate(p.date)}</strong> · <em>${escapeHtml(p.scientificName)}</em>
-                </div>
-              </div>
-              <button class="btn-danger" type="button" onclick="deletePlanting('${escapeHtml(p.id)}')">Eliminar seguimiento</button>
-            </div>
-            ${p.notes ? `<p style="font-size:0.85rem; margin:10px 0 4px;"><strong>Notas:</strong> ${escapeHtml(p.notes)}</p>` : ""}
-            <div class="timeline">${stepsHtml}</div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="animalEditAge">Edad</label>
+            <input type="text" id="animalEditAge" class="form-input" />
           </div>
-        `;
-      }).join("");
-    }
-
-    function deletePlanting(id) {
-      plantings = plantings.filter(item => item.id !== id);
-      savePlantings(plantings);
-      renderPlantings();
-    }
-
-    function renderBeds() {
-      const key = document.getElementById("season-selector").value;
-      const plan = BEDS_PLAN[key] || BEDS_PLAN["otoño-invierno"];
-
-      document.getElementById("beds-grid").innerHTML = plan.beds.map(b => `
-        <article class="bed-card">
-          <div class="bed-head">
-            <h3 style="margin:0; font-size:1.02rem;">${escapeHtml(b.bed)}</h3>
-            <span class="pill pill-ok">${escapeHtml(b.family)}</span>
+          <div class="form-group">
+            <label class="form-label" for="animalEditCount">Cantidad</label>
+            <input type="number" id="animalEditCount" class="form-input" min="0" step="1" />
           </div>
-          <ul class="kv-list">
-            <li><span class="kv-key">Qué plantar (${escapeHtml(plan.label)}):</span> ${escapeHtml(b.crops)}</li>
-            <li><span class="kv-key">Siembra escalonada y fresco continuo:</span> ${escapeHtml(b.succession)}</li>
-            <li><span class="kv-key">Rotación y cuidado:</span> ${escapeHtml(b.rotationNote)}</li>
-          </ul>
-        </article>
-      `).join("");
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="animalEditSex">Sexado / reparto</label>
+            <input type="text" id="animalEditSex" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="animalEditDate">Fecha de ficha</label>
+            <input type="text" id="animalEditDate" class="form-input" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="animalEditStatus">Estado</label>
+            <input type="text" id="animalEditStatus" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="animalEditPhoto">Foto (archivo o URL)</label>
+            <input type="text" id="animalEditPhoto" class="form-input" />
+            <input type="file" id="animalEditPhotoFile" accept="image/*" class="form-input" style="margin-top:8px;" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="animalEditInfo">Información general</label>
+          <textarea id="animalEditInfo" class="form-input" rows="2"></textarea>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="animalEditFeeding">Alimentación</label>
+            <textarea id="animalEditFeeding" class="form-input" rows="2"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="animalEditHydration">Agua</label>
+            <textarea id="animalEditHydration" class="form-input" rows="2"></textarea>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="animalEditShelter">Alojamiento y clima</label>
+            <textarea id="animalEditShelter" class="form-input" rows="2"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="animalEditHealth">Salud y manejo</label>
+            <textarea id="animalEditHealth" class="form-input" rows="2"></textarea>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="animalEditNotes">Notas personales</label>
+          <textarea id="animalEditNotes" class="form-input" rows="2"></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+          <button type="button" class="btn btn-light" id="btnCancelAnimalModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-      document.getElementById("rotation-table").innerHTML = `
-        <thead>
-          <tr>
-            <th>Bancal</th>
-            <th>Ciclo 1 (Otoño–Invierno)</th>
-            <th>Ciclo 2 (Primavera)</th>
-            <th>Ciclo 3 (Verano)</th>
-            <th>Ciclo 4 (Otoño siguiente)</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${ROTATION_MATRIX.map(r => `
-            <tr>
-              <td><strong>${escapeHtml(r.bed)}</strong></td>
-              <td>${escapeHtml(r.c1)}</td>
-              <td>${escapeHtml(r.c2)}</td>
-              <td>${escapeHtml(r.c3)}</td>
-              <td>${escapeHtml(r.c4)}</td>
-            </tr>
-          `).join("")}
-        </tbody>
-      `;
-    }
+  <div id="photoLightbox" class="lightbox-overlay hidden" role="dialog" aria-modal="true">
+    <div class="lightbox-box">
+      <button type="button" class="btn btn-light lightbox-close" id="btnCloseLightbox">Cerrar ✕</button>
+      <img id="lightboxImg" src="" alt="Foto ampliada" />
+      <p id="lightboxText" class="lightbox-caption"></p>
+    </div>
+  </div>
 
-    function switchTab(tabName) {
-      document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.tab === tabName);
-      });
-      document.querySelectorAll(".tab-panel").forEach(panel => {
-        panel.classList.toggle("active", panel.id === `tab-${tabName}`);
-      });
-    }
-
-    function exportJson() {
-      const payload = {
-        exportedAt: new Date().toISOString(),
-        totalSeeds: seeds.length,
-        seeds,
-        plantings,
-        bedsPlan: BEDS_PLAN,
-        rotationMatrix: ROTATION_MATRIX
-      };
-      triggerDownload("semillas-inventario-maestro.json", JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
-    }
-
-    function resetAllData() {
-      if (!confirm("¿Restablecer las 39 fichas base, el ejemplo de zanahoria del 30/11/2026 y la planificación de los 7 bancales?")) return;
-      seeds = structuredClone(INITIAL_SEEDS);
-      plantings = structuredClone(INITIAL_PLANTINGS);
-      saveSeeds(seeds);
-      savePlantings(plantings);
-      renderFichas();
-      renderCalendar();
-      renderPlantings();
-      renderBeds();
-    }
-
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
-
-    ["search-input", "category-filter", "brand-filter", "month-filter"].forEach(id => {
-      document.getElementById(id).addEventListener("input", renderFichas);
-      document.getElementById(id).addEventListener("change", renderFichas);
-    });
-
-    ["cal-year-input", "cal-search"].forEach(id => {
-      document.getElementById(id).addEventListener("input", renderCalendar);
-      document.getElementById(id).addEventListener("change", renderCalendar);
-    });
-
-    document.getElementById("toggle-all-months-btn").addEventListener("click", () => {
-      showAllMonths = !showAllMonths;
-      document.getElementById("toggle-all-months-btn").textContent = showAllMonths
-        ? `Ver solo mes seleccionado (${MONTH_NAMES[activeMonth]})`
-        : "Ver todos los meses (Ene–Dic)";
-      renderCalendar();
-    });
-
-    document.getElementById("planting-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const seedId = Number(document.getElementById("log-seed-select").value);
-      const dateVal = document.getElementById("log-date-input").value;
-      const bedVal = document.getElementById("log-bed-select").value;
-      const notesVal = document.getElementById("log-notes-input").value.trim();
-      const seed = seeds.find(s => s.id === seedId);
-      if (!seed || !dateVal) return;
-
-      plantings.unshift({
-        id: "log-" + Date.now(),
-        seedName: seed.name,
-        scientificName: seed.scientificName,
-        bed: bedVal,
-        date: dateVal,
-        notes: notesVal,
-        steps: buildStepsForSeed(seed, notesVal)
-      });
-      savePlantings(plantings);
-      document.getElementById("log-notes-input").value = "";
-      renderPlantings();
-    });
-
-    document.getElementById("season-selector").addEventListener("change", renderBeds);
-
-    renderFichas();
-    renderCalendar();
-    renderPlantings();
-    renderBeds();
-  </script>
+  <script src="app.js"></script>
+  <script src="garden-tab.js"></script>
+  <script src="photo-persistence.js"></script>
 </body>
 </html>
