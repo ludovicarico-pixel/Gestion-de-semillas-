@@ -1,11 +1,13 @@
-CUADERNO LIMPIO Y ESTABILIZADO (SIN CONTENIDO INVENTADO)
+CUADERNO COMPLETO DE HUERTO, PLANTAS, RIEGO Y ANIMALITOS (LISTO PARA GITHUB)
 
-Qué contiene este ZIP:
-- index.html
-- garden-tab.js
-- photo-persistence.js (sin catálogos inventados ni asignaciones genéricas; conserva tus fotos guardadas y permite Importar/Exportar JSON)
-- jardin-datos.json (con las 21 fichas reales del jardín y recortes específicos en fotos-jardin/)
-- fotos-jardin/ (21 recortes ajustados para identificar cada planta, arbusto o zona del jardín)
+Qué incluye este paquete ZIP:
+- index.html: Interfaz unificada que conserva las pestañas principales del cuaderno (Semillas e Insumos, Plantas por Especie y Ubicaciones, Plantas del Jardín y Animalitos), integra el módulo completo de Semillas (39 fichas, Calendario y Enlaces, Seguimiento de Siembra y 7 Bancales y Rotación) e incorpora el Módulo de Riego (barra superior rápida + pestaña 5. Riego A-D y Macetas con RiegoModulo).
+- garden-tab.js: Gestión de la pestaña Plantas del Jardín con filtros por zona, estado y grupo, vista en tarjetas/tabla y visor ampliado.
+- photo-persistence.js: Persistencia local de fotos y respaldo/restauración en JSON.
+- jardin-datos.json: 21 fichas reales de plantas del jardín y sus zonas.
+- fotos-jardin/: Carpeta con las 21 fotografías de las plantas y zonas del jardín.
 
-Nota sobre Semillas, Plantas por especie y ubicación y Animalitos:
-No se incluyen fichas ni fotos inventadas para especies o apartados de los que no se haya subido listado o imagen real. Tus datos actuales se mantienen intactos y puedes respaldarlos/restaurarlos con Exportar JSON / Importar JSON.
+Instrucciones para subir a GitHub:
+1. Extrae este ZIP en tu carpeta local del repositorio.
+2. Sube todos los archivos y carpetas (incluyendo fotos-jardin/) a tu repositorio de GitHub (por ejemplo ludovicarico-pixel.github.io).
+3. Recuerda forzar recarga en el navegador (Ctrl+F5 / Cmd+Shift+R) tras publicar para evitar caché antigua.
