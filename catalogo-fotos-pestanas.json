@@ -1,0 +1,76 @@
+{
+  "version": "2026-11-30-estabilizado",
+  "tabs": {
+    "semillas": [
+      {
+        "id": "semilla-bancal-siembra",
+        "nombre": "Siembra directa y bancal",
+        "photo": "fotos-semillas/bancal-siembra.jpg"
+      },
+      {
+        "id": "semilla-sustratos-sacos",
+        "nombre": "Sustratos, mantillo y sacos",
+        "photo": "fotos-semillas/sustratos-sacos.jpg"
+      },
+      {
+        "id": "semilla-brotes-semillero",
+        "nombre": "Brotes y semillero",
+        "photo": "fotos-semillas/brotes-semillero.jpg"
+      },
+      {
+        "id": "semilla-tierra-bancal",
+        "nombre": "Tierra preparada de bancal",
+        "photo": "fotos-semillas/tierra-bancal-preparada.jpg"
+      }
+    ],
+    "especies_ubicaciones": [
+      {
+        "id": "ubicacion-terraza",
+        "nombre": "Terraza y macetas",
+        "photo": "fotos-especies/terraza-macetas.jpg"
+      },
+      {
+        "id": "ubicacion-escaleras",
+        "nombre": "Escaleras y paso",
+        "photo": "fotos-especies/escaleras-pasillo.jpg"
+      },
+      {
+        "id": "ubicacion-jardin-invierno",
+        "nombre": "Jardín de invierno",
+        "photo": "fotos-especies/jardin-invierno-zona.jpg"
+      },
+      {
+        "id": "especie-suculentas",
+        "nombre": "Suculentas y cactus",
+        "photo": "fotos-especies/suculentas-varias.jpg"
+      },
+      {
+        "id": "especie-frutales",
+        "nombre": "Árboles frutales",
+        "photo": "fotos-especies/arboles-frutales.jpg"
+      },
+      {
+        "id": "especie-parterre",
+        "nombre": "Parterre y arbustos",
+        "photo": "fotos-especies/parterre-general.jpg"
+      }
+    ],
+    "animalitos": [
+      {
+        "id": "fauna-muro-trepadoras",
+        "nombre": "Muro y trepadoras",
+        "photo": "fotos-animalitos/entorno-muro-trepadoras.jpg"
+      },
+      {
+        "id": "fauna-suelo-parterre",
+        "nombre": "Suelo y parterre",
+        "photo": "fotos-animalitos/suelo-parterre-fauna.jpg"
+      },
+      {
+        "id": "fauna-arbustos-refugio",
+        "nombre": "Arbustos de refugio",
+        "photo": "fotos-animalitos/arbustos-refugio.jpg"
+      }
+    ]
+  }
+}

@@ -1,11 +1,19 @@
-INSTRUCCIONES PARA ACTUALIZAR TU WEB (ludovicarico-pixel.github.io)
+PAQUETE ESTABILIZADO DE TU CUADERNO (ludovicarico-pixel.github.io)
 
-1. Descomprime este archivo ZIP en tu ordenador o móvil.
-2. En tu repositorio de GitHub (donde están app.js, styles.css, items.json y animals.json), sube los 3 archivos descomprimidos a la RAÍZ del repositorio:
-   - index.html  (reemplazará al index.html anterior)
+Qué incluye este ZIP:
+- index.html
+- garden-tab.js
+- photo-persistence.js
+- jardin-datos.json (con las 21 fichas del jardín estabilizadas con sus recortes en fotos-jardin/)
+- Carpeta fotos-jardin/ con los 21 recortes (.jpg) generados a partir de las fotos del jardín.
+
+CÓMO SUBIRLO A GITHUB:
+1. Descomprime este ZIP en tu dispositivo/ordenador.
+2. En la RAÍZ de tu repositorio, sube:
+   - index.html (reemplazando el anterior)
    - garden-tab.js
+   - photo-persistence.js
    - jardin-datos.json
-3. Espera 1 o 2 minutos a que GitHub Pages actualice la web.
-4. Abre https://ludovicarico-pixel.github.io y recarga la página (o abre una pestaña privada si el móvil guarda caché).
-5. Verás la nueva pestaña "Plantas del Jardín" junto a "Plantas por Especie y Ubicaciones" y "Animalitos".
-6. Nota sobre fotos: cuando quieras que aparezcan tus fotos reales en cada tarjeta del jardín, súbelas en formato .jpg (por ejemplo IMG_5337.jpg, IMG_5323.jpg, etc.) a la raíz del repositorio.
+3. Sube la carpeta "fotos-jardin" con sus 21 archivos .jpg dentro (en la ruta fotos-jardin/...).
+4. Espera 1-2 minutos a que GitHub Pages publique y recarga en ventana privada o con caché limpia.
+5. Para respaldar o restaurar tus datos sin perder nada, usa "Exportar JSON" / "Importar JSON" en la barra superior.
