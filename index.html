@@ -3,205 +3,228 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cuaderno de Huerto y Plantas · GitHub Pages</title>
+  <title>Cuaderno de Huerto, Plantas y Animalitos</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-flex">
+  <header class="topbar">
+    <div class="container topbar-inner">
       <div>
-        <h1>Cuaderno de Huerto y Plantas</h1>
-        <p>Inventario interactivo de semillas, bulbos, granel e insumos + Fichas por especie y ubicaciones</p>
+        <h1>Cuaderno de Huerto, Plantas y Animalitos</h1>
+        <p class="subtitle">Inventario interactivo de semillas, bulbos, granel e insumos · Fichas por especie y ubicaciones · Animalitos</p>
       </div>
-      <div class="header-buttons">
-        <button id="btnExportJson" class="btn btn-ghost" type="button">Exportar JSON</button>
-        <button id="btnExportCsv" class="btn btn-ghost" type="button">Exportar CSV</button>
-        <button id="btnReset" class="btn btn-accent" type="button">Restablecer</button>
+      <div class="actions-bar">
+        <button class="btn btn-light" id="btnExportJson" type="button">Exportar JSON</button>
+        <button class="btn btn-light" id="btnExportCsv" type="button">Exportar CSV</button>
+        <button class="btn btn-warn" id="btnReset" type="button">Restablecer</button>
       </div>
     </div>
   </header>
 
-  <nav class="container section-tabs" aria-label="Secciones del cuaderno">
-    <button id="tabSeeds" class="tab-btn active" type="button">Semillas e Insumos</button>
-    <button id="tabPlants" class="tab-btn" type="button">Plantas por Especie y Ubicaciones</button>
+  <nav class="section-tabs container">
+    <button class="tab-btn active" id="tabSeeds" type="button">Semillas e Insumos</button>
+    <button class="tab-btn" id="tabPlants" type="button">Plantas por Especie y Ubicaciones</button>
+    <button class="tab-btn" id="tabAnimals" type="button">Animalitos</button>
   </nav>
 
-  <!-- SECCIÓN 1: SEMILLAS E INSUMOS -->
-  <main id="seedsSection" class="container main-content">
-    <section id="statsGrid" class="stats-grid" aria-label="Resumen del inventario"></section>
+  <main id="seedsSection" class="container">
+    <section class="stats-grid" id="statsGrid"></section>
 
-    <section class="alert-box">
+    <section class="alert-banner">
       <div>
-        <strong>Revisión rápida:</strong> 1 artículo con validez en <strong>2026.12</strong> (<em>Eneldo Mammoth</em>) y <strong>4 envases/tarros a granel</strong> sin etiqueta visible.
+        <strong>Revisión rápida:</strong> 1 artículo con validez en <strong>2026.12</strong> (Eneldo Mammoth) y 4 envases/tarros a granel sin etiqueta visible.
       </div>
-      <div class="alert-actions">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn btn-light" type="button" data-quick-status="Revisar validez (2026.12)">Ver validez 2026.12</button>
         <button class="btn btn-light" type="button" data-quick-status="Por identificar">Ver por identificar</button>
       </div>
     </section>
 
-    <section class="filter-bar" aria-label="Filtros y búsqueda">
-      <input id="searchInput" type="text" placeholder="Buscar nombre, especie, lote, marca o cuidados..." />
-      <select id="categoryFilter">
-        <option value="ALL">Todas las categorías</option>
-        <option value="Semilla">Semilla</option>
-        <option value="Bulbo">Bulbo</option>
-        <option value="Granel / Tarro">Granel / Tarro</option>
-        <option value="Insumo">Insumo</option>
-      </select>
-      <select id="statusFilter">
-        <option value="ALL">Todos los estados</option>
-        <option value="En inventario">En inventario</option>
-        <option value="En semillero">En semillero</option>
-        <option value="Plantado">Plantado</option>
-        <option value="Por identificar">Por identificar</option>
-        <option value="Revisar validez (2026.12)">Revisar validez (2026.12)</option>
-      </select>
-      <select id="brandFilter">
-        <option value="ALL">Todas las marcas</option>
-      </select>
-      <div class="view-toggle">
-        <button id="btnCards" class="btn btn-light active" type="button">Tarjetas</button>
-        <button id="btnTable" class="btn btn-light" type="button">Tabla</button>
+    <section class="controls">
+      <div class="controls-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="Buscar nombre, especie, lote, bancal..." />
+        <select id="categoryFilter" class="select-input">
+          <option value="ALL">Todas las categorías</option>
+          <option value="Semilla">Semilla</option>
+          <option value="Bulbo">Bulbo</option>
+          <option value="Granel / Tarro">Granel / Tarro</option>
+          <option value="Insumo">Insumo</option>
+        </select>
+        <select id="statusFilter" class="select-input">
+          <option value="ALL">Todos los estados</option>
+          <option value="En inventario">En inventario</option>
+          <option value="Revisar validez (2026.12)">Revisar validez (2026.12)</option>
+          <option value="Por identificar">Por identificar</option>
+        </select>
+        <select id="brandFilter" class="select-input">
+          <option value="ALL">Todas las marcas</option>
+        </select>
+        <div class="view-toggle">
+          <button class="btn btn-light active" id="btnCards" type="button">Tarjetas</button>
+          <button class="btn btn-light" id="btnTable" type="button">Tabla</button>
+        </div>
+      </div>
+      <div class="meta-bar">
+        <span id="countText">Cargando...</span>
+        <button class="btn btn-light" id="btnClear" type="button">Limpiar filtros</button>
       </div>
     </section>
-
-    <div class="count-row">
-      <span id="countText">Cargando...</span>
-      <button id="btnClear" class="btn btn-light" type="button">Limpiar filtros</button>
-    </div>
 
     <section id="cardsContainer" class="cards-grid"></section>
-    <section id="tableContainer" class="table-card hidden"></section>
+    <section id="tableContainer" class="table-wrap hidden"></section>
   </main>
 
-  <!-- SECCIÓN 2: PLANTAS POR ESPECIE Y UBICACIONES -->
-  <main id="plantsSection" class="container main-content hidden">
-    <section id="plantStatsGrid" class="stats-grid" aria-label="Resumen de plantas"></section>
+  <main id="plantsSection" class="container hidden">
+    <section class="stats-grid" id="plantStatsGrid"></section>
 
-    <!-- BLOQUE RESUMEN POR UBICACIONES -->
-    <section class="zones-overview" aria-label="Resumen por ubicaciones">
-      <div class="zones-overview-head">
+    <section class="zones-panel">
+      <div class="zones-panel-head">
         <div>
-          <h2>Mapa por ubicaciones</h2>
-          <p>Haz clic en una zona para filtrar las especies presentes y revisar si cada sitio es óptimo o mejorable.</p>
+          <h2>Zonas de cultivo y diagnóstico por especie</h2>
+          <p class="subtitle-dark">Cada tipo de planta tiene una ficha única con todas sus ubicaciones actuales y los cuidados recomendados para que esté perfecta.</p>
         </div>
-        <button id="btnZoneAll" class="btn btn-light active" type="button">Ver todas las zonas</button>
+        <button class="btn btn-light active" id="btnZoneAll" type="button">Todas las zonas</button>
       </div>
-      <div id="zonesSummaryGrid" class="zones-grid"></div>
+      <div id="zonesSummaryGrid" class="zones-summary-grid"></div>
     </section>
 
-    <section class="filter-bar" aria-label="Filtros de plantas">
-      <input id="plantSearchInput" type="text" placeholder="Buscar especie, ubicación, luz, riego o cuidados..." />
-      <select id="plantZoneFilter">
-        <option value="ALL">Todas las ubicaciones</option>
-        <option value="Terraza">Terraza</option>
-        <option value="Jardín de invierno">Jardín de invierno</option>
-        <option value="Escaleras">Escaleras</option>
-      </select>
-      <select id="plantSuitabilityFilter">
-        <option value="ALL">Todas las valoraciones</option>
-        <option value="Óptima">Ubicación óptima</option>
-        <option value="Buena con matices">Buena con matices</option>
-        <option value="Conviene reubicar">Conviene reubicar</option>
-        <option value="Por ubicar">Por ubicar</option>
-      </select>
-      <select id="plantCategoryFilter">
-        <option value="ALL">Todos los tipos</option>
-      </select>
-      <div class="view-toggle">
-        <button id="btnPlantCards" class="btn btn-light active" type="button">Fichas</button>
-        <button id="btnPlantTable" class="btn btn-light" type="button">Tabla</button>
+    <section class="controls">
+      <div class="controls-row">
+        <input type="text" id="plantSearchInput" class="search-input" placeholder="Buscar especie, nombre común, cuidado, ubicación..." />
+        <select id="plantZoneFilter" class="select-input">
+          <option value="ALL">Todas las zonas</option>
+          <option value="Terraza">Terraza</option>
+          <option value="Jardín de invierno">Jardín de invierno</option>
+          <option value="Escaleras">Escaleras</option>
+        </select>
+        <select id="plantSuitabilityFilter" class="select-input">
+          <option value="ALL">Toda idoneidad</option>
+          <option value="Óptima">Óptima</option>
+          <option value="Buena con matices">Buena con matices</option>
+          <option value="Conviene reubicar">Conviene reubicar</option>
+          <option value="Por ubicar">Por ubicar</option>
+        </select>
+        <select id="plantCategoryFilter" class="select-input">
+          <option value="ALL">Todos los tipos</option>
+        </select>
+        <div class="view-toggle">
+          <button class="btn btn-light active" id="btnPlantCards" type="button">Tarjetas</button>
+          <button class="btn btn-light" id="btnPlantTable" type="button">Tabla</button>
+        </div>
+      </div>
+      <div class="meta-bar">
+        <span id="plantCountText">Cargando especies...</span>
+        <button class="btn btn-light" id="btnPlantClear" type="button">Limpiar filtros</button>
       </div>
     </section>
-
-    <div class="count-row">
-      <span id="plantCountText">Cargando plantas...</span>
-      <button id="btnPlantClear" class="btn btn-light" type="button">Limpiar filtros</button>
-    </div>
 
     <section id="plantCardsContainer" class="plant-cards-grid"></section>
-    <section id="plantTableContainer" class="table-card hidden"></section>
+    <section id="plantTableContainer" class="table-wrap hidden"></section>
   </main>
 
-  <!-- MODAL EDICIÓN SEMILLAS -->
+  <main id="animalsSection" class="container hidden">
+    <section class="stats-grid" id="animalStatsGrid"></section>
+
+    <section class="controls">
+      <div class="controls-row">
+        <input type="text" id="animalSearchInput" class="search-input" placeholder="Buscar raza, edad, grupo, recinto, cuidados..." />
+        <select id="animalZoneFilter" class="select-input">
+          <option value="ALL">Todos los recintos</option>
+          <option value="Gallinero / Recinto joven">Gallinero / Recinto joven</option>
+          <option value="Gallinero / Recinto adultos">Gallinero / Recinto adultos</option>
+        </select>
+        <select id="animalCategoryFilter" class="select-input">
+          <option value="ALL">Todos los grupos</option>
+        </select>
+        <div class="view-toggle">
+          <button class="btn btn-light active" id="btnAnimalCards" type="button">Tarjetas</button>
+          <button class="btn btn-light" id="btnAnimalTable" type="button">Tabla</button>
+        </div>
+      </div>
+      <div class="meta-bar">
+        <span id="animalCountText">Cargando animalitos...</span>
+        <button class="btn btn-light" id="btnAnimalClear" type="button">Limpiar filtros</button>
+      </div>
+    </section>
+
+    <section id="animalCardsContainer" class="plant-cards-grid"></section>
+    <section id="animalTableContainer" class="table-wrap hidden"></section>
+  </main>
+
   <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
-    <div class="modal-panel">
+    <div class="modal-box">
       <h2 id="modalHeading">Editar registro</h2>
-      <p id="modalMeta" class="modal-meta"></p>
-      <form id="editForm">
+      <p id="modalMeta" class="subtitle-dark" style="margin-top:4px;"></p>
+      <form id="editForm" style="margin-top:14px;">
         <input type="hidden" id="editId" />
-        <label class="form-label" for="editName">Nombre / Identificación</label>
-        <input class="form-input" type="text" id="editName" required />
-
-        <label class="form-label" for="editSpecies">Especie / Tipo</label>
-        <input class="form-input" type="text" id="editSpecies" />
-
-        <div class="form-grid-2">
-          <div>
-            <label class="form-label" for="editStatus">Estado</label>
-            <select class="form-input" id="editStatus">
-              <option value="En inventario">En inventario</option>
-              <option value="En semillero">En semillero</option>
-              <option value="Plantado">Plantado</option>
-              <option value="Por identificar">Por identificar</option>
-              <option value="Revisar validez (2026.12)">Revisar validez (2026.12)</option>
-            </select>
+        <div class="form-group">
+          <label class="form-label" for="editName">Nombre</label>
+          <input type="text" id="editName" class="form-input" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editSpecies">Especie / descripción</label>
+          <input type="text" id="editSpecies" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editStatus">Estado</label>
+          <select id="editStatus" class="form-input">
+            <option value="En inventario">En inventario</option>
+            <option value="Revisar validez (2026.12)">Revisar validez (2026.12)</option>
+            <option value="Por identificar">Por identificar</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editBed">Bancal / ubicación</label>
+          <input type="text" id="editBed" class="form-input" placeholder="Ej. Bancal 2, Maceta terraza..." />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editPhotoUrl">Foto (archivo o URL)</label>
+          <input type="text" id="editPhotoUrl" class="form-input" placeholder="Ej. valeriana.jpg o https://..." />
+          <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap;">
+            <input type="file" id="editPhotoFile" accept="image/*" class="form-input" style="max-width:260px;" />
+            <button type="button" class="btn btn-light" id="btnRemovePhoto">Quitar foto</button>
           </div>
-          <div>
-            <label class="form-label" for="editBed">Bancal / Ubicación</label>
-            <input class="form-input" type="text" id="editBed" placeholder="Ej. Bancal 1, maceta..." />
+          <div id="photoPreviewWrap" class="hidden" style="margin-top:8px;">
+            <img id="photoPreviewImg" src="" alt="Vista previa" class="modal-photo-preview" />
           </div>
         </div>
-
-        <label class="form-label" for="editPhotoUrl">Foto pequeña (enlace o imagen local)</label>
-        <div class="photo-input-row">
-          <input class="form-input" type="text" id="editPhotoUrl" placeholder="Ej. img/valeriana.jpg o https://..." />
-          <label class="btn btn-light photo-file-btn" for="editPhotoFile">Elegir archivo</label>
-          <input type="file" id="editPhotoFile" accept="image/*" class="hidden" />
+        <div class="form-group">
+          <label class="form-label" for="editNotes">Notas personales / seguimiento</label>
+          <textarea id="editNotes" class="form-input" rows="3" placeholder="Anota siembras, germinación, ubicación, observaciones..."></textarea>
         </div>
-        <div id="photoPreviewWrap" class="photo-preview-wrap hidden">
-          <img id="photoPreviewImg" src="" alt="Vista previa" class="photo-preview-img" />
-          <button type="button" id="btnRemovePhoto" class="btn btn-light">Quitar foto</button>
-        </div>
-
-        <label class="form-label" for="editNotes">Notas personales de cultivo</label>
-        <textarea class="form-input form-textarea" id="editNotes" placeholder="Fecha de siembra, germinación, observaciones..."></textarea>
-
-        <div class="modal-actions">
-          <button id="btnCancelModal" class="btn btn-light" type="button">Cancelar</button>
-          <button class="btn btn-accent" type="submit">Guardar</button>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+          <button type="button" class="btn btn-light" id="btnCancelModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar cambios</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL EDICIÓN PLANTAS -->
   <div id="plantModalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="plantModalHeading">
-    <div class="modal-panel">
+    <div class="modal-box modal-box-wide">
       <h2 id="plantModalHeading">Editar ficha de planta</h2>
-      <p id="plantModalMeta" class="modal-meta"></p>
-      <form id="plantEditForm">
+      <p id="plantModalMeta" class="subtitle-dark" style="margin-top:4px;"></p>
+      <form id="plantEditForm" style="margin-top:14px;">
         <input type="hidden" id="plantEditId" />
         <div class="form-grid-2">
-          <div>
-            <label class="form-label" for="plantEditName">Nombre común / Tipo</label>
-            <input class="form-input" type="text" id="plantEditName" required />
+          <div class="form-group">
+            <label class="form-label" for="plantEditName">Nombre común</label>
+            <input type="text" id="plantEditName" class="form-input" required />
           </div>
-          <div>
-            <label class="form-label" for="plantEditSpecies">Nombre científico</label>
-            <input class="form-input" type="text" id="plantEditSpecies" />
+          <div class="form-group">
+            <label class="form-label" for="plantEditSpecies">Nombre científico / tipo</label>
+            <input type="text" id="plantEditSpecies" class="form-input" />
           </div>
         </div>
 
         <div class="form-grid-2">
-          <div>
-            <label class="form-label" for="plantEditStatus">Estado actual</label>
-            <input class="form-input" type="text" id="plantEditStatus" />
+          <div class="form-group">
+            <label class="form-label" for="plantEditStatus">Estado general</label>
+            <input type="text" id="plantEditStatus" class="form-input" />
           </div>
-          <div>
-            <label class="form-label" for="plantEditVerdict">Valoración general</label>
-            <select class="form-input" id="plantEditVerdict">
+          <div class="form-group">
+            <label class="form-label" for="plantEditVerdict">Valoración de ubicación</label>
+            <select id="plantEditVerdict" class="form-input">
               <option value="Óptima">Óptima</option>
               <option value="Buena con matices">Buena con matices</option>
               <option value="Conviene reubicar">Conviene reubicar</option>
@@ -210,58 +233,142 @@
           </div>
         </div>
 
-        <label class="form-label" for="plantEditPhoto">Foto de la planta (ruta o archivo)</label>
-        <div class="photo-input-row">
-          <input class="form-input" type="text" id="plantEditPhoto" placeholder="img/plantas/..." />
-          <label class="btn btn-light photo-file-btn" for="plantEditPhotoFile">Cambiar foto</label>
-          <input type="file" id="plantEditPhotoFile" accept="image/*" class="hidden" />
+        <div class="form-group">
+          <label class="form-label" for="plantEditPhoto">Foto (archivo o URL)</label>
+          <input type="text" id="plantEditPhoto" class="form-input" />
+          <input type="file" id="plantEditPhotoFile" accept="image/*" class="form-input" style="max-width:280px;margin-top:8px;" />
         </div>
 
-        <label class="form-label">Ubicaciones de esta planta (Zona | Sitio exacto | Valoración | Motivo)</label>
-        <div id="plantLocationsEditor" class="loc-editor-list"></div>
-        <button type="button" id="btnAddPlantLoc" class="btn btn-light" style="margin-top:6px;">+ Añadir otra ubicación</button>
-
-        <div class="form-grid-2">
-          <div>
-            <label class="form-label" for="plantEditLight">Luz ideal</label>
-            <textarea class="form-input form-textarea" id="plantEditLight"></textarea>
+        <div class="form-group">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <label class="form-label" style="margin:0;">Ubicaciones actuales</label>
+            <button type="button" class="btn btn-light" id="btnAddPlantLoc">+ Añadir ubicación</button>
           </div>
-          <div>
-            <label class="form-label" for="plantEditWater">Riego ideal</label>
-            <textarea class="form-input form-textarea" id="plantEditWater"></textarea>
-          </div>
+          <div id="plantLocationsEditor"></div>
         </div>
 
         <div class="form-grid-2">
-          <div>
+          <div class="form-group">
+            <label class="form-label" for="plantEditLight">Luz</label>
+            <textarea id="plantEditLight" class="form-input" rows="2"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="plantEditWater">Riego</label>
+            <textarea id="plantEditWater" class="form-input" rows="2"></textarea>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
             <label class="form-label" for="plantEditSubstrate">Sustrato y abono</label>
-            <textarea class="form-input form-textarea" id="plantEditSubstrate"></textarea>
+            <textarea id="plantEditSubstrate" class="form-input" rows="2"></textarea>
           </div>
-          <div>
-            <label class="form-label" for="plantEditMaint">Mantenimiento clave</label>
-            <textarea class="form-input form-textarea" id="plantEditMaint"></textarea>
+          <div class="form-group">
+            <label class="form-label" for="plantEditMaint">Mantenimiento</label>
+            <textarea id="plantEditMaint" class="form-input" rows="2"></textarea>
           </div>
         </div>
 
-        <label class="form-label" for="plantEditNotes">Mis notas personales</label>
-        <textarea class="form-input form-textarea" id="plantEditNotes" placeholder="Trasplantes, floración, observaciones..."></textarea>
+        <div class="form-group">
+          <label class="form-label" for="plantEditNotes">Notas personales</label>
+          <textarea id="plantEditNotes" class="form-input" rows="2"></textarea>
+        </div>
 
-        <div class="modal-actions">
-          <button id="btnCancelPlantModal" class="btn btn-light" type="button">Cancelar</button>
-          <button class="btn btn-accent" type="submit">Guardar cambios</button>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+          <button type="button" class="btn btn-light" id="btnCancelPlantModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar cambios</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- LIGHTBOX FOTO AMPLIADA -->
-  <div id="photoLightbox" class="modal-overlay hidden" role="dialog" aria-modal="true">
-    <div class="lightbox-panel">
+  <div id="animalModalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="animalModalHeading">
+    <div class="modal-box modal-box-wide">
+      <h2 id="animalModalHeading">Editar ficha de animalitos</h2>
+      <form id="animalEditForm" style="margin-top:14px;">
+        <input type="hidden" id="animalEditId" />
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="animalEditName">Nombre / grupo</label>
+            <input type="text" id="animalEditName" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="animalEditBreed">Raza</label>
+            <input type="text" id="animalEditBreed" class="form-input" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="animalEditAge">Edad</label>
+            <input type="text" id="animalEditAge" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="animalEditCount">Cantidad</label>
+            <input type="number" id="animalEditCount" class="form-input" min="0" step="1" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="animalEditSex">Sexado / reparto</label>
+            <input type="text" id="animalEditSex" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="animalEditDate">Fecha de ficha</label>
+            <input type="text" id="animalEditDate" class="form-input" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="animalEditStatus">Estado</label>
+            <input type="text" id="animalEditStatus" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="animalEditPhoto">Foto (archivo o URL)</label>
+            <input type="text" id="animalEditPhoto" class="form-input" />
+            <input type="file" id="animalEditPhotoFile" accept="image/*" class="form-input" style="margin-top:8px;" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="animalEditInfo">Información general</label>
+          <textarea id="animalEditInfo" class="form-input" rows="2"></textarea>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="animalEditFeeding">Alimentación</label>
+            <textarea id="animalEditFeeding" class="form-input" rows="2"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="animalEditHydration">Agua</label>
+            <textarea id="animalEditHydration" class="form-input" rows="2"></textarea>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="animalEditShelter">Alojamiento y clima</label>
+            <textarea id="animalEditShelter" class="form-input" rows="2"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="animalEditHealth">Salud y manejo</label>
+            <textarea id="animalEditHealth" class="form-input" rows="2"></textarea>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="animalEditNotes">Notas personales</label>
+          <textarea id="animalEditNotes" class="form-input" rows="2"></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+          <button type="button" class="btn btn-light" id="btnCancelAnimalModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="photoLightbox" class="lightbox-overlay hidden" role="dialog" aria-modal="true">
+    <div class="lightbox-box">
+      <button type="button" class="btn btn-light lightbox-close" id="btnCloseLightbox">Cerrar ✕</button>
       <img id="lightboxImg" src="" alt="Foto ampliada" />
-      <div class="lightbox-caption">
-        <span id="lightboxText"></span>
-        <button id="btnCloseLightbox" class="btn btn-light" type="button">Cerrar</button>
-      </div>
+      <p id="lightboxText" class="lightbox-caption"></p>
     </div>
   </div>
 
