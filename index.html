@@ -164,18 +164,19 @@ nav.section-tabs .tab-btn.active { background: #2d5a36; color: #ffffff; border-c
       margin: 0 auto;
     }
 #seedsSection .tab-btn {
-      background: rgba(255, 255, 255, 0.1);
-      color: #e9f3ea;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 9px 9px 0 0;
-      padding: 9px 15px;
+      background: #eef2ea;
+      color: #1b241c;
+      border: 1px solid #cfd8ce;
+      border-radius: 8px;
+      padding: 8px 14px;
       font-size: 0.88rem;
       font-weight: 600;
+      cursor: pointer;
     }
 #seedsSection .tab-btn.active {
-      background: var(--bg);
-      color: var(--ink);
-      border-color: var(--bg);
+      background: #2d5a36;
+      color: #ffffff;
+      border-color: #2d5a36;
     }
 #seedsSection main {
       max-width: 1380px;
@@ -1508,11 +1509,16 @@ const RiegoModulo = (() => {
       [secSeeds, secPlants, secGarden, secAnimals].forEach(s => s && s.classList.add('hidden'));
       if (activeBtn) activeBtn.classList.add('active');
       if (targetSec) targetSec.classList.remove('hidden');
+      const riegoTop = document.getElementById('riego-modulo-superior');
+      if (riegoTop) {
+        riegoTop.classList.toggle('hidden', targetSec !== secSeeds);
+      }
       if (targetSec === secSeeds) {
-        // Ensure active subpanel inside #seedsSection has display:block
-        document.querySelectorAll('#seedsSection .tab-panel').forEach(p => {
-          p.style.display = p.classList.contains('active') ? 'block' : 'none';
+        document.querySelectorAll('#seedsSection .tab-panel').forEach(el => {
+          el.style.display = el.classList.contains('active') ? 'block' : 'none';
         });
+      }
+    });
       }
     }
 
@@ -3322,7 +3328,9 @@ Marco: ${seed.spacing}`
       plantings = structuredClone(INITIAL_PLANTINGS);
       saveSeeds(seeds);
       savePlantings(plantings);
-      renderFichas();
+      const initialPanel = document.getElementById('tab-fichas');
+    if (initialPanel) initialPanel.style.display = 'block';
+    renderFichas();
       renderCalendar();
       renderPlantings();
       renderBeds();
