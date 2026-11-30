@@ -4,7 +4,7 @@
     "name": "Echeveria (Rosetas suculentas)",
     "species": "Echeveria spp.",
     "category": "Suculenta de roseta",
-    "photo_url": "img/plantas/echeveria.jpg",
+    "photo_url": "echeveria.jpg",
     "status": "En cultivo y propagación",
     "overall_verdict": "Óptima",
     "locations": [
@@ -40,7 +40,7 @@
     "name": "Haworthia y Gasteria",
     "species": "Haworthia spp. / Gasteria spp.",
     "category": "Suculenta de sombra luminosa",
-    "photo_url": "img/plantas/haworthia_gasteria.jpg",
+    "photo_url": "haworthia_gasteria.jpg",
     "status": "En cultivo",
     "overall_verdict": "Óptima",
     "locations": [
@@ -70,7 +70,7 @@
     "name": "Sedum y Graptopetalum (Propagación por hoja)",
     "species": "Sedum spp. / Graptopetalum spp.",
     "category": "Suculenta tapizante / colgante",
-    "photo_url": "img/plantas/sedum_graptopetalum.jpg",
+    "photo_url": "sedum_graptopetalum.jpg",
     "status": "Enraizando / Brotando",
     "overall_verdict": "Óptima",
     "locations": [
@@ -94,7 +94,7 @@
     "name": "Cactus globosos y columnares",
     "species": "Mammillaria spp. / Echinopsis / Cactaceae",
     "category": "Cactus",
-    "photo_url": "img/plantas/cactus.jpg",
+    "photo_url": "cactus.jpg",
     "status": "En cultivo y semillero",
     "overall_verdict": "Buena con matices",
     "locations": [
@@ -130,7 +130,7 @@
     "name": "Chumbera de orejas de conejo (Opuntia)",
     "species": "Opuntia microdasys",
     "category": "Cactus",
-    "photo_url": "img/plantas/opuntia.jpg",
+    "photo_url": "opuntia.jpg",
     "status": "En cultivo",
     "overall_verdict": "Óptima",
     "locations": [
@@ -154,7 +154,7 @@
     "name": "Aloe",
     "species": "Aloe vera / Aloe spp.",
     "category": "Suculenta",
-    "photo_url": "img/plantas/aloe.jpg",
+    "photo_url": "aloe.jpg",
     "status": "En cultivo",
     "overall_verdict": "Óptima",
     "locations": [
@@ -178,7 +178,7 @@
     "name": "Euforbias candelabriformes",
     "species": "Euphorbia trigona / Euphorbia spp.",
     "category": "Suculenta de porte alto",
-    "photo_url": "img/plantas/euphorbia.jpg",
+    "photo_url": "euphorbia.jpg",
     "status": "En cultivo",
     "overall_verdict": "Óptima",
     "locations": [
@@ -202,7 +202,7 @@
     "name": "Ave del paraíso y Diefenbaquia",
     "species": "Strelitzia reginae / Dieffenbachia spp.",
     "category": "Planta tropical de hoja ancha",
-    "photo_url": "img/plantas/strelitzia_dieffenbachia.jpg",
+    "photo_url": "strelitzia_dieffenbachia.jpg",
     "status": "En cultivo",
     "overall_verdict": "Óptima",
     "locations": [
@@ -226,7 +226,7 @@
     "name": "Helecho de Boston",
     "species": "Nephrolepis exaltata",
     "category": "Helecho",
-    "photo_url": "img/plantas/helecho.jpg",
+    "photo_url": "helecho.jpg",
     "status": "En cultivo",
     "overall_verdict": "Buena con matices",
     "locations": [
@@ -256,7 +256,7 @@
     "name": "Hibisco / Rosa de China",
     "species": "Hibiscus rosa-sinensis",
     "category": "Arbusto de flor",
-    "photo_url": "img/plantas/hibisco.jpg",
+    "photo_url": "hibisco.jpg",
     "status": "En cultivo / Con capullos",
     "overall_verdict": "Óptima",
     "locations": [
@@ -286,7 +286,7 @@
     "name": "Clivia",
     "species": "Clivia miniata",
     "category": "Planta de hoja acintada y flor",
-    "photo_url": "img/plantas/clivia.jpg",
+    "photo_url": "clivia.jpg",
     "status": "En cultivo",
     "overall_verdict": "Óptima",
     "locations": [
@@ -310,7 +310,7 @@
     "name": "Espatifilo / Lirio de paz",
     "species": "Spathiphyllum wallisii",
     "category": "Planta de interior",
-    "photo_url": "img/plantas/espatifilo.jpg",
+    "photo_url": "espatifilo.jpg",
     "status": "En cultivo",
     "overall_verdict": "Buena con matices",
     "locations": [
@@ -340,7 +340,7 @@
     "name": "Potus",
     "species": "Epipremnum aureum",
     "category": "Planta trepadora / colgante de interior",
-    "photo_url": "img/plantas/potus.jpg",
+    "photo_url": "potus.jpg",
     "status": "En cultivo",
     "overall_verdict": "Óptima",
     "locations": [
@@ -370,7 +370,7 @@
     "name": "Drácena / Palo de agua",
     "species": "Dracaena fragrans",
     "category": "Planta de interior de porte alto",
-    "photo_url": "img/plantas/dracena.jpg",
+    "photo_url": "dracena.jpg",
     "status": "En cultivo",
     "overall_verdict": "Buena con matices",
     "locations": [
@@ -394,7 +394,7 @@
     "name": "Hierbabuena (Semillas por sembrar)",
     "species": "Mentha spicata",
     "category": "Aromática / Culinaria",
-    "photo_url": "img/plantas/hierbabuena.jpg",
+    "photo_url": "hierbabuena.jpg",
     "status": "Por sembrar",
     "overall_verdict": "Por ubicar",
     "locations": [
